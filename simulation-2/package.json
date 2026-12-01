@@ -14,7 +14,7 @@
     "ffmpeg": "^1.1.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.2",
+    "react-router-dom": "^7.18.7",
     "three": "^0.185.1"
   },
   "devDependencies": {
