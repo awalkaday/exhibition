@@ -39,6 +39,7 @@ Before posting on the 24th, count the marks without a name on [the list](https:/
 > exhibition.awalkaday.art (link in bio)
 >
 > Simulation #2, by Chris-Armel Iradukunda (daqhris), with Claude, an AI
+> Sound: interMarrakech, YouTube @abdelaaziz13030
 > @rendezvousbxl #BrusselsArtWeek #netart
 
 ### Français

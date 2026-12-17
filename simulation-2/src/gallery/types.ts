@@ -118,7 +118,7 @@ export interface Slideshow { src: string; seconds: number; crop: [number, number
 export interface Laptop {
   name: string; text: string; src: string; poster: string
   /** The soundscape heard with it, by somebody else: always credited, played when its file is there. */
-  sound?: { title: string; by: string; url: string; src?: string }
+  sound?: { title: string; by: string; byUrl: string; url: string; src?: string }
 }
 
 /** One photograph of the series, in slideshow order. `name` is there once a visitor has given one. */

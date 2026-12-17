@@ -43,7 +43,7 @@ ____
 
 > **Credits**:   
 > - Texts, Photos, Painting, Design & Coding: [Chris-Armel Iradukunda (daqhris)](https://daqhris.com)     
-> - Soundscape: [caméléon.be #2](https://youtu.be/T24Tpv02TxY?feature=shared) by [Aziz InterMarrakesh](https://www.youtube.com/@abdelaaziz13030)
+> - Soundscape: [caméléon.be #2](https://youtu.be/T24Tpv02TxY?feature=shared) by [interMarrakech (@abdelaaziz13030)](https://www.youtube.com/@abdelaaziz13030)
 > - Lyrical inspiration: [On Ecrit Sur Les Murs](https://www.youtube.com/watch?v=ir31nLRLXLI) by [Kids United](https://en.wikipedia.org/wiki/Kids_United)
 
 ____

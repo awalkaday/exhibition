@@ -42,8 +42,8 @@ A new page also needs a line in `../sitemap.xml`.
 
 **The laptop on the desk** shows a still picture until a visitor steps up to it, then
 plays a video: `laptop` in the show file, files in `public/laptop/`. The soundscape
-plays with it once `public/laptop/soundscape.mp3` is there and `npm run build:gallery`
-has been run; visitors can turn it off.
+plays with it (`public/laptop/soundscape.mp3`; after changing it, `npm run build:gallery`
+has to be run); visitors can turn it off.
 
 **Evening and day:** the room opens in the evening; `?light=day` starts in the day.
 
