@@ -60,6 +60,7 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
   const photos = gallery.photos ?? []
   const named = photos.filter((p) => p.name).length
   const papers = gallery.paintings.filter((p) => p.transcript)
+  const time = gallery.about?.find((a) => a.heading === 'Time is the material')
   const sheets = gallery.paintings.filter((p) => p.kind === 'sheet')
   /** Where a name from the sheets is now. */
   const place = (name: string) => {
@@ -71,6 +72,7 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
       <h1>{gallery.title}</h1>
       <p>{gallery.subtitle}</p>
       {gallery.about?.[0] && <p>{gallery.about[0].lines.join(' ')}</p>}
+      {time && <><h2>{time.heading}</h2>{time.lines.slice(0, 2).map((line) => <p key={line}>{line}</p>)}</>}
       {noWebGL
         ? <p>This browser cannot show the 3D room, so here is what was in it.</p>
         : <p><Link to="/">Enter the 3D room</Link></p>}
@@ -95,6 +97,17 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
           ))}
         </ul>
       </section>
+
+      {gallery.laptop && (
+        <section>
+          <h2>On the desk</h2>
+          <p><strong>{gallery.laptop.name}.</strong> {gallery.laptop.text}</p>
+          <p>It plays on the laptop of the virtual room, and was added for the opening online. The video has no sound of its own.</p>
+          <video controls muted playsInline preload="none" poster={`${BASE}${gallery.laptop.poster}`} src={`${BASE}${gallery.laptop.src}`} aria-label="Video tour of the first virtual exhibition, without sound" />
+          {gallery.laptop.sound && <p>Soundscape of Simulation #1: <a href={gallery.laptop.sound.url}>{gallery.laptop.sound.title}</a>, played and recorded by <a href={gallery.laptop.sound.byUrl}>{gallery.laptop.sound.by}</a>.</p>}
+          {gallery.laptop.sound?.src && <audio controls preload="none" src={`${BASE}${gallery.laptop.sound.src}`} aria-label={`${gallery.laptop.sound.title} by ${gallery.laptop.sound.by}`} />}
+        </section>
+      )}
 
       <h2>The {photos.length} photographs, in slideshow order</h2>
       <p>{named} have a name so far. The other {photos.length - named} are waiting for yours, here or at the projection in the 3D room.</p>

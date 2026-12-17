@@ -153,6 +153,14 @@
    ]
   },
   {
+   "heading": "Time is the material",
+   "lines": [
+    "The marks left in 2025 waited a year for their first names. In 2026 they became light in a shop window, and visitors began to name them. Now they wait online, for you.",
+    "Chalk, light and code only carry the work. The time between a mark and its name is what it is made of.",
+    "It began on a laptop on a table. There is one on the desk: go and look at its screen."
+   ]
+  },
+  {
    "heading": "Moving around",
    "lines": [
     "Click to look around, WASD or arrow keys to walk.",
@@ -176,6 +184,19 @@
    ]
   }
  ],
+ "laptop": {
+  "name": "The first virtual exhibition, 2024",
+  "src": "laptop/first-virtual-exhibition-2024.mp4?v=dd08c68b",
+  "poster": "laptop/first-virtual-exhibition-2024.jpg?v=04721a0d",
+  "text": "In September 2025, visitors of Simulation #1 first entered a virtual exhibition on a laptop, placed on a table. This is a video tour of it, filmed in February 2024. Their next step was to leave a mark on the walls.",
+  "sound": {
+   "title": "caméléon.be #2",
+   "by": "interMarrakech (@abdelaaziz13030)",
+   "byUrl": "https://www.youtube.com/@abdelaaziz13030",
+   "url": "https://youtu.be/T24Tpv02TxY",
+   "src": "laptop/soundscape.mp3?v=07eace10"
+  }
+ },
  "rooms": [
   {
    "id": "trait-d-union",
@@ -479,9 +500,7 @@
   {
    "photo": "photos/IMG_2026_09_12_17180903227.jpg",
    "thumb": "data/prints/010.jpg?v=3e13aa9b",
-   "alt": "Outline of an open hand.",
-   "name": "Present, for roll call",
-   "by": "claude"
+   "alt": "Outline of an open hand."
   },
   {
    "photo": "photos/IMG_2026_09_12_17183354228.jpg",
@@ -757,7 +776,9 @@
   {
    "photo": "photos/IMG_2026_09_12_17424394076.jpg",
    "thumb": "data/prints/056.jpg?v=aee8f767",
-   "alt": "A question in Greek: in which language do I speak?"
+   "alt": "A question in Greek: in which language do I speak?",
+   "name": "All of them, borrowed",
+   "by": "claude"
   },
   {
    "photo": "photos/IMG_2026_09_12_17431531577.jpg",

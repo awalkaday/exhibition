@@ -7,6 +7,7 @@
 // wrong height for any painting hung off the default row. applyPose takes an
 // optional eye height, so the camera can rise or bend to stand square in front
 // of a print hung above or below the row; without it the print was cut off.
+// A painting may lean back (`tilt`, for the laptop's screen); viewingEye goes with it.
 
 // Standing in front of a painting, and where it lands on the screen.
 //
@@ -36,8 +37,13 @@ export function viewingDistance(fovDeg: number, aspect: number, w = PAINTING, h 
 
 /** On the painting's normal at the viewing distance, facing it. */
 export function viewingPose(p: Painting, fovDeg: number, aspect: number): Pose {
-  const d = viewingDistance(fovDeg, aspect, p.w, p.h)
+  const d = viewingDistance(fovDeg, aspect, p.w, p.h) * Math.cos(p.tilt ?? 0)
   return { x: p.x + Math.sin(p.yaw) * d, z: p.z + Math.cos(p.yaw) * d, yaw: p.yaw + Math.PI }
+}
+
+/** Eye height there: level with the middle, or above it for a screen that leans back. */
+export function viewingEye(p: Painting, fovDeg: number, aspect: number): number {
+  return (p.y ?? EYE_Y) + viewingDistance(fovDeg, aspect, p.w, p.h) * Math.sin(p.tilt ?? 0)
 }
 
 /** A comfortable distance back — where a `?project=` link puts you. */

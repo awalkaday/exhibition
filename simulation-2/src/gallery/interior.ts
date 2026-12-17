@@ -9,11 +9,11 @@
 import { BASE } from '../lib/base'
 import {
   BoxGeometry, CanvasTexture, CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  PlaneGeometry, PointLight, SRGBColorSpace, Shape, ShapeGeometry, SphereGeometry, TextureLoader, VideoTexture,
+  PlaneGeometry, PointLight, SRGBColorSpace, Shape, ShapeGeometry, SphereGeometry, TextureLoader, Vector3, VideoTexture,
   type BufferGeometry, type Material, type Object3D, type Texture,
 } from 'three'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
-import type { Interior, Light, Photo, Slideshow } from './types'
+import type { Interior, Laptop, Light, Painting, Photo, Slideshow } from './types'
 import type { Obstacle } from './collide'
 
 export interface Props {
@@ -26,8 +26,14 @@ export interface Props {
   /** Show one photograph and hold it there. */
   hold(slide: number): void
   release(): void
+  /** The laptop's screen, as something to step up to, and what can be pointed at. */
+  laptop?: { painting: Painting; meshes: Mesh[]; play(): void; stop(): void; listen(): void; mute(off: boolean): void }
   dispose(): void
 }
+
+/** The laptop's screen in metres, in the proportions of the video; and its number among the things to step up to. */
+const SCREEN_W = 0.31, SCREEN_H = 0.176
+const LAPTOP = 100
 
 /** The same stones every visit. */
 function seeded(seed: number) {
@@ -93,7 +99,7 @@ function stone(w: number, h: number, piece: number, palette: string[], seed: num
 const FLOOR = ['#8d8575', '#7c7568', '#978e7d', '#3b3a3b', '#2f2e30', '#454345', '#6a4a42', '#5e5a55', '#857c6d']
 const MOSAIC = ['#26282b', '#1f2124', '#33363a', '#8c8474', '#a39a88', '#5a3d36', '#6d4a40', '#b8b0a0', '#2c2e31', '#4d4a45']
 
-export function buildInterior(room: Interior | undefined, show: Slideshow | undefined, photos: Photo[], fine: boolean): Props {
+export function buildInterior(room: Interior | undefined, show: Slideshow | undefined, photos: Photo[], fine: boolean, tour?: Laptop): Props {
   const group = new Group()
   const geometries: BufferGeometry[] = []
   const materials: Material[] = []
@@ -108,6 +114,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
   let lit: MeshBasicMaterial | null = null
   let moving: VideoTexture | null = null
   let still: CanvasTexture | null = null
+  let laptop: Props['laptop']
   const seconds = show?.seconds ?? 5
   /** The photograph being held, or -1 while the slideshow runs. */
   let held = -1
@@ -119,6 +126,72 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
   }
 
   const keep = <M extends Material>(m: M): M => { materials.push(m); return m }
+  /** A still picture on the laptop until somebody comes to look; the video is only fetched then. */
+  const onLaptop = (t: Laptop, face: Mesh, reach: Mesh, screen: MeshBasicMaterial): Props['laptop'] => {
+    const poster = loader.load(`${BASE}${t.poster}`)
+    poster.colorSpace = SRGBColorSpace
+    poster.anisotropy = 8
+    textures.push(poster)
+    const showing = (map: Texture, color: number) => { screen.map = map; screen.color.set(color); screen.needsUpdate = true }
+    showing(poster, 0xa8a8a8)
+    let film: HTMLVideoElement | null = null
+    let texture: VideoTexture | null = null
+    const VOLUME = 0.7
+    let sound: HTMLAudioElement | null = null
+    let muted = false
+    const FADE = 900   // ms
+    /** By the clock, so that a slow device is not left with music after the visitor has gone. */
+    const fade = (a: HTMLAudioElement, to: number, then?: () => void) => {
+      const from = a.volume, began = performance.now()
+      const timer = window.setInterval(() => {
+        const k = Math.min(1, (performance.now() - began) / FADE)
+        if (to > 0 && sound !== a) { window.clearInterval(timer); return }   // it is being faded out by now
+        a.volume = from + (to - from) * k
+        if (k === 1) { window.clearInterval(timer); then?.() }
+      }, 40)
+    }
+    // Nobody wants to look for the tab that is playing music.
+    const hush = () => { if (sound) { if (document.hidden) sound.pause(); else void sound.play().catch(() => {}) } }
+    document.addEventListener('visibilitychange', hush)
+    extra.push(() => { document.removeEventListener('visibilitychange', hush); sound?.pause() })
+    const stop = () => {
+      const s = sound
+      sound = null
+      if (s) fade(s, 0, () => { s.pause(); s.removeAttribute('src'); s.load() })
+      if (film) { film.pause(); film.removeAttribute('src'); film.load() }
+      texture?.dispose()
+      film = texture = null
+      showing(poster, 0xa8a8a8)
+    }
+    return {
+      painting: {
+        project: LAPTOP, slug: 'laptop', name: t.name, artist: '', year: 2024, room: '', kind: 'laptop', alt: t.text, photo: t.src,
+        x: 0, z: 0, yaw: 0, tile: 0, w: SCREEN_W, h: SCREEN_H,
+      },
+      meshes: [face, reach],
+      play() {
+        if (film) return
+        const v = film = document.createElement('video')
+        Object.assign(v, { muted: true, loop: true, playsInline: true })
+        const moving = texture = new VideoTexture(v)
+        moving.colorSpace = SRGBColorSpace
+        v.addEventListener('loadeddata', () => { if (film === v) showing(moving, 0xffffff) }, { once: true })
+        v.src = `${BASE}${t.src}`
+        void v.play().catch(() => {})
+      },
+      stop,
+      /** Called from the click itself: some browsers allow sound at no other moment. */
+      listen() {
+        if (sound || !t.sound?.src) return
+        const a = sound = new Audio(`${BASE}${t.sound.src}`)
+        a.loop = true
+        a.volume = 0
+        a.muted = muted
+        void a.play().then(() => { if (sound === a) fade(a, VOLUME) }, () => {})
+      },
+      mute(off) { muted = off; if (sound) sound.muted = off },
+    }
+  }
   const matte = (color: number, roughness = 0.7, metalness = 0) => keep(new MeshStandardMaterial({ color, roughness, metalness }))
   const add = (parent: Object3D, g: BufferGeometry, m: Material, x: number, y: number, z: number): Mesh => {
     geometries.push(g)
@@ -316,8 +389,15 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
         box(g, steel, 0.34, 0.018, 0.23, 0.05, 0.793, -0.05)
         const lid = box(g, dark, 0.34, 0.22, 0.012, 0.05, 0.9, 0.095)
         lid.rotation.x = 0.25
-        const face = add(lid, new PlaneGeometry(0.31, 0.19), keep(new MeshBasicMaterial({ color: 0xb9bac6, toneMapped: false })), 0, 0, -0.007)
+        const screen = keep(new MeshBasicMaterial({ color: 0xb9bac6, toneMapped: false }))
+        const face = add(lid, new PlaneGeometry(SCREEN_W, SCREEN_H), screen, 0, 0, -0.007)
         face.rotation.y = Math.PI
+        if (tour) {
+          // Unseen, and roomier than the laptop: it is a small thing to hit from the door, or with a thumb.
+          const reach = box(g, dark, 0.5, 0.34, 0.42, 0.05, 0.95, 0)
+          reach.visible = false
+          laptop = onLaptop(tour, face, reach, screen)
+        }
         // The small round projector, throwing the website on the ceiling.
         rod(g, white, 0.048, 0.15, 0.36, 0.855, 0.02)
         rod(g, keep(new MeshBasicMaterial({ color: 0xdfeeff, toneMapped: false })), 0.02, 0.004, 0.36, 0.933, 0.02)
@@ -355,9 +435,19 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     }
   }
 
+  // Only now does every piece stand where it belongs.
+  if (laptop) {
+    const face = laptop.meshes[0]
+    face.updateWorldMatrix(true, false)
+    const at = face.getWorldPosition(new Vector3())
+    const out = face.getWorldDirection(new Vector3())
+    Object.assign(laptop.painting, { x: at.x, y: at.y, z: at.z, yaw: Math.atan2(out.x, out.z), tilt: Math.asin(out.y) })
+  }
+
   return {
     group,
     obstacles,
+    laptop,
     setLight(light) { for (const m of moods) m(light === 'evening') },
     /** Muted video may start by itself nearly everywhere; where it may not, the engine calls again on the first tap. */
     play() { if (held < 0) void video?.play().catch(() => {}) },
@@ -388,6 +478,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     dispose() {
       if (video) { video.pause(); video.removeAttribute('src'); video.load() }
       still?.dispose()
+      laptop?.stop()
       for (const f of extra) f()
       for (const t of textures) t.dispose()
       for (const m of materials) m.dispose()

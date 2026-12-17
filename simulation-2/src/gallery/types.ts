@@ -69,6 +69,8 @@ export interface Painting {
   tint?: { hue: number; strength: number }
   /** True: no frame and no pool of lamplight, for paper on a wall. */
   bare?: boolean
+  /** Leans back by this much, radians; the camera looks down at it as much. Absent: upright. */
+  tilt?: number
   /** True: this is the projection; standing in front of it steps through the photographs. */
   slideshow?: boolean
   /** What the photograph shows, in words — for the list version and screen readers. */
@@ -76,7 +78,7 @@ export interface Painting {
   /** The picture itself, relative to the app's root. */
   photo?: string
   /** For paper on the wall: what it was, what it was for, and its words as printed. */
-  kind?: 'label' | 'biography' | 'sheet'
+  kind?: 'label' | 'biography' | 'sheet' | 'laptop'
   what?: string
   transcript?: string[]
   /** For a naming sheet: what visitors wrote, with the number of the line. */
@@ -111,6 +113,13 @@ export interface AboutPanel {
 
 /** The projection: a muted video holding one photograph every `seconds`. `crop` is the horizontal part of the frame to show, 0-1. */
 export interface Slideshow { src: string; seconds: number; crop: [number, number]; name: string }
+
+/** The laptop on the desk: a still picture until somebody comes to look, then a video. */
+export interface Laptop {
+  name: string; text: string; src: string; poster: string
+  /** The soundscape heard with it, by somebody else: always credited, played when its file is there. */
+  sound?: { title: string; by: string; byUrl: string; url: string; src?: string }
+}
 
 /** One photograph of the series, in slideshow order. `name` is there once a visitor has given one. */
 export interface Photo { photo: string; thumb: string; alt?: string; name?: string; clue?: string
@@ -167,5 +176,6 @@ export interface Gallery {
   signs: Sign[]
   photos?: Photo[]
   slideshow?: Slideshow
+  laptop?: Laptop
   interior?: Interior
 }

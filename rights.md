@@ -6,6 +6,8 @@ The photographs, films and texts on this site are artworks and writings by Chris
 
 The marks on the walls and the names given to them were made by visitors. The artist claims rights in his photographs of them, not in the marks or the names themselves.
 
+The soundscape, [caméléon.be #2](https://youtu.be/T24Tpv02TxY?feature=shared), is played and recorded by [interMarrakech (@abdelaaziz13030)](https://www.youtube.com/@abdelaaziz13030) and belongs to him. Please ask him before using it.
+
 ### You are welcome to
 
 - visit, look and take part, for free;

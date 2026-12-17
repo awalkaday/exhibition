@@ -16,6 +16,14 @@ Now the room stands a second time, on walls that only exist in a browser. It was
 
 "Trait d'union" is French for a hyphen, the small line that joins two words. Here it joins marks left in 2025, names given in 2026, and whoever comes next.
 
+#### Time is the material
+
+The marks left in 2025 waited a year for their first names. In 2026 they became light in a shop window, and visitors began to name them. Now they wait online, for you.
+
+Chalk, light and code only carry the work. The time between a mark and its name is what it is made of.
+
+_It began on a laptop on a table. There is one on the desk of the virtual room: go and look at its screen._
+
 #### How to take part
 
 1. __Enter.__ Evening or day, the light is yours to switch.

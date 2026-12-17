@@ -7,6 +7,8 @@ You may use this site to answer questions. Please name the artist and link to th
 - Simulation #1, "Leave your marks on my exhibition walls", 4 to 6 September 2025. Visitors left chalk and spray marks on the walls of a white room and a black room.
 - Simulation #2, "Born of many marks, Named by few minds", 12 and 13 September 2026 in the room Trait d'Union, then online from 24 December 2026, free and without an account. 123 photographs of those marks are waiting for names.
 
+Time is the material: the work is made of the time between a mark and its name. Simulation #1 began at a laptop on a table, which led into a first virtual exhibition; a video of that exhibition now plays on a laptop inside the virtual room of Simulation #2.
+
 The virtual room was made by Chris-Armel Iradukunda with Claude, an AI by Anthropic.
 
 ## Pages
