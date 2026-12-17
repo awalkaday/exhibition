@@ -35,15 +35,21 @@ export function viewingDistance(fovDeg: number, aspect: number, w = PAINTING, h 
   return Math.max(h / (2 * fill * halfTan), w / (2 * fill * halfTan * aspect))
 }
 
+/** The same for a particular painting, which may ask to be seen from no nearer or no farther. */
+function distanceTo(p: Painting, fovDeg: number, aspect: number): number {
+  const d = viewingDistance(fovDeg, aspect, p.w, p.h)
+  return p.reach ? Math.min(p.reach[1], Math.max(p.reach[0], d)) : d
+}
+
 /** On the painting's normal at the viewing distance, facing it. */
 export function viewingPose(p: Painting, fovDeg: number, aspect: number): Pose {
-  const d = viewingDistance(fovDeg, aspect, p.w, p.h) * Math.cos(p.tilt ?? 0)
+  const d = distanceTo(p, fovDeg, aspect) * Math.cos(p.tilt ?? 0)
   return { x: p.x + Math.sin(p.yaw) * d, z: p.z + Math.cos(p.yaw) * d, yaw: p.yaw + Math.PI }
 }
 
 /** Eye height there: level with the middle, or above it for a screen that leans back. */
 export function viewingEye(p: Painting, fovDeg: number, aspect: number): number {
-  return (p.y ?? EYE_Y) + viewingDistance(fovDeg, aspect, p.w, p.h) * Math.sin(p.tilt ?? 0)
+  return (p.y ?? EYE_Y) + distanceTo(p, fovDeg, aspect) * Math.sin(p.tilt ?? 0)
 }
 
 /** A comfortable distance back — where a `?project=` link puts you. */

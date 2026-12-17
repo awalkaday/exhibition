@@ -3,8 +3,8 @@
 // Changed here: the furnished room and slideshow (interior.ts) join the scene; the
 // camera's height follows a print hung off the eye-level row and eases back
 // afterwards; approach() also works from one print to the next. The laptop on the desk
-// (interior.ts) can be stepped up to like a print, and leaving it glides back to where
-// the visitor stood, because its viewing pose is inside the desk.
+// and the projection on the ceiling (interior.ts) can be stepped up to like a print;
+// leaving them glides back to where the visitor stood, because the desk is in the way.
 
 // src/gallery/engine.ts
 // The part that touches the DOM and the clock: a renderer on the canvas, a frame
@@ -47,7 +47,7 @@ export interface EngineEvents {
   onArrive(p: Painting, rect: ScreenRect): void
 }
 
-/** `painting` is null on the way back from the laptop. */
+/** `painting` is null on the way back from the laptop or the ceiling. */
 interface Glide { from: Pose; to: Pose; fromPitch: number; toPitch: number; fromEye: number; toEye: number; start: number; painting: Painting | null }
 interface Touch { id: number; x: number; y: number; startX: number; startY: number; start: number; moved: boolean }
 
@@ -70,7 +70,7 @@ export class GalleryEngine {
   private walkTarget: Point | null = null
   private viewing: Painting | null = null
   private hovered: Painting | null = null
-  /** Where the visitor stood before bending over the laptop. */
+  /** Where the visitor stood before bending over the laptop or looking up. */
   private stoodAt: PlayerState | null = null
   private room: Room | null = null
   private touch: Touch | null = null
@@ -108,7 +108,7 @@ export class GalleryEngine {
     const labels = makeLabelTexture(gallery.signs, small ? 2048 : 4096)
     this.labelTexture = labels?.texture ?? null
     this.built = buildScene(gallery, atlases, labels)
-    this.props = buildInterior(gallery.interior, gallery.slideshow, gallery.photos ?? [], quality === 'high', gallery.laptop)
+    this.props = buildInterior(gallery.interior, gallery.slideshow, gallery.photos ?? [], quality === 'high', gallery.laptop, gallery.ceiling)
     this.built.scene.add(this.props.group)
     // A generic lit room as the environment: what the polished floor reflects
     // and what fills in the walls' shading between the lights.
@@ -172,15 +172,15 @@ export class GalleryEngine {
   setLight(light: Light): void {
     this.light = light
     this.props.setLight(light)
-    this.built.setLight(light, Boolean(this.viewing && !this.viewing.slideshow && this.viewing.kind !== 'laptop'))
+    this.built.setLight(light, Boolean(this.viewing && !this.viewing.slideshow && !this.viewing.tilt))
   }
 
   /** Which photograph the projection shows, from 0; and holding it on one. */
   slide(): number { return this.props.slide() }
   holdSlide(n: number): void { this.props.hold(n) }
 
-  /** The laptop, for whoever leafs through the things in the room. */
-  get laptop(): Painting | undefined { return this.props.laptop?.painting }
+  /** What is neither on a wall nor the projection: the laptop and the ceiling, for whoever leafs through the room. */
+  get others(): Painting[] { return [this.props.laptop?.painting, this.props.ceiling?.painting].filter((p) => p !== undefined) }
 
   muteLaptop(off: boolean): void { this.props.laptop?.mute(off) }
 
@@ -355,8 +355,9 @@ export class GalleryEngine {
   private paintingAt(ndc: Vector2, range = Infinity): Painting | null {
     this.raycaster.setFromCamera(ndc, this.camera)
     this.raycaster.far = range
-    const hit = this.raycaster.intersectObjects([...this.built.paintingMeshes, this.built.wallsMesh, ...(this.props.laptop?.meshes ?? [])], false)[0]
+    const hit = this.raycaster.intersectObjects([...this.built.paintingMeshes, this.built.wallsMesh, ...(this.props.laptop?.meshes ?? []), ...(this.props.ceiling ? [this.props.ceiling.mesh] : [])], false)[0]
     if (!hit || hit.faceIndex === undefined) return null
+    if (hit.object === this.props.ceiling?.mesh) return this.props.ceiling.painting
     if (this.props.laptop?.meshes.includes(hit.object as Mesh)) return this.props.laptop.painting
     const f = this.built.paintingMeshes.indexOf(hit.object as Mesh)
     if (f === -1) return null   // nearest hit was the wall, not a painting

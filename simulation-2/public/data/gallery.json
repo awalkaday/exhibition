@@ -197,6 +197,12 @@
    "src": "laptop/soundscape.mp3?v=09037809"
   }
  },
+ "ceiling": {
+  "name": "This website, on the ceiling",
+  "text": "The small round projector showed the 2025 front page of this site; the pages about Simulation #2 came after the show. The full title is “Leave your marks on my exhibition walls”.",
+  "url": "https://exhibition.awalkaday.art/hectolitre",
+  "photo": "data/room/ceiling.jpg?v=7c17cdc1"
+ },
  "rooms": [
   {
    "id": "trait-d-union",

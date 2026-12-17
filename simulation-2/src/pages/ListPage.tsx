@@ -98,6 +98,14 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
         </ul>
       </section>
 
+      {gallery.ceiling && (
+        <section>
+          <h2>On the ceiling</h2>
+          <p><strong>{gallery.ceiling.name}.</strong> {gallery.ceiling.text} <a href={gallery.ceiling.url}>Simulation #1 has its archive here</a>.</p>
+          <div className="list-paper"><a href={`${BASE}${gallery.ceiling.photo}`}><img src={`${BASE}${gallery.ceiling.photo}`} alt="A browser window showing exhibition.awalkaday.art, with the heading Simulation #1, Leave your marks on my exhibition." loading="lazy" /></a></div>
+        </section>
+      )}
+
       {gallery.laptop && (
         <section>
           <h2>On the desk</h2>
