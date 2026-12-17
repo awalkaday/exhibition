@@ -6,12 +6,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { loadGallery } from '../lib/data'
-import { CREDITS_URL, SITE_URL } from '../lib/links'
+import { loadGallery, peekGallery } from '../lib/data'
+import { CREDITS_URL, RIGHTS_URL, SITE_URL } from '../lib/links'
+import { BASE } from '../lib/base'
 import type { Gallery, Painting, Photo } from '../gallery/types'
 import { nameSource, Suggest } from '../gallery/Suggest'
 
-const BASE = import.meta.env.BASE_URL
 
 /** A printed label: what it was, its picture, and its words as text. */
 function Paper({ paper: p }: { paper: Painting }) {
@@ -50,7 +50,7 @@ function Mark({ gallery, photo: p, at }: { gallery: Gallery; photo: Photo; at: n
 }
 
 export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
-  const [gallery, setGallery] = useState<Gallery | null>(null)
+  const [gallery, setGallery] = useState<Gallery | null>(peekGallery)
   const [failed, setFailed] = useState(false)
   const [unnamedOnly, setUnnamedOnly] = useState(false)
   useEffect(() => { loadGallery().then(setGallery, () => setFailed(true)) }, [])
@@ -102,8 +102,9 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
       <ul>
         {photos.map((p, i) => (unnamedOnly && p.name ? null : <Mark key={p.photo} gallery={gallery} photo={p} at={i} />))}
       </ul>
-      <p><Link to="/documentation">Photographs of the installation</Link></p>
+      <p><Link to="/documentation/">Photographs of the installation</Link></p>
       <p><a href={CREDITS_URL}>Credits: who made what</a></p>
+      <p>Photographs © Chris-Armel Iradukunda, all rights reserved. <a href={RIGHTS_URL}>Rights and licences</a></p>
       <p><a href={SITE_URL}>About the exhibition</a></p>
     </main>
   )

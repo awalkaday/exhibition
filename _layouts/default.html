@@ -9,7 +9,7 @@
 
 {% seo %}
     {% include head-custom.html %}
-    <style>#main_content table { width: 100%; } #main_content td { vertical-align: top; } #main_content thead { display: none; } @media print, screen and (max-width: 640px) { #project_title { font-size: 2em; } }</style>
+    <style>#main_content code { overflow-wrap: anywhere; } #main_content table { width: 100%; } #main_content td { vertical-align: top; } #main_content thead { display: none; } @media print, screen and (max-width: 640px) { #project_title { font-size: 2em; } }</style>
   </head>
 
   <body>
@@ -33,8 +33,9 @@
     <div id="footer_wrap" class="outer">
       <footer class="inner">
         <p class="copyright">Published online from <strong>Belgium</strong> by <a href="https://github.com/daqhris">daqhris</a>, with code by daqhris and Claude, an AI (<a href="{{ '/credits' | relative_url }}">credits</a>)<br>
+        Photographs, films and texts © 2024 - 2026 Chris-Armel Iradukunda, all rights reserved (<a href="{{ '/rights' | relative_url }}">rights and licences</a>)<br>
         Source code: <a href="https://github.com/awalkaday/exhibition" target="_blank" rel="noopener noreferrer">github.com/awalkaday/exhibition</a></p>
-        <p><img src="https://raw.githubusercontent.com/awalkaday/awalkaday-art/master/assets/icons/awalkaday-logo-1x1.png" alt="website logo" width="100" height="100" /></p>
+        <p><img src="{{ '/assets/icons/icon-192.png' | relative_url }}" alt="awalkaday.art logo: a person walking through a city" width="100" height="100" /></p>
       </footer>
     </div>
   </body>

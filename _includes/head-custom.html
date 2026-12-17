@@ -1,0 +1,8 @@
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
+    <link rel="icon" href="{{ '/assets/icons/icon-96.png' | relative_url }}" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
+    <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+    <link rel="license" type="application/rsl+xml" href="{{ '/license.xml' | relative_url }}">
+    <meta name="theme-color" content="#212121">
+    <meta name="robots" content="{% if page.url contains '404' %}noindex{% else %}max-image-preview:large{% endif %}">
+    {% if page.url == '/' %}{% include exhibitions.html %}{% endif %}

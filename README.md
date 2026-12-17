@@ -19,7 +19,7 @@ Now the room stands a second time, on walls that only exist in a browser. It was
 #### How to take part
 
 1. __Enter.__ Evening or day, the light is yours to switch.
-2. __Look.__ Walk up to the projection and leaf through the marks, or scroll through [the list](https://exhibition.awalkaday.art/simulation-2/#/list).
+2. __Look.__ Walk up to the projection and leaf through the marks, or scroll through [the list](https://exhibition.awalkaday.art/simulation-2/list/).
 3. __Name.__ Choose a photograph and suggest a name, in any language.
 4. __Sign,__ or stay anonymous like the hands that made the marks.
 5. __Come back.__ The artist adds names by hand, next to those already on the walls.
@@ -28,11 +28,12 @@ _Any work of art needs a title… Toute œuvre d'art a besoin d'un nom…_
 
 #### Around the room
 
-- [All 123 photographs, with descriptions](https://exhibition.awalkaday.art/simulation-2/#/list), also for screen readers and browsers without 3D
-- [What hung on the walls](https://exhibition.awalkaday.art/simulation-2/#/list): the exhibition label, the artist's biography, and the sheets with visitors' names
-- [Colour photographs of the installation](https://exhibition.awalkaday.art/simulation-2/#/documentation)
+- [All 123 photographs, with descriptions](https://exhibition.awalkaday.art/simulation-2/list/), also for screen readers and browsers without 3D
+- [What hung on the walls](https://exhibition.awalkaday.art/simulation-2/list/): the exhibition label, the artist's biography, and the sheets with visitors' names
+- [Colour photographs of the installation](https://exhibition.awalkaday.art/simulation-2/documentation/)
 - [The slideshow, as a video](https://exhibition.awalkaday.art/simulation-2/slideshow/marks-loop.mp4)
 - [Credits: who made what](https://exhibition.awalkaday.art/credits)
+- [Rights and licences](https://exhibition.awalkaday.art/rights), also for AI
 
 #### On brick-and-mortar walls
 

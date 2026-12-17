@@ -1,0 +1,18 @@
+# Search engines and AI assistants are welcome to read this site and answer from it,
+# with credit to the artist and a link. The photographs, films and texts are artworks,
+# all rights reserved: AI training needs a paid licence, agreed first.
+# Terms for people: https://exhibition.awalkaday.art/rights
+# Terms for machines (RSL 1.0): https://exhibition.awalkaday.art/license.xml
+#
+# search:   building a search index and showing links and short excerpts
+# ai-input: putting content into AI models, such as retrieval or grounding
+# ai-train: training or fine-tuning AI models
+# These are express reservations of rights under Article 4 of Directive (EU) 2019/790.
+
+License: https://exhibition.awalkaday.art/license.xml
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://exhibition.awalkaday.art/sitemap.xml

@@ -5,6 +5,7 @@
 // src/gallery/load.ts
 // Fetching the two thumbnail atlases, at the size this device can use.
 
+import { BASE } from '../lib/base'
 import { LinearFilter, LinearMipmapLinearFilter, SRGBColorSpace, Texture, TextureLoader, WebGLRenderer } from 'three'
 import type { Gallery } from './types'
 
@@ -26,7 +27,7 @@ export type Quality = 'low' | 'high'
 export const chooseQuality = (touch: boolean, maxTextureSize: number): Quality =>
   touch || maxTextureSize < 4096 ? 'low' : 'high'
 
-export const atlasUrl = (file: string) => `${import.meta.env.BASE_URL}data/${file}`
+export const atlasUrl = (file: string) => `${BASE}data/${file}`
 
 /** Ask a throwaway context what the GPU allows, before choosing which atlases to fetch. */
 export function probeCapabilities(): { maxTextureSize: number; maxAnisotropy: number } {

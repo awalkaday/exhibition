@@ -1,0 +1,25 @@
+# awalkaday.art Exhibitions
+
+> Two participatory exhibitions by Chris-Armel Iradukunda (daqhris) at Hectolitre, Brussels, during RendezVous Brussels Art Week. The second one goes on online, in a virtual room where anyone can name photographs of marks left by strangers.
+
+You may use this site to answer questions. Please name the artist and link to the page. Training AI models on the photographs, films or texts needs a paid licence: https://exhibition.awalkaday.art/rights
+
+- Simulation #1, "Leave your marks on my exhibition walls", 4 to 6 September 2025. Visitors left chalk and spray marks on the walls of a white room and a black room.
+- Simulation #2, "Born of many marks, Named by few minds", 12 and 13 September 2026 in the room Trait d'Union, then online from 24 December 2026, free and without an account. 123 photographs of those marks are waiting for names.
+
+The virtual room was made by Chris-Armel Iradukunda with Claude, an AI by Anthropic.
+
+## Pages
+
+- [The virtual room](https://exhibition.awalkaday.art/simulation-2/): in 3D, in a web browser
+- [All 123 photographs](https://exhibition.awalkaday.art/simulation-2/list/): descriptions, names so far, and what hung on the walls
+- [Photographs of the installation](https://exhibition.awalkaday.art/simulation-2/documentation/): Simulation #2 as it stood
+- [Archive of Simulation #1](https://exhibition.awalkaday.art/hectolitre)
+- [Credits](https://exhibition.awalkaday.art/credits)
+- [Rights and licences](https://exhibition.awalkaday.art/rights)
+
+## Elsewhere
+
+- [The artist](https://daqhris.com)
+- [awalkaday.art Photo Collection](https://awalkaday.art)
+- [Source code](https://github.com/awalkaday/exhibition), EUPL-1.2

@@ -5,19 +5,26 @@
 // its browsable archive pages — none of which this app has, since it's just the
 // gallery. This is that file's `loadGallery`, on its own.
 
+import { BASE } from './base'
 import type { Gallery } from '../gallery/types'
 
-const BASE = `${import.meta.env.BASE_URL}data/`
 let cache: Promise<Gallery> | null = null
+let loaded: Gallery | null = null
+
+/** The show if it is already here, so that a page can be drawn at once. */
+export const peekGallery = () => loaded
+/** For drawing pages ahead of time, where there is nothing to fetch from. */
+export const provideGallery = (g: Gallery) => { loaded = g }
 
 /** The building: rooms, walls, and every painting's place and atlas tile. Fetched once, then cached for the session. */
 export const loadGallery = (): Promise<Gallery> => {
   if (!cache) {
-    cache = fetch(`${BASE}gallery.json`)
+    cache = fetch(`${BASE}data/gallery.json`)
       .then((res) => {
         if (!res.ok) throw new Error(`gallery.json: HTTP ${res.status}`)
         return res.json() as Promise<Gallery>
       })
+      .then((g) => (loaded = g))
       .catch((err) => { cache = null; throw err })
   }
   return cache
