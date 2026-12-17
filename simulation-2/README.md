@@ -1,34 +1,35 @@
 # Simulation #2
 
-A self-hosted, walletless 3D room — kiosk and online, no ID or wallet. The first
-room is **Trait d'Union**, the former shop on the street side of Hectolitre, with
-24 of the 123 mark photographs on its side walls and the slideshow of all of them
-on the back wall. It is also a try-out for showing other artists' work there.
+A self-hosted, walletless 3D room — kiosk and online, no ID or wallet. It is
+**Trait d'Union** at Hectolitre as it stood for Simulation #2 on 12 and 13
+September 2026, rebuilt from photographs of the installation: the slideshow of 123
+marks in the shop window, the three sheets on which visitors named them, the
+exhibition label, the website on the ceiling and the furniture.
 
 Open `/simulation-2/` for the room, `/simulation-2/#/list` for the same show as a
 plain page (screen readers, old phones, browsers without WebGL) and
-`/simulation-2/#/?project=14` to arrive in front of photograph no. 14.
+`/simulation-2/#/?project=3` to arrive in front of one of the sheets.
 
-## Changing the show
+## Changing things
 
 | To change | Edit |
 |---|---|
-| Which photographs hang, their order, texts, wall paint | `exhibitions/simulation-2.json` |
-| The room's size, door and window | `rooms/trait-d-union.json` |
+| Names, descriptions, texts, what hangs on the walls | `exhibitions/simulation-2.json` |
+| Sizes, positions and furniture, in metres | `rooms/trait-d-union.json` |
+| The pictures used in the room | `rooms/trait-d-union/` |
 
 Then run `npm run build:gallery` and commit what it writes in `public/data/`.
-Photographs live in `public/photos/`; a print's number is its place in that
-folder, 1 to 123, sorted by file name.
 
-**A named mark:** add `"naming": { "name": "…", "namer": "…", "namedAt": "2026-09-12T21:30:00+02:00" }`
-to its entry. The name then replaces "Untitled mark" in the room and the list.
+**Naming a photograph:** add its file name to `names` in the show file, with
+`"name"` and, if the visitor left one, `"clue"`. The numbers on the paper sheets do
+not follow the slideshow, so only names whose visitor wrote down which photograph
+was meant are entered so far.
 
-**Another show:** copy the file in `exhibitions/`, then
-`npm run build:gallery -- exhibitions/other.json`. One build holds one show.
+**The slideshow order** in the show file was read from the video itself. If the
+video is made again, the order has to be updated with it.
 
-**The room is an approximation.** Its 20 m2 are published on old.hectolitre.space;
-the 4 x 5 m split, the 3.2 m height and the openings are estimates from a photograph.
-One black wall recalls the black room of Simulation #1; it is not how the room is painted.
+**Measurements are estimates**, good to about 10-15 cm, worked out from the
+photographs with the 65 x 98 cm flip-chart sheets as the yardstick.
 
 ## What's here
 
@@ -62,11 +63,12 @@ One black wall recalls the black room of Simulation #1; it is not how the room i
   app shell that mounts the gallery as the only route. `GalleryPage`'s WebGL
   check and lazy-import of the engine are kept from the source, since they're
   what stops three.js from loading on a device that can't run it.
-- **`scripts/build-gallery.mjs`** — hangs a show in a room: writes `gallery.json`,
-  the texture atlases (full and phone size) and the list's pictures.
-- **`src/gallery/shopfront.ts`** — ours: the window, the door and the slideshow.
+- **`scripts/build-gallery.mjs`** — puts a show in a room: writes `gallery.json`,
+  the texture atlas (full and phone size) and the list's pictures.
+- **`src/gallery/interior.ts`** — ours: the room itself, its projections, stone,
+  mirror and furniture.
 - **`src/gallery/ViewCard.tsx`, `src/pages/ListPage.tsx`** — ours: the card in front
-  of a print, and the list version.
+  of a sheet or the projection, and the list version.
 
 Small changes to vendored files are described at the top of each file.
 

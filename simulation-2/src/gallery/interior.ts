@@ -1,0 +1,379 @@
+// simulation-2/src/gallery/interior.ts
+//
+// Ours, not vendored. Trait d'Union as it stood on 12-13 September 2026: the
+// doorway with its curtain, the projection in the shop window, the second one on
+// the ceiling, stone, and the furniture. Positions come from rooms/<room>.json.
+// The doorway, cabinet and ceiling projection carry straightened photographs; the
+// stone is drawn here; the furniture is plain boxes and cylinders.
+
+import {
+  BoxGeometry, CanvasTexture, CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  PlaneGeometry, PointLight, SRGBColorSpace, Shape, ShapeGeometry, SphereGeometry, TextureLoader, VideoTexture,
+  type BufferGeometry, type Material, type Object3D, type Texture,
+} from 'three'
+import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
+import type { Interior, Photo, Slideshow } from './types'
+import type { Obstacle } from './collide'
+
+export interface Props {
+  group: Group
+  obstacles: Obstacle[]
+  play(): void
+  /** Which photograph is showing, from 0. */
+  slide(): number
+  /** Show one photograph and hold it there. */
+  hold(slide: number): void
+  release(): void
+  dispose(): void
+}
+
+/** The same stones every visit. */
+function seeded(seed: number) {
+  return () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+}
+
+/** Slabs of odd marble, cut to fit: the floor with large ones, the walls with small. Splits a rectangle until pieces are small enough. */
+function stone(w: number, h: number, piece: number, palette: string[], seed: number): HTMLCanvasElement {
+  const canvas = document.createElement('canvas')
+  const scale = 1024 / Math.max(w, h)
+  canvas.width = Math.round(w * scale)
+  canvas.height = Math.round(h * scale)
+  const ctx = canvas.getContext('2d')!
+  const rand = seeded(seed)
+  ctx.fillStyle = '#22201d'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  const cut = (x: number, y: number, cw: number, ch: number) => {
+    const big = piece * (0.45 + rand() * 1.25)
+    if (Math.max(cw, ch) > big * 1.6 || cw * ch > big * big * 1.5) {
+      const at = 0.35 + rand() * 0.3
+      if (cw > ch) { cut(x, y, cw * at, ch); cut(x + cw * at, y, cw * (1 - at), ch) }
+      else { cut(x, y, cw, ch * at); cut(x, y + ch * at, cw, ch * (1 - at)) }
+      return
+    }
+    const px = x * scale + 1, py = y * scale + 1, pw = cw * scale - 2, ph = ch * scale - 2
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(px, py, pw, ph)
+    ctx.clip()
+    ctx.fillStyle = palette[Math.floor(rand() * palette.length)]
+    ctx.fill()
+    for (let i = 0; i < 14; i++) {   // clouds
+      const r = (0.15 + rand() * 0.5) * Math.max(pw, ph), x0 = px + rand() * pw, y0 = py + rand() * ph
+      const cloud = ctx.createRadialGradient(x0, y0, 0, x0, y0, r)
+      const ink = rand() < 0.5 ? '255,246,230' : '18,14,10'
+      cloud.addColorStop(0, `rgba(${ink},${0.05 + rand() * 0.07})`)
+      cloud.addColorStop(1, `rgba(${ink},0)`)
+      ctx.fillStyle = cloud
+      ctx.fillRect(px, py, pw, ph)
+    }
+    for (let i = 0; i < 2; i++) {   // thin broken veins
+      ctx.strokeStyle = `rgba(235,225,210,${0.05 + rand() * 0.12})`
+      ctx.lineWidth = 0.6 + rand()
+      ctx.beginPath()
+      let x1 = px + rand() * pw, y1 = py + rand() * ph
+      const turn = rand() * Math.PI
+      ctx.moveTo(x1, y1)
+      for (let k = 0; k < 7; k++) {
+        x1 += Math.cos(turn + rand() - 0.5) * pw * 0.14
+        y1 += Math.sin(turn + rand() - 0.5) * ph * 0.14
+        ctx.lineTo(x1, y1)
+      }
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
+  cut(0, 0, w, h)
+  return canvas
+}
+const FLOOR = ['#8d8575', '#7c7568', '#978e7d', '#3b3a3b', '#2f2e30', '#454345', '#6a4a42', '#5e5a55', '#857c6d']
+const MOSAIC = ['#26282b', '#1f2124', '#33363a', '#8c8474', '#a39a88', '#5a3d36', '#6d4a40', '#b8b0a0', '#2c2e31', '#4d4a45']
+
+export function buildInterior(room: Interior | undefined, show: Slideshow | undefined, photos: Photo[], fine: boolean): Props {
+  const group = new Group()
+  const geometries: BufferGeometry[] = []
+  const materials: Material[] = []
+  const textures: Texture[] = []
+  const obstacles: Obstacle[] = []
+  const extra: Array<() => void> = []
+  let video: HTMLVideoElement | null = null
+  let lit: MeshBasicMaterial | null = null
+  let moving: VideoTexture | null = null
+  let still: CanvasTexture | null = null
+  const seconds = show?.seconds ?? 5
+  /** The photograph being held, or -1 while the slideshow runs. */
+  let held = -1
+  const project = (picture: Texture) => {
+    if (!lit) return
+    lit.map = picture
+    lit.color.set(0xf4f2ee)
+    lit.needsUpdate = true
+  }
+
+  const keep = <M extends Material>(m: M): M => { materials.push(m); return m }
+  const matte = (color: number, roughness = 0.7, metalness = 0) => keep(new MeshStandardMaterial({ color, roughness, metalness }))
+  const add = (parent: Object3D, g: BufferGeometry, m: Material, x: number, y: number, z: number): Mesh => {
+    geometries.push(g)
+    const o = new Mesh(g, m)
+    o.position.set(x, y, z)
+    parent.add(o)
+    return o
+  }
+  const box = (parent: Object3D, m: Material, w: number, h: number, d: number, x: number, y: number, z: number) =>
+    add(parent, new BoxGeometry(w, h, d), m, x, y, z)
+  const rod = (parent: Object3D, m: Material, r: number, h: number, x: number, y: number, z: number, top = r) =>
+    add(parent, new CylinderGeometry(top, r, h, 20), m, x, y, z)
+  const drawn = (canvas: HTMLCanvasElement) => {
+    const t = new CanvasTexture(canvas)
+    t.colorSpace = SRGBColorSpace
+    t.anisotropy = 8
+    textures.push(t)
+    return t
+  }
+  const loader = new TextureLoader()
+  const photo = (name: string) => {
+    const t = loader.load(`${import.meta.env.BASE_URL}data/room/${name}.jpg`)
+    t.colorSpace = SRGBColorSpace
+    t.anisotropy = 8
+    textures.push(t)
+    return t
+  }
+
+  if (room) {
+    const { width: W, depth: D, height: H, stoneFrom: S, lowCeiling: L, window: win, screen, doorway } = room
+    const black = matte(0x171615, 0.6)
+    const grey = matte(0x8e8d8a, 0.8)
+
+    // ---- shell ----
+    const floor = add(group, new PlaneGeometry(W, D), keep(new MeshStandardMaterial({ map: drawn(stone(W, D, 0.62, FLOOR, 11)), roughness: 0.55 })), W / 2, 0.002, D / 2)
+    floor.rotation.x = -Math.PI / 2
+    // Towards the street the plaster stops, the walls turn to stone and the ceiling drops.
+    box(group, matte(0x75726d, 0.9), W, H - L, D - S, W / 2, (H + L) / 2, (S + D) / 2)
+    for (const z of [S + 0.45, S + 1.05]) box(group, black, W, 0.04, 0.04, W / 2, L - 0.12, z)
+    const wallStone = add(group, new PlaneGeometry(D - S, L), keep(new MeshStandardMaterial({ map: drawn(stone(D - S, L, 0.3, MOSAIC, 5)), roughness: 0.45 })), 0.006, L / 2, (S + D) / 2)
+    wallStone.rotation.y = Math.PI / 2
+    box(group, matte(0xd9d4c6, 0.6), 0.1, 0.4, 0.34, 0.05, 1.5, S + 0.75)   // the fuse box
+    const farStone = add(group, new PlaneGeometry(D - S, L), wallStone.material as Material, W - 0.006, L / 2, (S + D) / 2)
+    farStone.rotation.y = -Math.PI / 2
+
+    // The old mirror above the stone, with its broken lower edge.
+    const span = D - S
+    const edge = new Shape()
+    edge.moveTo(-span / 2, 1.32)
+    edge.bezierCurveTo(-span / 2 + 0.55, 1.3, -0.1, 1.15, 0.12, 0.9)
+    edge.lineTo(span / 2, 0.86)
+    edge.lineTo(span / 2, L)
+    edge.lineTo(-span / 2, L)
+    const glass = new ShapeGeometry(edge, 16)
+    geometries.push(glass)
+    const mirror = new Reflector(glass, { textureWidth: fine ? 1024 : 512, textureHeight: fine ? 1024 : 512, color: 0x9a9d9c, clipBias: 0.003 })
+    // Facing into the room, so the shape's left is the window end: turn it round.
+    glass.scale(-1, 1, 1)
+    const index = glass.getIndex()!
+    for (let i = 0; i < index.count; i += 3) { const a = index.getX(i); index.setX(i, index.getX(i + 2)); index.setX(i + 2, a) }
+    mirror.position.set(W - 0.012, 0, (S + D) / 2)
+    mirror.rotation.y = -Math.PI / 2
+    group.add(mirror)
+    extra.push(() => mirror.dispose())
+
+    // ---- the doorway and its curtain, as photographed ----
+    const cx = (doorway.from + doorway.to) / 2, dw = doorway.to - doorway.from
+    add(group, new PlaneGeometry(dw, doorway.height), keep(new MeshStandardMaterial({ map: photo(doorway.image), roughness: 1 })), cx, doorway.height / 2, 0.008)
+    box(group, matte(0xd8d4cb), dw + 0.3, 0.05, 0.02, cx, doorway.height + 0.05, 0.01)
+    box(group, matte(0x6d675c, 0.8), dw, 0.03, 0.12, cx, 0.015, 0.06)
+
+    // ---- the window: glass blocks at the foot, a shelf, the screen, curtains ----
+    const ww = win.to - win.from, wx = (win.from + win.to) / 2
+    box(group, matte(0x2b2a29), ww + 0.12, L, 0.03, wx, L / 2, D - 0.015)
+    const panes = [0xe3e8e5, 0xd3dbd9, 0xdde3df, 0xc6cfce].map((color) => keep(new MeshBasicMaterial({ color, toneMapped: false })))
+    const half = (ww - 0.2) / 2
+    for (const start of [win.from, win.to - half]) {
+      const cols = 6
+      for (let i = 0; i < cols; i++) for (let j = 0; j < 3; j++) {
+        add(group, new PlaneGeometry(half / cols - 0.014, 0.186), panes[(i * 3 + j * 5) % panes.length], start + (i + 0.5) * (half / cols), 0.12 + j * 0.2, D - 0.034).rotation.y = Math.PI
+      }
+    }
+    const daylight = new PointLight(0xdfeaf0, 0.7, 3.5, 2)
+    daylight.position.set(wx, 0.35, D - 0.35)
+    group.add(daylight)
+    box(group, black, ww + 0.1, 0.05, 0.34, wx, win.shelf, D - 0.17)
+    box(group, black, ww + 0.1, 0.14, 0.05, wx, win.shelf - 0.09, D - 0.05)
+    box(group, grey, 0.09, L, 0.12, win.to + 0.05, L / 2, D - 0.06)
+    box(group, grey, 0.38, L, 0.1, win.from - 0.19, L / 2, D - 0.05)
+    const folds = document.createElement('canvas')
+    folds.width = 1024
+    folds.height = 64
+    const ctx = folds.getContext('2d')!
+    const rand = seeded(3)
+    for (let x = 0; x < 1024;) {
+      const w = 12 + rand() * 34
+      const g = ctx.createLinearGradient(x, 0, x + w, 0)
+      g.addColorStop(0, '#5d5c59'); g.addColorStop(0.5, '#8b8a86'); g.addColorStop(1, '#565552')
+      ctx.fillStyle = g
+      ctx.fillRect(x, 0, w + 1, 64)
+      x += w
+    }
+    const top = screen.y + screen.h / 2
+    add(group, new PlaneGeometry(ww, L - top + 0.1), keep(new MeshStandardMaterial({ map: drawn(folds), roughness: 1 })), wx, (L + top - 0.1) / 2, D - 0.08).rotation.y = Math.PI
+    box(group, matte(0xb4a999, 0.8), screen.w + 0.06, screen.h + 0.06, 0.03, screen.x, screen.y, D - 0.117)
+    const unlit = keep(new MeshBasicMaterial({ color: 0x6f6d6a }))   // the projector's black, which is never black
+    add(group, new PlaneGeometry(screen.w, screen.h), unlit, screen.x, screen.y, D - 0.134).rotation.y = Math.PI
+
+    if (show) {
+      video = document.createElement('video')
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto' })
+      const texture = new VideoTexture(video)
+      texture.colorSpace = SRGBColorSpace
+      const [from, to] = show.crop
+      texture.repeat.set(to - from, 1)
+      texture.offset.set(from, 0)
+      textures.push(texture)
+      moving = texture
+      const picture = lit = keep(new MeshBasicMaterial({ color: 0x8a8885, toneMapped: false }))
+      const side = screen.h * 0.95
+      add(group, new PlaneGeometry(side, side), picture, screen.x, screen.y, D - 0.146).rotation.y = Math.PI
+      video.addEventListener('loadeddata', () => { if (held < 0) project(texture) }, { once: true })
+      video.src = `${import.meta.env.BASE_URL}${show.src}`
+      const glow = new PointLight(0xf2f4ff, 1.6, 5, 2)
+      glow.position.set(screen.x, screen.y, D - 0.7)
+      group.add(glow)
+    }
+
+    const c = room.ceilingProjection
+    const above = add(group, new PlaneGeometry(c.w, c.h), keep(new MeshBasicMaterial({ map: photo(c.image), toneMapped: false })), c.x, H - 0.01, c.z)
+    above.rotation.set(Math.PI / 2, 0, ((180 + c.turn) * Math.PI) / 180)
+
+    // ---- furniture: each piece is built facing +z, then turned ----
+    const oak = matte(0x8a5a2c, 0.55), oakDark = matte(0x6a4020, 0.6), cane = matte(0xb98d50, 0.8), bamboo = matte(0xc08a45, 0.5)
+    const leather = matte(0x5a1a20, 0.5), legs = matte(0x4a3626, 0.6), steel = matte(0xb9bcbe, 0.3, 0.8), white = matte(0xe9e8e4, 0.5)
+    const orange = matte(0xd8601c, 0.45), mustard = matte(0xb98a3c, 0.85), dark = matte(0x1c1c1e, 0.5)
+    const pieces: Record<string, { r: number; build(g: Group): void }> = {
+      cabinet: { r: 0.5, build: (g) => {
+        box(g, matte(0x4a2012, 0.45), 1.1, 1.94, 0.4, 0, 0.97, 0)
+        add(g, new PlaneGeometry(1.12, 1.94), keep(new MeshStandardMaterial({ map: photo('cabinet'), roughness: 0.5 })), 0, 0.97, 0.202)
+        box(g, matte(0x3a180d, 0.45), 1.2, 0.08, 0.48, 0, 1.96, 0)
+        box(g, dark, 1.2, 1.05, 0.06, 0, 2.55, -0.16)   // the old door it stands against
+        box(g, matte(0xb9a58e), 0.8, 0.2, 0.02, 0, 2.15, -0.12)
+      } },
+      redChair: { r: 0.12, build: (g) => {
+        box(g, leather, 0.46, 0.09, 0.44, 0, 0.45, 0)
+        box(g, leather, 0.44, 0.36, 0.06, 0, 0.83, -0.2)
+        for (const x of [-0.19, 0.19]) { box(g, legs, 0.045, 0.98, 0.045, x, 0.49, -0.2); box(g, legs, 0.05, 0.41, 0.05, x, 0.205, 0.18) }
+        box(g, legs, 0.38, 0.035, 0.03, 0, 0.16, 0)
+        for (const x of [-0.19, 0.19]) box(g, legs, 0.03, 0.035, 0.36, x, 0.12, 0)
+      } },
+      stool: { r: 0.1, build: (g) => {
+        rod(g, leather, 0.17, 0.07, 0, 0.74, 0)
+        for (let i = 0; i < 4; i++) {
+          const a = Math.PI / 4 + (i * Math.PI) / 2
+          const leg = box(g, dark, 0.03, 0.73, 0.03, Math.cos(a) * 0.155, 0.36, Math.sin(a) * 0.155)
+          leg.rotation.set(-Math.sin(a) * 0.09, 0, Math.cos(a) * 0.09)
+        }
+        for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2; box(g, dark, i % 2 ? 0.24 : 0.02, 0.02, i % 2 ? 0.02 : 0.24, Math.cos(a) * 0.12, 0.26, Math.sin(a) * 0.12) }
+        // The orange donkey cart that held the red markers.
+        rod(g, orange, 0.035, 0.075, 0.05, 0.825, 0, 0.055)
+        box(g, orange, 0.07, 0.05, 0.035, -0.05, 0.825, 0)
+        box(g, orange, 0.035, 0.05, 0.03, -0.085, 0.865, 0)
+        for (const z of [-0.05, 0.05]) rod(g, dark, 0.026, 0.012, 0.05, 0.803, z).rotation.x = Math.PI / 2
+        rod(g, matte(0xc01818), 0.008, 0.1, 0.06, 0.9, 0).rotation.z = -0.2
+      } },
+      projectorStand: { r: 0.2, build: (g) => {
+        for (const x of [-0.21, 0.21]) for (const z of [-0.17, 0.17]) rod(g, bamboo, 0.018, 0.98, x, 0.49, z)
+        for (const y of [0.14, 0.97]) for (const z of [-0.17, 0.17]) box(g, bamboo, 0.44, 0.03, 0.03, 0, y, z)
+        box(g, cane, 0.02, 0.8, 0.33, -0.21, 0.55, 0)
+        box(g, cane, 0.42, 0.8, 0.012, 0, 0.55, -0.17)
+        box(g, bamboo, 0.46, 0.02, 0.38, 0, 0.985, 0)
+        box(g, white, 0.3, 0.09, 0.25, 0, 1.045, 0)
+        rod(g, dark, 0.035, 0.02, 0.07, 1.045, 0.13).rotation.x = Math.PI / 2
+        rod(g, keep(new MeshBasicMaterial({ color: 0xeaf2ff, toneMapped: false })), 0.026, 0.024, 0.07, 1.045, 0.13).rotation.x = Math.PI / 2
+      } },
+      desk: { r: 0.42, build: (g) => {
+        box(g, oak, 1.2, 0.04, 0.6, 0, 0.76, 0)
+        for (const x of [-0.42, 0.42]) box(g, oakDark, 0.34, 0.5, 0.52, x, 0.47, 0)
+        box(g, oakDark, 0.5, 0.12, 0.5, 0, 0.67, 0)
+        box(g, oak, 1.2, 0.13, 0.04, 0, 0.84, 0.28)
+        for (const x of [-0.59, 0.59]) box(g, oak, 0.03, 0.1, 0.58, x, 0.82, 0)
+        for (const x of [-0.6, 0.6]) for (const z of [-0.27, 0.29]) rod(g, steel, 0.014, 0.74, x, 0.37, z)
+        box(g, white, 0.62, 0.003, 0.42, 0.04, 0.783, -0.04)
+        box(g, steel, 0.34, 0.018, 0.23, 0.05, 0.793, -0.05)
+        const lid = box(g, dark, 0.34, 0.22, 0.012, 0.05, 0.9, 0.095)
+        lid.rotation.x = 0.25
+        const face = add(lid, new PlaneGeometry(0.31, 0.19), keep(new MeshBasicMaterial({ color: 0xb9bac6, toneMapped: false })), 0, 0, -0.007)
+        face.rotation.y = Math.PI
+        // The small round projector, throwing the website on the ceiling.
+        rod(g, white, 0.048, 0.15, 0.36, 0.855, 0.02)
+        rod(g, keep(new MeshBasicMaterial({ color: 0xdfeeff, toneMapped: false })), 0.02, 0.004, 0.36, 0.933, 0.02)
+      } },
+      officeChair: { r: 0.16, build: (g) => {
+        box(g, mustard, 0.44, 0.06, 0.42, 0, 0.47, 0)
+        box(g, mustard, 0.38, 0.22, 0.04, 0, 0.86, -0.2).rotation.x = -0.1
+        box(g, dark, 0.05, 0.36, 0.02, 0, 0.64, -0.21)
+        rod(g, dark, 0.025, 0.36, 0, 0.26, 0)
+        for (let i = 0; i < 5; i++) { const a = (i * 2 * Math.PI) / 5; const f = box(g, dark, 0.28, 0.03, 0.04, Math.cos(a) * 0.14, 0.07, -Math.sin(a) * 0.14); f.rotation.y = a }
+      } },
+      lamp: { r: 0.05, build: (g) => {
+        const cream = matte(0xd9cfb4, 0.5)
+        rod(g, cream, 0.12, 0.025, 0, 0.0125, 0)
+        rod(g, cream, 0.01, 1.32, 0, 0.66, 0)
+        box(g, cream, 0.2, 0.018, 0.018, -0.1, 1.32, 0)
+        const shade = rod(g, keep(new MeshStandardMaterial({ color: 0xd9cfb4, roughness: 0.5, side: DoubleSide })), 0.085, 0.13, -0.2, 1.29, 0.02, 0.035)
+        shade.rotation.z = -0.35
+        add(g, new SphereGeometry(0.035, 12, 8), keep(new MeshBasicMaterial({ color: 0xffe2ae, toneMapped: false })), -0.215, 1.24, 0.02)
+        const light = new PointLight(0xffb45e, 1.7, 3.2, 2)
+        light.position.set(-0.24, 1.15, 0.05)
+        g.add(light)
+      } },
+    }
+    for (const o of room.objects) {
+      const piece = pieces[o.kind]
+      if (!piece) { console.warn(`interior: no such object: ${o.kind}`); continue }
+      const g = new Group()
+      piece.build(g)
+      g.position.set(o.x, 0, o.z)
+      g.rotation.y = (o.turn * Math.PI) / 180
+      group.add(g)
+      obstacles.push({ x: o.x, z: o.z, r: piece.r })
+    }
+  }
+
+  return {
+    group,
+    obstacles,
+    /** Muted video may start by itself nearly everywhere; where it may not, the engine calls again on the first tap. */
+    play() { if (held < 0) void video?.play().catch(() => {}) },
+    slide: () => (held >= 0 ? held : video ? Math.floor((video.currentTime + 0.05) / seconds) : 0),
+    /** The photograph itself rather than a place in the video: sharper, and jumping in a video needs the server's help. */
+    hold(n) {
+      held = n
+      video?.pause()
+      const image = new Image()
+      image.onload = () => {
+        if (held !== n) return   // the visitor has moved on
+        const canvas = document.createElement('canvas')
+        canvas.width = canvas.height = Math.min(1600, image.naturalWidth)
+        canvas.getContext('2d')?.drawImage(image, 0, 0, canvas.width, canvas.height)
+        const old = still
+        still = new CanvasTexture(canvas)
+        still.colorSpace = SRGBColorSpace
+        project(still)
+        old?.dispose()
+      }
+      image.src = `${import.meta.env.BASE_URL}${photos[n].photo}`
+    },
+    release() {
+      held = -1
+      if (moving && video && video.readyState >= 2) project(moving)
+      void video?.play().catch(() => {})
+    },
+    dispose() {
+      if (video) { video.pause(); video.removeAttribute('src'); video.load() }
+      still?.dispose()
+      for (const f of extra) f()
+      for (const t of textures) t.dispose()
+      for (const m of materials) m.dispose()
+      for (const g of geometries) g.dispose()
+    },
+  }
+}

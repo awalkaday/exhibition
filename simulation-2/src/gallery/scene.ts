@@ -1,6 +1,7 @@
 // Vendored from KilledByAPixel/fxhashArchive (github.com/KilledByAPixel/fxhashArchive),
 // MIT licensed — see simulation-2/THIRD_PARTY_LICENSES/fxhashArchive-LICENSE.
-// Unmodified from the source unless noted below.
+// Changed here: a room can set its ceiling colour, and one without gallery
+// strips (`unlit`) gets softer general light, so its own lamps show.
 
 // The building as three.js objects. Lit like a gallery, unlit where the art is:
 // the walls take light so the rooms read as rooms, the paintings do not, so a
@@ -171,7 +172,7 @@ export function buildScene(
   // Unlit on purpose: a face that points down gets nothing from lights placed
   // above it, so no amount of lighting makes a Lambert ceiling bright. A flat
   // white is what a gallery ceiling looks like anyway.
-  add('ceilings', new Mesh(buildCeilingGeometry(gallery.rooms), new MeshBasicMaterial({ color: 0xd9d9d9 })))
+  add('ceilings', new Mesh(buildCeilingGeometry(gallery.rooms), new MeshBasicMaterial({ color: gallery.rooms[0]?.ceiling ?? 0xd9d9d9 })))
 
   // Lamplight on the wall behind each painting, drawn before the frames and
   // paintings so it sits under them. Additive, so it brightens the wall it lands
@@ -258,6 +259,7 @@ export function buildScene(
   key.position.set(2, 8, -3)
   const fill = new DirectionalLight(0xcfe0ff, 0.3)
   fill.position.set(-3, 6, 4)
+  if (gallery.rooms[0]?.unlit) { hemi.intensity = 0.75; key.intensity = 0.35; fill.intensity = 0.25 }
   scene.add(hemi, key, key.target, fill)
 
   return {

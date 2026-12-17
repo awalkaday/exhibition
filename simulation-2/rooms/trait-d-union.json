@@ -1,10 +1,26 @@
 {
   "id": "trait-d-union",
   "title": "Trait d'Union",
-  "note": "First approximation, not a survey. The floor area (20 m2) is the one published on old.hectolitre.space/espaces.html; the 4 x 5 m split, the height and the openings are estimated from a photograph of the street front. Measure the room, edit the numbers (metres) and run: npm run build:gallery",
-  "width": 4.0,
-  "depth": 5.0,
-  "height": 3.2,
-  "door": { "from": 0.12, "to": 0.98, "height": 2.2 },
-  "window": { "from": 1.35, "to": 3.85, "sill": 0.8, "top": 2.6, "lettering": "TRAIT D'UNION" }
+  "note": "Metres. Estimated from 98 photographs taken on 17 September 2026 (18 mm lens), taking the flip-chart sheets as the standard 65 x 98 cm. Good to about 10-15 cm. Replace with tape-measured numbers and run: npm run build:gallery. x runs along the street front, 0 at the wall with the first two sheets; z runs from the doorway wall (0) to the street window.",
+  "width": 4.2,
+  "depth": 4.8,
+  "height": 3.4,
+  "plaster": "#dedad1",
+  "ceiling": "#b9b6b0",
+  "stoneFrom": 3.1,
+  "lowCeiling": 3.1,
+  "doorway": { "from": 1.47, "to": 3.03, "height": 2.95, "image": "doorway" },
+  "window": { "from": 1.55, "to": 4.1, "shelf": 0.85 },
+  "screen": { "x": 2.85, "y": 1.66, "w": 2.4, "h": 1.5 },
+  "ceilingProjection": { "x": 3.0, "z": 1.5, "w": 1.25, "h": 0.7, "turn": -25, "image": "ceiling" },
+  "objects": [
+    { "kind": "cabinet", "x": 0.66, "z": 4.56, "turn": 180 },
+    { "kind": "redChair", "x": 0.36, "z": 3.25, "turn": 90 },
+    { "kind": "stool", "x": 0.42, "z": 1.55, "turn": 0 },
+    { "kind": "redChair", "x": 0.42, "z": 0.42, "turn": 45 },
+    { "kind": "projectorStand", "x": 2.62, "z": 1.5, "turn": 4 },
+    { "kind": "desk", "x": 3.4, "z": 1.62, "turn": -32 },
+    { "kind": "officeChair", "x": 3.66, "z": 1.0, "turn": -50 },
+    { "kind": "lamp", "x": 4.0, "z": 0.42, "turn": 0 }
+  ]
 }

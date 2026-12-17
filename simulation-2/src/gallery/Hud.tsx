@@ -27,6 +27,8 @@ interface Props {
   /** A coarse pointer: no pointer lock, different hints. */
   touch: boolean
   onTeleport: (room: Room) => void
+  /** Straight to the projection, where the photographs can be leafed through. */
+  onPhotographs?: () => void
   /** The lobby's wall text. No text, no About button — old gallery.json has none. */
   about?: AboutPanel[]
 }
@@ -35,7 +37,7 @@ interface Props {
  * The little that sits over the canvas. Everything is pointer-events: none except
  * the controls, so the canvas still gets the clicks that lock the pointer.
  */
-export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, onTeleport, about }: Props) {
+export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, onTeleport, onPhotographs, about }: Props) {
   // Both panels hang off the same corner, so at most one is ever open.
   const [panel, setPanel] = useState<'rooms' | 'about' | null>(null)
   const open = panel === 'rooms'
@@ -77,6 +79,7 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
             Rooms
           </button>
         )}
+        {onPhotographs && <button className="load-more gallery-rooms-button" onClick={onPhotographs}>Photos</button>}
         <Link className="load-more gallery-rooms-button" to="/list">List</Link>
         {about && about.length > 0 && (
           <button className="load-more gallery-rooms-button" onClick={() => setPanel((p) => (p === 'about' ? null : 'about'))} aria-expanded={panel === 'about'}>
@@ -123,8 +126,8 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
       {mode === 'walk' && !panel && !acted && (
         <p className="gallery-hint gallery-hint-bottom">
           {touch
-            ? 'Drag to look · tap the floor to walk · tap a print to look closer'
-            : 'WASD to walk · click a print to look closer'}
+            ? 'Drag to look · tap the floor to walk · tap the projection or a sheet'
+            : 'WASD to walk · click the projection or a sheet to come closer'}
         </p>
       )}
     </div>

@@ -81,3 +81,6 @@ img { max-width: 100%; }
 .list img { display: block; width: 100%; height: auto; }
 .list li p { margin: 0.4rem 0 0; color: #ccc; }
 .list video { width: 100%; max-width: 48rem; }
+.gallery-card { max-width: min(40rem, calc(100vw - 2rem)); }
+.list h2 { margin: 3rem 0 0; font-size: 1.3rem; }
+.list .list-sheet { height: 22rem; width: auto; max-width: 100%; object-fit: contain; }

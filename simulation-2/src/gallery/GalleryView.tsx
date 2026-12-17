@@ -41,12 +41,35 @@ export default function GalleryView() {
   const [mode, setMode] = useState<Mode>('walk')
   const [view, setView] = useState<{ painting: Painting; rect: ScreenRect } | null>(null)
 
-  /** To the neighbouring print, in hanging order, round and round. */
+  /** Which photograph the projection shows while a visitor stands in front of it. */
+  const [slide, setSlide] = useState(0)
+  const atScreen = Boolean(view?.painting.slideshow)
+  useEffect(() => {
+    if (!atScreen) return
+    const read = () => setSlide(engineRef.current?.slide() ?? 0)
+    read()
+    const timer = window.setInterval(read, 200)
+    return () => window.clearInterval(timer)
+  }, [atScreen])
+
+  /** At the projection, the next photograph; anywhere else, the next thing in the room. Round and round. */
   const step = (by: 1 | -1) => {
-    if (!gallery || !view) return
+    const engine = engineRef.current
+    if (!gallery || !view || !engine) return
+    if (view.painting.slideshow && gallery.photos) {
+      const n = gallery.photos.length
+      const to = (engine.slide() + by + n) % n
+      engine.holdSlide(to)
+      setSlide(to)
+      return
+    }
     const n = gallery.paintings.length
     const i = gallery.paintings.findIndex((p) => p.project === view.painting.project)
-    engineRef.current?.approach(gallery.paintings[(i + by + n) % n])
+    engine.approach(gallery.paintings[(i + by + n) % n])
+  }
+  const toPhotographs = () => {
+    const screen = gallery?.paintings.find((p) => p.slideshow)
+    if (screen && !atScreen) engineRef.current?.approach(screen)
   }
   useEffect(() => {
     if (!view) return
@@ -124,18 +147,20 @@ export default function GalleryView() {
         <Hud
           rooms={gallery.rooms}
           roomTitle={room?.title}
-          caption={hovered ? `${hovered.name}, no. ${hovered.project}` : null}
+          caption={hovered ? hovered.name : null}
           locked={locked}
           mode={mode}
           touch={touch}
           about={gallery.about}
+          onPhotographs={gallery.slideshow ? toPhotographs : undefined}
           onTeleport={(r) => engineRef.current?.teleport(r.entry)}
         />
       )}
-      {view && mode === 'view' && (
+      {gallery && view && mode === 'view' && (
         <ViewCard
+          gallery={gallery}
           painting={view.painting}
-          total={gallery?.total}
+          slide={slide}
           touch={touch}
           onStep={step}
           onLeave={() => engineRef.current?.leaveView()}

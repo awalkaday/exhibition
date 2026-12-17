@@ -1,8 +1,8 @@
 // simulation-2/src/pages/ListPage.tsx
 //
-// Ours. The same show without the room: every print with a description, for
-// screen readers, old phones and anybody who would rather scroll. Also what a
-// browser without WebGL gets instead of an apology.
+// Ours. The same show without the room: all the photographs and the words on the
+// sheets, for screen readers, old phones and anybody who would rather scroll.
+// Also what a browser without WebGL gets instead of an apology.
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -19,30 +19,40 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
 
   if (failed) return <main className="list"><p>The list could not be loaded. Please reload the page.</p></main>
   if (!gallery) return <main className="list"><p>Loading…</p></main>
+  const photos = gallery.photos ?? []
   return (
     <main className="list">
       <h1>{gallery.title}</h1>
       <p>{gallery.subtitle}</p>
       {gallery.about?.[0] && <p>{gallery.about[0].lines.join(' ')}</p>}
       {noWebGL
-        ? <p>This browser cannot show the 3D room, so here are the prints hanging in it.</p>
+        ? <p>This browser cannot show the 3D room, so here is what was in it.</p>
         : <p><Link to="/">Enter the 3D room</Link></p>}
+
+      <h2>The naming sheets</h2>
       <ul>
-        {gallery.paintings.map((p) => (
-          <li key={p.project}>
-            <a href={`${BASE}${p.photo}`}><img src={`${BASE}${p.thumb}`} alt={p.alt ?? p.name} width="800" height="800" loading="lazy" /></a>
-            <p><strong>{p.name}</strong>, no. {p.project}</p>
+        {gallery.paintings.filter((p) => !p.slideshow).map((p) => (
+          <li key={p.slug}>
+            <a href={`${BASE}${p.photo}`}><img className="list-sheet" src={`${BASE}${p.photo}`} alt={p.name} loading="lazy" /></a>
+            <p><strong>{p.name}</strong></p>
             <p>{p.alt}</p>
-            {p.naming && <p>Named by {p.naming.namer || 'a visitor'}</p>}
           </li>
         ))}
       </ul>
-      {gallery.screen && (
-        <section>
-          <h2>{gallery.screen.title}</h2>
-          <video controls muted loop playsInline preload="none" src={`${BASE}${gallery.screen.src}`} />
-        </section>
-      )}
+
+      <h2>The {photos.length} photographs, in slideshow order</h2>
+      <ul>
+        {photos.map((p, i) => (
+          <li key={p.photo}>
+            <a href={`${BASE}${p.photo}`}>
+              <img src={`${BASE}${p.thumb}`} alt={p.alt ?? `Photograph ${i + 1}: marks left by visitors on a wall`} width="640" height="640" loading="lazy" />
+            </a>
+            <p><strong>{p.name ?? gallery.untitled}</strong>, {i + 1}</p>
+            {p.name && <p>Named by a visitor in September 2026</p>}
+            {p.alt && <p>{p.alt}</p>}
+          </li>
+        ))}
+      </ul>
       <p><a href={SITE_URL}>About the exhibition</a></p>
     </main>
   )
