@@ -64,6 +64,7 @@ const paintings = show.hangings.map((h, i) => {
   return {
     project: i + 1, slug: h.slug, name: h.name, artist: show.artist, year: 2026, room: room.id, ...at,
     y: h.y, w: h.w, h: h.h, tile: i, bare: true, alt: h.text, photo: `data/room/${h.image}.jpg`,
+    kind: h.kind, what: h.what, transcript: h.transcript, names: h.names,
   }
 })
 const s = room.screen

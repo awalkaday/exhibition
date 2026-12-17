@@ -75,6 +75,12 @@ export interface Painting {
   alt?: string
   /** The picture itself, relative to the app's root. */
   photo?: string
+  /** For paper on the wall: what it was, what it was for, and its words as printed. */
+  kind?: 'label' | 'biography' | 'sheet'
+  what?: string
+  transcript?: string[]
+  /** For a naming sheet: what visitors wrote, with the number of the line. */
+  names?: { line: number; name: string; clue?: string }[]
   naming?: Naming                     // absent until a visitor has named it
   /** Forward-compatible only. Unused this year — populated once the white cube is ported here. */
   tokenId?: number
