@@ -99,6 +99,92 @@ function stone(w: number, h: number, piece: number, palette: string[], seed: num
 const FLOOR = ['#8d8575', '#7c7568', '#978e7d', '#3b3a3b', '#2f2e30', '#454345', '#6a4a42', '#5e5a55', '#857c6d']
 const MOSAIC = ['#26282b', '#1f2124', '#33363a', '#8c8474', '#a39a88', '#5a3d36', '#6d4a40', '#b8b0a0', '#2c2e31', '#4d4a45']
 
+/**
+ * One half of the window's foot, `cols` wide: two rows of ribbed glass blocks and a
+ * third sunk into the floor, with the street behind them. `vents` are the columns of
+ * the top row that hold an air vent instead.
+ */
+function glassBlocks(cols: number, vents: number[], seed: number): HTMLCanvasElement {
+  const B = 128, SUNK = 28
+  const canvas = document.createElement('canvas')
+  canvas.width = cols * B
+  canvas.height = 2 * B + SUNK
+  const ctx = canvas.getContext('2d')!
+  const rand = seeded(seed)
+  ctx.fillStyle = '#191715'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  for (let i = 0; i < cols; i++) for (let j = 0; j < 3; j++) {
+    const x = i * B + 5, y = j * B + 4, w = B - 10, h = B - 8
+    if (j === 0 && vents.includes(i)) {
+      ctx.fillStyle = '#2b2624'
+      ctx.fillRect(x, y, w, h)
+      for (const k of [0.16, 0.5, 0.82]) {
+        const slat = ctx.createLinearGradient(0, y + h * k - 10, 0, y + h * k + 12)
+        slat.addColorStop(0, '#2b2624'); slat.addColorStop(0.5, '#b9b0aa'); slat.addColorStop(1, '#2b2624')
+        ctx.fillStyle = slat
+        ctx.fillRect(x + 4, y + h * k - 10, w - 8, 22)
+      }
+      continue
+    }
+    ctx.save()
+    ctx.beginPath()
+    ctx.roundRect(x, y, w, h, 7)
+    ctx.clip()
+    const light = 222 + rand() * 26
+    ctx.fillStyle = `rgb(${light},${light + 2},${light - 1})`
+    ctx.fillRect(x, y, w, h)
+    for (let k = 0; k < 4; k++) {   // the street, out of focus behind the glass
+      const at = x + rand() * w, spread = 12 + rand() * 30
+      const shape = ctx.createLinearGradient(at - spread, 0, at + spread, 0)
+      const ink = rand() < 0.6 ? '95,92,90' : '255,255,255'
+      shape.addColorStop(0, `rgba(${ink},0)`); shape.addColorStop(0.5, `rgba(${ink},${0.1 + rand() * 0.16})`); shape.addColorStop(1, `rgba(${ink},0)`)
+      ctx.fillStyle = shape
+      ctx.fillRect(x, y, w, h)
+    }
+    for (let k = 0; k < 13; k++) {   // ribs, upright in front and level behind
+      const rx = x + ((k + 0.5) * w) / 13
+      ctx.fillStyle = 'rgba(70,80,78,0.2)'
+      ctx.fillRect(rx, y, 2.2, h)
+      ctx.fillStyle = 'rgba(255,255,255,0.5)'
+      ctx.fillRect(rx + 2.2, y, 1.6, h)
+      ctx.fillStyle = 'rgba(70,80,78,0.09)'
+      ctx.fillRect(x, y + ((k + 0.5) * h) / 13, w, 2)
+    }
+    ctx.strokeStyle = 'rgba(96,128,116,0.75)'   // the green of the thick edge
+    ctx.lineWidth = 9
+    ctx.strokeRect(x, y, w, h)
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)'
+    ctx.lineWidth = 2
+    ctx.strokeRect(x + 9, y + 9, w - 18, h - 18)
+    ctx.restore()
+  }
+  return canvas
+}
+
+/** Old dark boards, side by side along the length. */
+function boards(w: number, d: number): HTMLCanvasElement {
+  const canvas = document.createElement('canvas')
+  const scale = 400
+  canvas.width = Math.round(w * scale)
+  canvas.height = Math.round(d * scale)
+  const ctx = canvas.getContext('2d')!
+  const rand = seeded(21)
+  const wide = 0.14 * scale
+  for (let y = 0; y < canvas.height; y += wide) {
+    const k = rand() * 14
+    ctx.fillStyle = `rgb(${38 + k * 0.8},${28 + k * 0.6},${23 + k * 0.5})`
+    ctx.fillRect(0, y, canvas.width, wide)
+    for (let i = 0; i < 34; i++) {   // grain, and years of shoes
+      ctx.fillStyle = rand() < 0.65 ? `rgba(18,11,7,${0.1 + rand() * 0.2})` : `rgba(120,98,82,${0.04 + rand() * 0.08})`
+      ctx.fillRect(rand() * canvas.width - 80, y + rand() * wide, 60 + rand() * 420, 0.7 + rand() * 1.6)
+    }
+    ctx.fillStyle = '#120c08'
+    ctx.fillRect(0, y, canvas.width, 2.5)
+    ctx.fillRect(rand() * canvas.width, y, 2.5, wide)
+  }
+  return canvas
+}
+
 export function buildInterior(room: Interior | undefined, show: Slideshow | undefined, photos: Photo[], fine: boolean, tour?: Laptop): Props {
   const group = new Group()
   const geometries: BufferGeometry[] = []
@@ -162,6 +248,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
       texture?.dispose()
       film = texture = null
       showing(poster, 0xa8a8a8)
+      if (held < 0) void video?.play().catch(() => {})
     }
     return {
       painting: {
@@ -171,10 +258,13 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
       meshes: [face, reach],
       play() {
         if (film) return
+        video?.pause()   // one film at a time is easier on a modest computer
         const v = film = document.createElement('video')
         Object.assign(v, { muted: true, loop: true, playsInline: true })
         const moving = texture = new VideoTexture(v)
         moving.colorSpace = SRGBColorSpace
+        moving.repeat.set(0.984, 0.984)   // clear of the very edge, where decoders leave a green line
+        moving.offset.set(0.008, 0.008)
         v.addEventListener('loadeddata', () => { if (film === v) showing(moving, 0xffffff) }, { once: true })
         v.src = `${BASE}${t.src}`
         void v.play().catch(() => {})
@@ -228,6 +318,19 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     // ---- shell ----
     const floor = add(group, new PlaneGeometry(W, D), keep(new MeshStandardMaterial({ map: drawn(stone(W, D, 0.62, FLOOR, 11)), roughness: 0.55 })), W / 2, 0.002, D / 2)
     floor.rotation.x = -Math.PI / 2
+    // The desk's corner has a wooden floor, with a strip of mosaic where the stone meets it.
+    const p = room.platform
+    if (p) {
+      const pw = p.to - p.from
+      const wood = keep(new MeshStandardMaterial({ map: drawn(boards(pw, p.depth)), roughness: 0.7 }))
+      box(group, matte(0x2a1b13, 0.8), pw, 0.012, p.depth, p.from + pw / 2, 0.006, p.depth / 2)
+      add(group, new PlaneGeometry(pw, p.depth), wood, p.from + pw / 2, 0.0135, p.depth / 2).rotation.x = -Math.PI / 2
+      const cream = matte(0x9a917f, 0.6), slate = matte(0x35353a, 0.6)
+      box(group, cream, 0.2, 0.008, p.depth, p.from - 0.1, 0.004, p.depth / 2)
+      for (let z = 0.05; z < p.depth - 0.04; z += 0.1) for (const side of [0, 1]) {
+        box(group, slate, 0.05, 0.002, 0.05, p.from - 0.045 - side * 0.11, 0.0085, z + side * 0.05)
+      }
+    }
     // Towards the street the plaster stops, the walls turn to stone and the ceiling drops.
     box(group, matte(0x75726d, 0.9), W, H - L, D - S, W / 2, (H + L) / 2, (S + D) / 2)
     for (const z of [S + 0.45, S + 1.05]) box(group, black, W, 0.04, 0.04, W / 2, L - 0.12, z)
@@ -266,20 +369,25 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     // ---- the window: glass blocks at the foot, a shelf, the screen, curtains ----
     const ww = win.to - win.from, wx = (win.from + win.to) / 2
     box(group, matte(0x2b2a29), ww + 0.12, L, 0.03, wx, L / 2, D - 0.015)
-    const panes = [0xe3e8e5, 0xd3dbd9, 0xdde3df, 0xc6cfce].map((color) => keep(new MeshBasicMaterial({ color, toneMapped: false })))
-    // By day the street shines in; at night, a little street lamp.
-    panes.forEach((m, i) => tone(m, [0x3b3022, 0x2c261f, 0x352c21, 0x241f1b][i], m.color.getHex()))
-    const half = (ww - 0.2) / 2
-    for (const start of [win.from, win.to - half]) {
-      const cols = 6
-      for (let i = 0; i < cols; i++) for (let j = 0; j < 3; j++) {
-        add(group, new PlaneGeometry(half / cols - 0.014, 0.186), panes[(i * 3 + j * 5) % panes.length], start + (i + 0.5) * (half / cols), 0.12 + j * 0.2, D - 0.034).rotation.y = Math.PI
-      }
+    // Seen from inside, the mirror is on the left, so the far end of x comes first.
+    const block = 0.185, pier = ww - 12 * block, rows = (2 + 28 / 128) * block
+    const street = (blocks: HTMLCanvasElement, x: number) => {
+      const m = keep(new MeshBasicMaterial({ map: drawn(blocks), toneMapped: false }))
+      tone(m, 0xa89c88, 0xffffff)   // street lamps in the evening, the street itself by day
+      add(group, new PlaneGeometry(6 * block, rows), m, x, rows / 2 + 0.004, D - 0.034).rotation.y = Math.PI
     }
-    const daylight = new PointLight(0xdfeaf0, 0.7, 3.5, 2)
-    daylight.position.set(wx, 0.35, D - 0.35)
+    street(glassBlocks(6, [0, 5], 31), win.to - 3 * block)
+    street(glassBlocks(6, [0, 5], 47), win.from + 3 * block)
+    box(group, matte(0x2a2522, 0.95), pier, rows, 0.05, win.from + 6 * block + pier / 2, rows / 2, D - 0.045)
+    // The old air duct, down from the first vent.
+    const duct = matte(0x8b8078, 0.6, 0.2)
+    rod(group, duct, 0.05, 0.34, win.to - 0.075, 0.17, D - 0.1)
+    rod(group, duct, 0.05, 0.1, win.to - 0.075, 0.345, D - 0.075).rotation.x = Math.PI / 2
+    // What passes through falls on the stone in front.
+    const daylight = new PointLight(0xe8e4d8, 0.9, 2.6, 2)
+    daylight.position.set(wx, 0.3, D - 0.42)
     group.add(daylight)
-    lamp(daylight, 0, 0.7)
+    lamp(daylight, 0.5, 0.9)
     // The hall's coloured lamps, through the curtain.
     const hall = new PointLight(0x8a4dff, 0, 2.6, 2)
     hall.position.set(cx - 0.35, 1.5, 0.35)

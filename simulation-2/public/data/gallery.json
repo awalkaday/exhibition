@@ -186,7 +186,7 @@
  ],
  "laptop": {
   "name": "The first virtual exhibition, 2024",
-  "src": "laptop/first-virtual-exhibition-2024.mp4?v=dd08c68b",
+  "src": "laptop/first-virtual-exhibition-2024.mp4?v=dae006b2",
   "poster": "laptop/first-virtual-exhibition-2024.jpg?v=04721a0d",
   "text": "In September 2025, visitors of Simulation #1 first entered a virtual exhibition on a laptop, placed on a table. This is a video tour of it, filmed in February 2024. Their next step was to leave a mark on the walls.",
   "sound": {
@@ -194,7 +194,7 @@
    "by": "interMarrakech (@abdelaaziz13030)",
    "byUrl": "https://www.youtube.com/@abdelaaziz13030",
    "url": "https://youtu.be/T24Tpv02TxY",
-   "src": "laptop/soundscape.mp3?v=07eace10"
+   "src": "laptop/soundscape.mp3?v=09037809"
   }
  },
  "rooms": [
@@ -1177,6 +1177,11 @@
    "h": 0.7,
    "turn": -25,
    "image": "ceiling"
+  },
+  "platform": {
+   "from": 2.66,
+   "to": 4.2,
+   "depth": 2.25
   },
   "pictures": {
    "biography": "data/room/biography.jpg?v=987efa3a",

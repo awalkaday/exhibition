@@ -140,6 +140,8 @@ export interface Interior {
   stoneFrom: number
   lowCeiling: number
   doorway: { from: number; to: number; height: number; image: string }
+  /** The wooden floor in the desk's corner, from the doorway wall; metres. */
+  platform?: { from: number; to: number; depth: number }
   window: { from: number; to: number; shelf: number }
   screen: { x: number; y: number; w: number; h: number }
   ceilingProjection: { x: number; z: number; w: number; h: number; turn: number; image: string }
