@@ -16,10 +16,14 @@ export const peekGallery = () => loaded
 /** For drawing pages ahead of time, where there is nothing to fetch from. */
 export const provideGallery = (g: Gallery) => { loaded = g }
 
-/** The building: rooms, walls, and every painting's place and atlas tile. Fetched once, then cached for the session. */
+/**
+ * The building: rooms, walls, and every painting's place and atlas tile. Fetched once, then cached for the session.
+ * `no-cache` asks the server whether the copy a returning visitor kept is still good;
+ * every picture's address is in this file, with a version, so they follow from it.
+ */
 export const loadGallery = (): Promise<Gallery> => {
   if (!cache) {
-    cache = fetch(`${BASE}data/gallery.json`)
+    cache = fetch(`${BASE}data/gallery.json`, { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error(`gallery.json: HTTP ${res.status}`)
         return res.json() as Promise<Gallery>

@@ -20,6 +20,11 @@ const PHOTOS = join(ROOT, 'public/photos')
 const readJson = async (p) => JSON.parse(await readFile(p, 'utf8'))
 const fail = (msg) => { console.error(`build-gallery: ${msg}`); process.exit(1) }
 const round = (n) => Math.round(n * 1e4) / 1e4
+/**
+ * A picture's address with a version drawn from its contents. The same name with other
+ * contents would go on showing the old picture to whoever has been here before.
+ */
+const versioned = async (file) => `${file}?v=${createHash('sha256').update(await readFile(join(ROOT, 'public', file))).digest('hex').slice(0, 8)}`
 const hex = (c) => Number.parseInt(c.slice(1), 16)
 
 const show = await readJson(resolve(ROOT, process.argv[2] ?? 'exhibitions/simulation-2.json'))
@@ -52,7 +57,7 @@ for (const [i, file] of order.entries()) {
   const thumb = `data/prints/${String(i + 1).padStart(3, '0')}.jpg`
   const image = sharp(join(PHOTOS, file))
   await (show.crop ? image.extract(show.crop) : image).resize(640).jpeg({ quality: 76, mozjpeg: true }).toFile(join(ROOT, 'public', thumb))
-  photos.push({ photo: `photos/${file}`, thumb, alt: show.descriptions[file], ...names[file] })
+  photos.push({ photo: `photos/${file}`, thumb: await versioned(thumb), alt: show.descriptions[file], ...names[file] })
 }
 
 // ---- what can be walked up to: the sheets, the label, the projection ----
@@ -63,7 +68,7 @@ const paintings = show.hangings.map((h, i) => {
   if (h.along - h.w / 2 < 0) fail(`${h.slug} runs into the corner`)
   return {
     project: i + 1, slug: h.slug, name: h.name, artist: show.artist, year: 2026, room: room.id, ...at,
-    y: h.y, w: h.w, h: h.h, tile: i, bare: true, alt: h.text, photo: `data/room/${h.image}.jpg`,
+    y: h.y, w: h.w, h: h.h, tile: i, bare: true, alt: h.text, photo: h.image,
     kind: h.kind, what: h.what, transcript: h.transcript, names: h.names,
   }
 })
@@ -87,7 +92,13 @@ const layers = await Promise.all(show.hangings.map(async (h, i) => ({
 const sheet = await sharp({ create: { width: SIZE, height: SIZE, channels: 3, background: '#d8d0c6' } }).composite(layers).png().toBuffer()
 await sharp(sheet).jpeg({ quality: 86, mozjpeg: true }).toFile(join(DATA, 'atlas-0.jpg'))
 await sharp(sheet).resize(SIZE / 2).jpeg({ quality: 84, mozjpeg: true }).toFile(join(DATA, 'atlas-0-small.jpg'))
-for (const f of await readdir(PICTURES)) await copyFile(join(PICTURES, f), join(DATA, 'room', f))
+const pictures = {}
+for (const f of await readdir(PICTURES)) {
+  await copyFile(join(PICTURES, f), join(DATA, 'room', f))
+  pictures[f.replace(/\.jpg$/, '')] = await versioned(`data/room/${f}`)
+}
+for (const p of paintings) if (p.photo) p.photo = pictures[p.photo]
+const atlas = async (f) => (await versioned(`data/${f}`)).replace('data/', '')
 
 const T = 0.15   // half a wall's thickness (WALL_T / 2 in constants.ts)
 const paint = hex(room.plaster)
@@ -96,7 +107,7 @@ await writeFile(join(DATA, 'gallery.json'), `${JSON.stringify({
   generatedAt: new Date(0).toISOString(),   // fixed, so rebuilding the same show changes nothing in git
   title: show.title, subtitle: show.subtitle, artist: show.artist, untitled: show.untitled, suggest: show.suggest, documentation: show.documentation,
   counts: { paintings: paintings.length, artists: 1, soloRooms: 0, years: [show.year, 2026] },
-  atlas: { size: SIZE, tile: TILE, gutter: GUTTER, cols: COLS, files: ['atlas-0.jpg'], small: ['atlas-0-small.jpg'] },
+  atlas: { size: SIZE, tile: TILE, gutter: GUTTER, cols: COLS, files: [await atlas('atlas-0.jpg')], small: [await atlas('atlas-0-small.jpg')] },
   // Just inside the curtain, facing the window, as a visitor came in.
   spawn: { x: (doorway.from + doorway.to) / 2 - 0.35, z: 0.6, yaw: 0.12 },
   about: show.about,
@@ -107,7 +118,7 @@ await writeFile(join(DATA, 'gallery.json'), `${JSON.stringify({
     { x1: -T, z1: -T, x2: -T, z2: D + T, y0: 0, y1: H, paint },
     { x1: W + T, z1: -T, x2: W + T, z2: D + T, y0: 0, y1: H, paint },
   ],
-  paintings, signs: [], photos, slideshow,
-  interior: { width: W, depth: D, height: H, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, objects },
+  paintings, signs: [], photos, slideshow: { ...slideshow, src: await versioned(slideshow.src) },
+  interior: { width: W, depth: D, height: H, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, pictures, objects },
 }, null, 1)}\n`)
 console.log(`${title}: ${paintings.length} things to walk up to, ${photos.length} photographs, ${photos.filter((p) => p.name).length} named`)

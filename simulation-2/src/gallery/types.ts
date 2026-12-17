@@ -134,6 +134,8 @@ export interface Interior {
   window: { from: number; to: number; shelf: number }
   screen: { x: number; y: number; w: number; h: number }
   ceilingProjection: { x: number; z: number; w: number; h: number; turn: number; image: string }
+  /** Address of each picture the room is dressed with, by name. */
+  pictures: Record<string, string>
   objects: { kind: string; x: number; z: number; turn: number }[]
 }
 
