@@ -1,9 +1,34 @@
 # Simulation #2
 
-A self-hosted, walletless 3D gallery for the white and black rooms — kiosk and
-online, no ID or wallet, replacing the oncyber.io embed for the white room
-eventually and standing in for a "black room" that never had a digital form
-before.
+A self-hosted, walletless 3D room — kiosk and online, no ID or wallet. The first
+room is **Trait d'Union**, the former shop on the street side of Hectolitre, with
+24 of the 123 mark photographs on its side walls and the slideshow of all of them
+on the back wall. It is also a try-out for showing other artists' work there.
+
+Open `/simulation-2/` for the room, `/simulation-2/#/list` for the same show as a
+plain page (screen readers, old phones, browsers without WebGL) and
+`/simulation-2/#/?project=14` to arrive in front of photograph no. 14.
+
+## Changing the show
+
+| To change | Edit |
+|---|---|
+| Which photographs hang, their order, texts, wall paint | `exhibitions/simulation-2.json` |
+| The room's size, door and window | `rooms/trait-d-union.json` |
+
+Then run `npm run build:gallery` and commit what it writes in `public/data/`.
+Photographs live in `public/photos/`; a print's number is its place in that
+folder, 1 to 123, sorted by file name.
+
+**A named mark:** add `"naming": { "name": "…", "namer": "…", "namedAt": "2026-09-12T21:30:00+02:00" }`
+to its entry. The name then replaces "Untitled mark" in the room and the list.
+
+**Another show:** copy the file in `exhibitions/`, then
+`npm run build:gallery -- exhibitions/other.json`. One build holds one show.
+
+**The room is an approximation.** Its 20 m2 are published on old.hectolitre.space;
+the 4 x 5 m split, the 3.2 m height and the openings are estimates from a photograph.
+One black wall recalls the black room of Simulation #1; it is not how the room is painted.
 
 ## What's here
 
@@ -37,20 +62,18 @@ before.
   app shell that mounts the gallery as the only route. `GalleryPage`'s WebGL
   check and lazy-import of the engine are kept from the source, since they're
   what stops three.js from loading on a device that can't run it.
-- **`public/data/gallery.json`** — a placeholder: real wall geometry (matching
-  `floorplan.ts`), zero paintings. Enough for `npm run dev` / `npm run build` to
-  actually work today. The atlas-packing script that will turn a folder of mark
-  photos into painting entries + a texture atlas, mirroring fxhashArchive's
-  `scripts/build-gallery.mjs`, doesn't exist yet — next thing to build, once a
-  photo selection is in the repo.
+- **`scripts/build-gallery.mjs`** — hangs a show in a room: writes `gallery.json`,
+  the texture atlases (full and phone size) and the list's pictures.
+- **`src/gallery/shopfront.ts`** — ours: the window, the door and the slideshow.
+- **`src/gallery/ViewCard.tsx`, `src/pages/ListPage.tsx`** — ours: the card in front
+  of a print, and the list version.
 
-## Deliberately not here yet
+Small changes to vendored files are described at the top of each file.
 
-The naming UI (the kiosk form, the `namingWindow` check, the "who named this"
-plaque) and the atlas-build script — both waiting on a photo selection landing in
-the repo first, per your own sequencing. Tests weren't ported either (the source
-repo's `*.test.ts(x)` files and `vitest` setup) — worth pulling over if useful,
-just left out of this pass to keep it lean.
+## Not here yet
+
+The kiosk form for naming marks on the spot, and the white and black rooms of
+Simulation #1: `floorplan.ts` keeps their outline, but they are not built.
 
 ## Running it
 
@@ -58,7 +81,8 @@ just left out of this pass to keep it lean.
 cd simulation-2
 npm install
 npm run dev        # local dev server
-npm run build       # production build, output in dist/
+npm run build       # production build, output in ../simulation-2-build/
+npm run build:gallery # after editing exhibitions/ or rooms/
 npm run typecheck    # tsc --noEmit
 ```
 

@@ -1,0 +1,10 @@
+{
+  "id": "trait-d-union",
+  "title": "Trait d'Union",
+  "note": "First approximation, not a survey. The floor area (20 m2) is the one published on old.hectolitre.space/espaces.html; the 4 x 5 m split, the height and the openings are estimated from a photograph of the street front. Measure the room, edit the numbers (metres) and run: npm run build:gallery",
+  "width": 4.0,
+  "depth": 5.0,
+  "height": 3.2,
+  "door": { "from": 0.12, "to": 0.98, "height": 2.2 },
+  "window": { "from": 1.35, "to": 3.85, "sill": 0.8, "top": 2.6, "lettering": "TRAIT D'UNION" }
+}

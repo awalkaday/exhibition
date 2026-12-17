@@ -3,9 +3,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  // Served at exhibition.awalkaday.art/simulation-2/, not the domain root —
-  // asset URLs need this or they'll resolve against the Jekyll site instead.
-  base: '/simulation-2/',
+  // Relative, so the same build runs at exhibition.awalkaday.art/simulation-2/
+  // and in any folder of another server. Routes live after the #, so this is safe.
+  base: './',
   build: {
     // Outside simulation-2/ on purpose: the deploy workflow deletes the source
     // folder and replaces it with this output (see deploy.yml) — an outDir

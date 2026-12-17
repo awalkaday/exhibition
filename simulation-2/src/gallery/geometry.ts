@@ -6,6 +6,8 @@
 // default row when it sets types.ts's new optional Painting.y — needed because
 // 123 photos don't fit in one row across the black room's 10.5m of wall. A
 // painting with no y still lands exactly where it always did.
+// Also ours: the frame's border and the lamp pool shrink with prints smaller
+// than PAINTING, and a wall can carry its own paint (Wall.paint).
 
 // Turns gallery.json into vertex buffers. Everything is merged by hand into flat
 // arrays — a quad is six vertices — so the whole building is a handful of draw
@@ -14,6 +16,7 @@
 import { BufferGeometry, Float32BufferAttribute } from 'three'
 import type { AtlasMeta, Painting, Room, Sign, Wall } from './types'
 import { PAINTING, EYE_Y, WALL_T, WALL_H } from './constants'
+import { linear } from './palette'
 import { POOL_W, POOL_H, POOL_BACK } from './pools'
 
 export interface TileUv { u0: number; u1: number; v0: number; v1: number }
@@ -220,12 +223,15 @@ export function buildPaintingGeometry(paintings: Painting[], atlas: AtlasMeta, f
   return m.build()
 }
 
+/** 0.06 on a full-size painting, less on a smaller print. */
+const border = (p: Painting) => 0.06 * Math.min(1, p.w / PAINTING) ** 2
+
 /** A dark quad 0.06 proud of the painting on every side, halfway between it and the wall. */
 export function buildFrameGeometry(paintings: Painting[]): BufferGeometry {
   const m = new MeshArrays()
   for (const p of paintings) {
     const n = normalOf(p)
-    m.quad([p.x - n[0] * 0.01, p.y ?? EYE_Y, p.z - n[2] * 0.01], scale(rightOf(p), p.w / 2 + 0.06), [0, p.h / 2 + 0.06, 0], n)
+    m.quad([p.x - n[0] * 0.01, p.y ?? EYE_Y, p.z - n[2] * 0.01], scale(rightOf(p), p.w / 2 + border(p)), [0, p.h / 2 + border(p), 0], n)
   }
   return m.build()
 }
@@ -240,7 +246,7 @@ export function buildWallGeometry(walls: Wall[], colorOf?: FaceColor): BufferGeo
     m.box(
       (w.x1 + w.x2) / 2, (w.y0 + w.y1) / 2, (w.z1 + w.z2) / 2,
       Math.abs(w.x2 - w.x1) / 2 + WALL_T / 2, (w.y1 - w.y0) / 2, Math.abs(w.z2 - w.z1) / 2 + WALL_T / 2,
-      colorOf,
+      w.paint === undefined ? colorOf : () => linear(w.paint!),
     )
   }
   return m.build()
@@ -273,7 +279,9 @@ export function buildPoolGeometry(paintings: Painting[]): BufferGeometry {
   const m = new MeshArrays()
   for (const p of paintings) {
     const n = normalOf(p)
-    m.quad([p.x - n[0] * POOL_BACK, p.y ?? EYE_Y, p.z - n[2] * POOL_BACK], scale(rightOf(p), POOL_W / 2), [0, POOL_H / 2, 0], n)
+    if (p.lamp === false) continue
+    const k = Math.min(1, p.w / PAINTING)
+    m.quad([p.x - n[0] * POOL_BACK, p.y ?? EYE_Y, p.z - n[2] * POOL_BACK], scale(rightOf(p), (POOL_W / 2) * k), [0, (POOL_H / 2) * k, 0], n)
   }
   return m.build()
 }

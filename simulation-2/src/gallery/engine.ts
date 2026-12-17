@@ -1,6 +1,8 @@
 // Vendored from KilledByAPixel/fxhashArchive (github.com/KilledByAPixel/fxhashArchive),
 // MIT licensed — see simulation-2/THIRD_PARTY_LICENSES/fxhashArchive-LICENSE.
-// Unmodified from the source unless noted below.
+// Changed here: the shopfront and slideshow (shopfront.ts) join the scene; the
+// camera's height follows a print hung off the eye-level row and eases back
+// afterwards; approach() also works from one print to the next.
 
 // src/gallery/engine.ts
 // The part that touches the DOM and the clock: a renderer on the canvas, a frame
@@ -29,7 +31,8 @@ import {
   emptyKeys, fromPose, integrate, keyFor, look, toPose, walkToward, type Keys, type PlayerState,
 } from './controls'
 import { applyPose, easeInOut, lerpPose, projectedRect, viewingPose, type ScreenRect } from './approach'
-import { CAPTION_RANGE, FOV, GLIDE_MS } from './constants'
+import { CAPTION_RANGE, EYE_Y, FOV, GLIDE_MS } from './constants'
+import { buildProps, type Props } from './shopfront'
 
 export type Mode = 'walk' | 'glide' | 'view'
 
@@ -42,7 +45,7 @@ export interface EngineEvents {
   onArrive(p: Painting, rect: ScreenRect): void
 }
 
-interface Glide { from: Pose; to: Pose; fromPitch: number; start: number; painting: Painting }
+interface Glide { from: Pose; to: Pose; fromPitch: number; fromEye: number; start: number; painting: Painting }
 interface Touch { id: number; x: number; y: number; startX: number; startY: number; start: number; moved: boolean }
 
 const TAP_MS = 300
@@ -76,6 +79,9 @@ export class GalleryEngine {
   private composer: EffectComposer | null = null
   private mirror: FloorMirror | null = null
   private quality: Quality
+  private props: Props
+  /** Camera height. Standing, unless a print is being looked at that hangs higher or lower. */
+  private eye = EYE_Y
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -96,6 +102,8 @@ export class GalleryEngine {
     const labels = makeLabelTexture(gallery.signs, small ? 2048 : 4096)
     this.labelTexture = labels?.texture ?? null
     this.built = buildScene(gallery, atlases, labels)
+    this.props = buildProps(gallery.shopfront, gallery.screen)
+    this.built.scene.add(this.props.group)
     // A generic lit room as the environment: what the polished floor reflects
     // and what fills in the walls' shading between the lights.
     const pmrem = new PMREMGenerator(this.renderer)
@@ -113,20 +121,22 @@ export class GalleryEngine {
   start(pose: Pose): void {
     this.state = fromPose(pose)
     this.resize()
+    this.props.play()
     this.last = performance.now()
     this.raf = requestAnimationFrame(this.frame)
   }
 
   /** Glide to the viewing pose. Pointer lock goes first: the piece needs the mouse. */
   approach(p: Painting): void {
-    if (this.mode !== 'walk') return
+    if (this.mode === 'glide') return
+    this.viewing = null
     if (document.pointerLockElement === this.canvas) document.exitPointerLock()
     this.walkTarget = null
     this.keys = emptyKeys()
     this.setHovered(null)
     this.glide = {
       from: toPose(this.state), to: viewingPose(p, FOV, this.camera.aspect),
-      fromPitch: this.state.pitch, start: performance.now(), painting: p,
+      fromPitch: this.state.pitch, fromEye: this.eye, start: performance.now(), painting: p,
     }
     this.setMode('glide')
   }
@@ -225,7 +235,7 @@ export class GalleryEngine {
     if (this.mode === 'view' && this.viewing) {
       // The viewing distance depends on the aspect, so stand again and tell the overlay.
       this.state = fromPose(viewingPose(this.viewing, FOV, this.camera.aspect))
-      applyPose(this.camera, toPose(this.state))
+      applyPose(this.camera, toPose(this.state), 0, this.eye)
       this.events.onArrive(this.viewing, projectedRect(this.camera, this.viewing, w, h))
     }
   }
@@ -236,6 +246,7 @@ export class GalleryEngine {
     if (document.pointerLockElement === this.canvas) document.exitPointerLock()
     this.composer?.dispose()
     this.mirror?.dispose()
+    this.props.dispose()
     this.built.dispose()
     for (const t of this.atlases) t?.dispose()
     this.labelTexture?.dispose()
@@ -260,12 +271,14 @@ export class GalleryEngine {
         this.state = r.state
         if (r.arrived) this.walkTarget = null
       }
-      applyPose(this.camera, toPose(this.state), this.state.pitch)
+      this.eye += (EYE_Y - this.eye) * Math.min(1, dt * 6)
+      applyPose(this.camera, toPose(this.state), this.state.pitch, this.eye)
       this.setHovered(this.paintingAt(this.centerNdc, CAPTION_RANGE))
     } else if (this.mode === 'glide' && this.glide) {
       const g = this.glide
       const t = easeInOut(Math.min(1, (now - g.start) / GLIDE_MS))
-      applyPose(this.camera, lerpPose(g.from, g.to, t), g.fromPitch * (1 - t))
+      this.eye = g.fromEye + ((g.painting.y ?? EYE_Y) - g.fromEye) * t
+      applyPose(this.camera, lerpPose(g.from, g.to, t), g.fromPitch * (1 - t), this.eye)
       if (t >= 1) {
         this.state = fromPose(g.to)
         this.viewing = g.painting
@@ -426,5 +439,8 @@ export class GalleryEngine {
     onCanvas('pointercancel', endTouch)
 
     onWin('resize', () => this.resize())
+    const wake = () => this.props.play()
+    window.addEventListener('pointerdown', wake, { once: true })
+    this.cleanup.push(() => window.removeEventListener('pointerdown', wake))
   }
 }
