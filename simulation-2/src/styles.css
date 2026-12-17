@@ -58,3 +58,26 @@ img { max-width: 100%; }
   color: #ccc; background: rgba(0, 0, 0, 0.6); padding: 0.5rem 1rem; border-radius: 6px;
 }
 .gallery-hint-bottom { top: auto; bottom: 1.5rem; transform: translateX(-50%); font-size: 0.85rem; color: #999; }
+
+/* Ours: the card in front of a print, and the list version. */
+.gallery-hud .gallery-rooms-button { display: inline-block; font: inherit; font-size: 0.9rem; line-height: 1.4; }
+.gallery-hud .gallery-room { flex: none; margin-right: auto; padding: 0.4rem 0.9rem; border-radius: 6px; background: rgba(17, 17, 17, 0.8); color: #eee; font-size: 0.9rem; line-height: 1.4; }
+.gallery-hud .gallery-room:empty { visibility: hidden; }
+.gallery-hud .gallery-hint-bottom { color: #ddd; width: max-content; max-width: calc(100vw - 2rem); box-sizing: border-box; text-align: center; }
+.gallery-card {
+  position: absolute; z-index: 3; left: 50%; bottom: 1rem; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 1rem; width: max-content; max-width: calc(100vw - 2rem); box-sizing: border-box;
+  padding: 0.6rem 0.75rem; background: rgba(17, 17, 17, 0.88); border-radius: 8px; font-size: 0.9rem; line-height: 1.45;
+}
+.gallery-card .load-more { margin: 0; padding: 0; width: 2.75rem; height: 2.75rem; flex: none; }
+.gallery-card-text { display: flex; flex-direction: column; color: #ccc; }
+.gallery-card-text strong { color: #fff; }
+.gallery-card .link-button { color: #9ecbff; text-decoration: none; }
+:focus-visible { outline: 2px solid #9ecbff; outline-offset: 2px; }
+
+.list { max-width: 70rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; line-height: 1.5; }
+.list > p { max-width: 42rem; }
+.list ul { list-style: none; margin: 2rem 0; padding: 0; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.list img { display: block; width: 100%; height: auto; }
+.list li p { margin: 0.4rem 0 0; color: #ccc; }
+.list video { width: 100%; max-width: 48rem; }

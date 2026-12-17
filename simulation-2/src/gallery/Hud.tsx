@@ -12,6 +12,7 @@
 //     there is no second in-app route ("the rest of the archive") to send it to
 
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { REPO_URL, SITE_URL } from '../lib/links'
 import type { AboutPanel, Room } from './types'
 import type { Mode } from './engine'
@@ -70,9 +71,13 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
     <div className="gallery-hud">
       <div className="gallery-hud-top">
         <span className="gallery-room">{roomTitle}</span>
-        <button className="load-more gallery-rooms-button" onClick={() => setPanel((p) => (p === 'rooms' ? null : 'rooms'))} aria-expanded={open}>
-          Rooms
-        </button>
+        {/* One room needs no list of rooms. */}
+        {roomList.length > 0 && (
+          <button className="load-more gallery-rooms-button" onClick={() => setPanel((p) => (p === 'rooms' ? null : 'rooms'))} aria-expanded={open}>
+            Rooms
+          </button>
+        )}
+        <Link className="load-more gallery-rooms-button" to="/list">List</Link>
         {about && about.length > 0 && (
           <button className="load-more gallery-rooms-button" onClick={() => setPanel((p) => (p === 'about' ? null : 'about'))} aria-expanded={panel === 'about'}>
             About
@@ -118,8 +123,8 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
       {mode === 'walk' && !panel && !acted && (
         <p className="gallery-hint gallery-hint-bottom">
           {touch
-            ? 'Drag to look · tap the floor to walk · tap a mark to look closer'
-            : 'WASD to walk · click a mark to look closer'}
+            ? 'Drag to look · tap the floor to walk · tap a print to look closer'
+            : 'WASD to walk · click a print to look closer'}
         </p>
       )}
     </div>

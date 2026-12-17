@@ -1,0 +1,166 @@
+{
+  "title": "Simulation #2",
+  "subtitle": "Born of many marks, named by few minds",
+  "artist": "Chris-Armel Iradukunda (daqhris)",
+  "year": 2025,
+  "room": "trait-d-union",
+  "wallText": ["Born of many marks,", "named by few minds", "", "Chris-Armel Iradukunda", "Trait d'Union, Hectolitre"],
+  "untitled": "Untitled mark",
+  "crop": {
+    "left": 400,
+    "top": 400,
+    "width": 2400,
+    "height": 2400
+  },
+  "print": {
+    "size": 0.62,
+    "gap": 0.16,
+    "rows": [
+      1.98,
+      1.22
+    ]
+  },
+  "walls": {
+    "left": {
+      "prints": [
+        {
+          "photo": "IMG_2026_09_12_17532487894.jpg",
+          "alt": "Black spray paint on white wall: You're beautiful."
+        },
+        {
+          "photo": "IMG_2026_09_12_17180903227.jpg",
+          "alt": "Outline of an open hand drawn on a white wall."
+        },
+        {
+          "photo": "IMG_2026_09_12_17284603948.jpg",
+          "alt": "Handwriting on white wall: Rich spirit."
+        },
+        {
+          "photo": "IMG_2026_09_12_17133404220.jpg",
+          "alt": "Stencilled black squares on white wall, with the word Respeto."
+        },
+        {
+          "photo": "IMG_2026_09_12_17373433467.jpg",
+          "alt": "Dripping black spray paint on white wall: Do!"
+        },
+        {
+          "photo": "IMG_2026_09_12_17535312595.jpg",
+          "alt": "Drawing of a single wing on a white wall."
+        },
+        {
+          "photo": "IMG_2026_09_12_17381407968.jpg",
+          "alt": "Black spray paint on white wall: the sign for a heart, less-than and three."
+        },
+        {
+          "photo": "IMG_2026_09_12_17350482462.jpg",
+          "alt": "Chinese characters sprayed in black on a white wall."
+        },
+        {
+          "photo": "IMG_2026_09_12_17424394076.jpg",
+          "alt": "A question in Greek letters on a white wall: in which language do I speak?"
+        },
+        {
+          "photo": "IMG_2026_09_12_17431531577.jpg",
+          "alt": "Thick black spray paint on white wall: BXL, for Brussels."
+        },
+        {
+          "photo": "IMG_2026_09_12_17541876796.jpg",
+          "alt": "Drawing of an eye resting on a cocktail glass, with drops falling."
+        },
+        {
+          "photo": "IMG_2026_09_12_17461106582.jpg",
+          "alt": "Sprayed profile of a person with a large ear and nose, on a white wall."
+        }
+      ]
+    },
+    "right": {
+      "paint": "#1c1b1a",
+      "prints": [
+        {
+          "photo": "IMG_2026_09_12_17194853831.jpg",
+          "alt": "Chalk on black wall: the word Resilience inside a cloud."
+        },
+        {
+          "photo": "IMG_2026_09_12_17212878934.jpg",
+          "alt": "Chalk on black wall: Open to like."
+        },
+        {
+          "photo": "IMG_2026_09_12_17223081636.jpg",
+          "alt": "Chalk on black wall: Siempre es hoy, it is always today."
+        },
+        {
+          "photo": "IMG_2026_09_12_17225922537.jpg",
+          "alt": "White figure under an arch on black wall, with the words Becoming in common."
+        },
+        {
+          "photo": "IMG_2026_09_12_17282041947.jpg",
+          "alt": "A window with curtains sprayed in white on a black wall."
+        },
+        {
+          "photo": "IMG_2026_09_12_17363689665.jpg",
+          "alt": "Chalk drawing of a rain cloud above an open eye."
+        },
+        {
+          "photo": "IMG_2026_09_12_180432155113.jpg",
+          "alt": "Chalk on black wall, underlined: I see u."
+        },
+        {
+          "photo": "IMG_2026_09_12_180808517120.jpg",
+          "alt": "Chalk drawing of a fish with an arm, on a black wall."
+        },
+        {
+          "photo": "IMG_2026_09_12_180639643117.jpg",
+          "alt": "Chalk on black wall: Todo pasa por algo, everything happens for a reason."
+        },
+        {
+          "photo": "IMG_2026_09_12_17421725175.jpg",
+          "alt": "A white disc on black wall, with rays drawn around it like a sun."
+        },
+        {
+          "photo": "IMG_2026_09_12_17445243479.jpg",
+          "alt": "Chalk on black wall: Be patient and breath."
+        },
+        {
+          "photo": "IMG_2026_09_12_181557231138.jpg",
+          "alt": "Chalk on black wall: Open your heart and you will find love."
+        }
+      ]
+    }
+  },
+  "slideshow": {
+    "src": "slideshow/marks-loop.mp4",
+    "crop": [
+      0.21875,
+      0.78125
+    ],
+    "size": 1.9,
+    "title": "123 photographs of marks, in a loop"
+  },
+  "about": [
+    {
+      "heading": "Simulation #2",
+      "lines": [
+        "Visitors left chalk and spray marks on a white room and a black room at Hectolitre, Brussels, in September 2025.",
+        "These photographs of them hang here in Trait d'Union, the former shop on the street side.",
+        "The slideshow on the back wall runs through all 123."
+      ]
+    },
+    {
+      "heading": "Moving around",
+      "lines": [
+        "Click to look around, WASD or arrow keys to walk.",
+        "Click a print to stand in front of it. Esc lets go of the mouse."
+      ],
+      "touch": [
+        "Drag to look, tap the floor to walk.",
+        "Tap a print to stand in front of it, tap again to step back."
+      ]
+    },
+    {
+      "heading": "The room",
+      "lines": [
+        "A first approximation of the real room, not a measured copy."
+      ]
+    }
+  ]
+}

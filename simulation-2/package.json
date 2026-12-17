@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "optimize-photos": "node scripts/optimize-photos.mjs"
+    "optimize-photos": "node scripts/optimize-photos.mjs",
+    "build:gallery": "node scripts/build-gallery.mjs"
   },
   "dependencies": {
     "ffmpeg": "^1.1.3",

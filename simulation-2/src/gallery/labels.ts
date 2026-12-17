@@ -1,6 +1,6 @@
 // Vendored from KilledByAPixel/fxhashArchive (github.com/KilledByAPixel/fxhashArchive),
 // MIT licensed — see simulation-2/THIRD_PARTY_LICENSES/fxhashArchive-LICENSE.
-// Unmodified from the source unless noted below.
+// Changed here: a show with few signs gets them drawn sharper — see FEW_SIGNS.
 
 // The signs — lobby title, era names, room names, and a plaque under every
 // painting — are text, and text on a wall is a texture. There are about 470
@@ -52,6 +52,8 @@ const BASE_PX_PER_M = 200
 const PLAQUE_PX_SCALE = 1.4
 const scaleOf = (sign: Sign) => (sign.kind === 'plaque' ? PLAQUE_PX_SCALE : 1)
 const PAD = 2
+/** The atlas is sized for hundreds of signs. With a handful there is room to draw each far larger. */
+const FEW_SIGNS = 20
 
 /**
  * Shelf-pack the signs, tallest first, at the largest scale that fits. Rects
@@ -70,7 +72,7 @@ export function packLabels(signs: Sign[], size: number): { rects: PixelRect[]; u
     if (!slot.has(k)) { slot.set(k, unique.length); unique.push(s) }
     return slot.get(k)!
   })
-  let pxPerM = (BASE_PX_PER_M * size) / 4096
+  let pxPerM = (BASE_PX_PER_M * size * (signs.length <= FEW_SIGNS ? 6 : 1)) / 4096
   for (;;) {
     const packed = shelfPack(unique, size, pxPerM)
     if (packed) {

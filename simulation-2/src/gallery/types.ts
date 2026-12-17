@@ -26,7 +26,7 @@ export interface Room {
 }
 
 /** A solid wall segment. A gap left in the loop (see floorplan.ts) is the open doorway — no lintel, no frame. */
-export interface Wall { x1: number; z1: number; x2: number; z2: number; y0: number; y1: number }
+export interface Wall { x1: number; z1: number; x2: number; z2: number; y0: number; y1: number; /** Paint for this wall, 0xrrggbb. Absent: the gallery white. */ paint?: number }
 
 /**
  * A visitor's naming of a mark, entered at the kiosk during the show.
@@ -63,6 +63,13 @@ export interface Painting {
   preview?: string
   /** This piece's own colour, the way a room's is — see scene.ts / sculpture.ts. Optional; unset pieces come out plaster white. */
   tint?: { hue: number; strength: number }
+  /** False: no pool of lamplight behind it. Meant for dark walls, where the pools show as blotches. */
+  lamp?: boolean
+  /** What the photograph shows, in words — for the list version and screen readers. */
+  alt?: string
+  /** The full photograph and a small one, relative to the app's root. */
+  photo?: string
+  thumb?: string
   naming?: Naming                     // absent until a visitor has named it
   /** Forward-compatible only. Unused this year — populated once the white cube is ported here. */
   tokenId?: number
@@ -91,6 +98,16 @@ export interface AboutPanel {
   touch?: string[]
 }
 
+/** A slideshow on a wall: a muted video. `crop` is the horizontal part of the frame to show, 0-1. */
+export interface Screen { src: string; title: string; crop?: [number, number]; x: number; y: number; z: number; yaw: number; size: number }
+
+/** The street side of a former shop, in metres. `z` is the inner face of that wall. */
+export interface Shopfront {
+  z: number
+  door: { from: number; to: number; height: number }
+  window: { from: number; to: number; sill: number; top: number; lettering?: string }
+}
+
 /**
  * Gates the naming feature to the show's real open hours — the "time-of-interaction
  * restraint". The kiosk UI reads this and simply won't offer naming outside the window.
@@ -99,6 +116,10 @@ export interface NamingWindow { opens: string; closes: string } // ISO 8601
 
 export interface Gallery {
   generatedAt: string
+  title?: string
+  subtitle?: string
+  /** How many photographs the series holds, hung or not. */
+  total?: number
   /** artists/soloRooms inherited from the source engine's shape; both stay 0 until a room has kind 'solo'. */
   counts: { paintings: number; artists: number; soloRooms: number; years: [number, number] }
   atlas: AtlasMeta
@@ -109,4 +130,6 @@ export interface Gallery {
   walls: Wall[]
   paintings: Painting[]
   signs: Sign[]
+  screen?: Screen
+  shopfront?: Shopfront
 }

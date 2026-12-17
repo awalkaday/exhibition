@@ -4,10 +4,9 @@
 // painting's vertical centre when computing its on-screen rectangle. It now
 // reads (p.y ?? EYE_Y), matching the same optional per-painting height added to
 // types.ts/geometry.ts — otherwise the zoom-to-view rectangle would land at the
-// wrong height for any painting hung off the default row. applyPose's camera
-// height is untouched on purpose: a visitor's own eye level doesn't jump
-// because the piece they're looking at happens to hang higher or lower, they
-// just tilt their head, which is what happens here too.
+// wrong height for any painting hung off the default row. applyPose takes an
+// optional eye height, so the camera can rise or bend to stand square in front
+// of a print hung above or below the row; without it the print was cut off.
 
 // Standing in front of a painting, and where it lands on the screen.
 //
@@ -51,8 +50,8 @@ export function standingPose(p: Painting, distance = 3): Pose {
  * (sin yaw, 0, cos yaw); a three.js camera faces (-sin r, 0, -cos r) for
  * rotation.y = r; so r = yaw + π. Yaw then pitch, so looking up never rolls.
  */
-export function applyPose(camera: PerspectiveCamera, pose: Pose, pitch = 0): void {
-  camera.position.set(pose.x, EYE_Y, pose.z)
+export function applyPose(camera: PerspectiveCamera, pose: Pose, pitch = 0, eye = EYE_Y): void {
+  camera.position.set(pose.x, eye, pose.z)
   camera.rotation.set(pitch, pose.yaw + Math.PI, 0, 'YXZ')
   camera.updateMatrixWorld()
 }
