@@ -71,6 +71,8 @@ export interface Painting {
   bare?: boolean
   /** Leans back by this much, radians; the camera looks down at it as much. Absent: upright. */
   tilt?: number
+  /** How far back to view it from, at least and at most; absent: whatever fills the screen. */
+  reach?: [number, number]
   /** True: this is the projection; standing in front of it steps through the photographs. */
   slideshow?: boolean
   /** What the photograph shows, in words — for the list version and screen readers. */
@@ -78,7 +80,7 @@ export interface Painting {
   /** The picture itself, relative to the app's root. */
   photo?: string
   /** For paper on the wall: what it was, what it was for, and its words as printed. */
-  kind?: 'label' | 'biography' | 'sheet' | 'laptop'
+  kind?: 'label' | 'biography' | 'sheet' | 'laptop' | 'ceiling'
   what?: string
   transcript?: string[]
   /** For a naming sheet: what visitors wrote, with the number of the line. */
@@ -113,6 +115,9 @@ export interface AboutPanel {
 
 /** The projection: a muted video holding one photograph every `seconds`. `crop` is the horizontal part of the frame to show, 0-1. */
 export interface Slideshow { src: string; seconds: number; crop: [number, number]; name: string }
+
+/** The second projection, overhead; `url` is where the exhibition on it is archived. */
+export interface Ceiling { name: string; text: string; url: string; photo: string }
 
 /** The laptop on the desk: a still picture until somebody comes to look, then a video. */
 export interface Laptop {
@@ -179,5 +184,6 @@ export interface Gallery {
   photos?: Photo[]
   slideshow?: Slideshow
   laptop?: Laptop
+  ceiling?: Ceiling
   interior?: Interior
 }

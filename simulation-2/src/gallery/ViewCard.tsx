@@ -50,6 +50,7 @@ export default function ViewCard({ gallery, painting: p, slide, touch, muted, on
         <span>
           {link && <><a href={`${BASE}${link}`} target="_blank" rel="noreferrer">{photo ? 'Full photograph' : p.kind === 'laptop' ? 'Open the video' : 'Open the picture'}</a> · </>}
           {sound?.src && <><button className="link-button" onClick={() => onMute(!muted)}>{muted ? 'Sound on' : 'Sound off'}</button> · </>}
+          {p.kind === 'ceiling' && gallery.ceiling && <><a href={gallery.ceiling.url} target="_blank" rel="noreferrer">Archive of Simulation #1</a> · </>}
           {p.transcript && <><Link to="/list/">Read it as text</Link> · </>}
           {photo && gallery.suggest && <><button className="link-button" onClick={() => { onHold(slide); setNaming(true) }}>Suggest a name</button> · </>}
           {photo && nextOpen >= 0 && <><button className="link-button" onClick={() => onHold(nextOpen)}>Next without a name</button> · </>}

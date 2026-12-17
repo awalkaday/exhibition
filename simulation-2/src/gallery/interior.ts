@@ -13,7 +13,7 @@ import {
   type BufferGeometry, type Material, type Object3D, type Texture,
 } from 'three'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
-import type { Interior, Laptop, Light, Painting, Photo, Slideshow } from './types'
+import type { Ceiling, Interior, Laptop, Light, Painting, Photo, Slideshow } from './types'
 import type { Obstacle } from './collide'
 
 export interface Props {
@@ -28,12 +28,14 @@ export interface Props {
   release(): void
   /** The laptop's screen, as something to step up to, and what can be pointed at. */
   laptop?: { painting: Painting; meshes: Mesh[]; play(): void; stop(): void; listen(): void; mute(off: boolean): void }
+  /** The projection overhead, likewise. */
+  ceiling?: { painting: Painting; mesh: Mesh }
   dispose(): void
 }
 
 /** The laptop's screen in metres, in the proportions of the video; and its number among the things to step up to. */
 const SCREEN_W = 0.31, SCREEN_H = 0.176
-const LAPTOP = 100
+const LAPTOP = 100, CEILING = 101
 
 /** The same stones every visit. */
 function seeded(seed: number) {
@@ -185,7 +187,7 @@ function boards(w: number, d: number): HTMLCanvasElement {
   return canvas
 }
 
-export function buildInterior(room: Interior | undefined, show: Slideshow | undefined, photos: Photo[], fine: boolean, tour?: Laptop): Props {
+export function buildInterior(room: Interior | undefined, show: Slideshow | undefined, photos: Photo[], fine: boolean, tour?: Laptop, overhead?: Ceiling): Props {
   const group = new Group()
   const geometries: BufferGeometry[] = []
   const materials: Material[] = []
@@ -201,6 +203,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
   let moving: VideoTexture | null = null
   let still: CanvasTexture | null = null
   let laptop: Props['laptop']
+  let ceiling: Props['ceiling']
   const seconds = show?.seconds ?? 5
   /** The photograph being held, or -1 while the slideshow runs. */
   let held = -1
@@ -439,8 +442,33 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     }
 
     const c = room.ceilingProjection
-    const above = add(group, new PlaneGeometry(c.w, c.h), keep(new MeshBasicMaterial({ map: photo(c.image), toneMapped: false })), c.x, H - 0.01, c.z)
-    above.rotation.set(Math.PI / 2, 0, ((180 + c.turn) * Math.PI) / 180)
+    // The photograph was balanced for lamplight; the projector's own light was a cold blue.
+    const beam = keep(new MeshBasicMaterial({ map: photo(c.image), toneMapped: false }))
+    beam.color.setRGB(0.92, 1.32, 1.75)
+    const spin = ((180 + c.turn) * Math.PI) / 180
+    const above = add(group, new PlaneGeometry(c.w, c.h), beam, c.x, H - 0.01, c.z)
+    above.rotation.set(Math.PI / 2, 0, spin)
+    // The light that strays onto the plaster around it.
+    const halo = document.createElement('canvas')
+    halo.width = halo.height = 256
+    const h2 = halo.getContext('2d')!
+    const soft = h2.createRadialGradient(128, 128, 40, 128, 128, 128)
+    soft.addColorStop(0, 'rgba(170,205,255,0.34)'); soft.addColorStop(0.5, 'rgba(170,205,255,0.12)'); soft.addColorStop(1, 'rgba(170,205,255,0)')
+    h2.fillStyle = soft
+    h2.fillRect(0, 0, 256, 256)
+    const around = add(group, new PlaneGeometry(c.w * 2.1, c.h * 2.6), keep(new MeshBasicMaterial({ map: drawn(halo), transparent: true, depthWrite: false, toneMapped: false })), c.x, H - 0.006, c.z)
+    around.rotation.copy(above.rotation)
+    const spill = new PointLight(0xa9cdff, 0.5, 2.4, 2)
+    spill.position.set(c.x, H - 0.45, c.z)
+    group.add(spill)
+    lamp(spill, 0.55, 0.2)
+    if (overhead) {
+      ceiling = { mesh: above, painting: {
+        project: CEILING, slug: 'ceiling', name: overhead.name, artist: '', year: 2026, room: '', kind: 'ceiling', alt: overhead.text, photo: overhead.photo,
+        // Seen standing underneath, head back; a hair short of straight up keeps the way up clear.
+        x: c.x, y: H - 0.01, z: c.z, yaw: -spin, tilt: -1.56, reach: [1.15, 2.4], tile: 0, w: c.w, h: c.h,
+      } }
+    }
 
     // ---- furniture: each piece is built facing +z, then turned ----
     const oak = matte(0x8a5a2c, 0.55), oakDark = matte(0x6a4020, 0.6), cane = matte(0xb98d50, 0.8), bamboo = matte(0xc08a45, 0.5)
@@ -556,6 +584,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     group,
     obstacles,
     laptop,
+    ceiling,
     setLight(light) { for (const m of moods) m(light === 'evening') },
     /** Muted video may start by itself nearly everywhere; where it may not, the engine calls again on the first tap. */
     play() { if (held < 0) void video?.play().catch(() => {}) },

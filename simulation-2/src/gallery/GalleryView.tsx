@@ -67,7 +67,7 @@ export default function GalleryView() {
       setSlide(to)
       return
     }
-    const stops = engine.laptop ? [...gallery.paintings, engine.laptop] : gallery.paintings
+    const stops = [...gallery.paintings, ...engine.others]
     const n = stops.length
     const i = stops.findIndex((p) => p.project === view.painting.project)
     engine.approach(stops[(i + by + n) % n])
