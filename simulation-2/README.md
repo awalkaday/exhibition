@@ -40,6 +40,9 @@ name from `lots` to `names` once its photograph is known.
 kept in `../assets/cards/`. For the Markdown pages they are in `../_config.yml`.
 A new page also needs a line in `../sitemap.xml`.
 
+**The laptop on the desk** shows a still picture until a visitor steps up to it, then
+plays a silent video: `laptop` in the show file, files in `public/laptop/`.
+
 **Evening and day:** the room opens in the evening; `?light=day` starts in the day.
 
 **Colour photographs** of the installation are in `public/documentation/`, with

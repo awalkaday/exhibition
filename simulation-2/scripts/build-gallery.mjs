@@ -111,6 +111,7 @@ await writeFile(join(DATA, 'gallery.json'), `${JSON.stringify({
   // Just inside the curtain, facing the window, as a visitor came in.
   spawn: { x: (doorway.from + doorway.to) / 2 - 0.35, z: 0.6, yaw: 0.12 },
   about: show.about,
+  laptop: show.laptop && { ...show.laptop, src: await versioned(show.laptop.src), poster: await versioned(show.laptop.poster) },
   rooms: [{ id, kind: 'lobby', title, rect: { x: 0, z: 0, w: W, d: D }, h: H, unlit: true, ceiling: hex(room.ceiling), entry: { x: 1.9, z: 0.6, yaw: 0.12 } }],
   walls: [
     { x1: -T, z1: -T, x2: W + T, z2: -T, y0: 0, y1: H, paint },

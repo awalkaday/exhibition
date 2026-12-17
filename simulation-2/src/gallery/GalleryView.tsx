@@ -66,9 +66,10 @@ export default function GalleryView() {
       setSlide(to)
       return
     }
-    const n = gallery.paintings.length
-    const i = gallery.paintings.findIndex((p) => p.project === view.painting.project)
-    engine.approach(gallery.paintings[(i + by + n) % n])
+    const stops = engine.laptop ? [...gallery.paintings, engine.laptop] : gallery.paintings
+    const n = stops.length
+    const i = stops.findIndex((p) => p.project === view.painting.project)
+    engine.approach(stops[(i + by + n) % n])
   }
   const toPhotographs = () => {
     const screen = gallery?.paintings.find((p) => p.slideshow)

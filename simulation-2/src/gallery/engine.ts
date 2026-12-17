@@ -2,7 +2,9 @@
 // MIT licensed — see simulation-2/THIRD_PARTY_LICENSES/fxhashArchive-LICENSE.
 // Changed here: the furnished room and slideshow (interior.ts) join the scene; the
 // camera's height follows a print hung off the eye-level row and eases back
-// afterwards; approach() also works from one print to the next.
+// afterwards; approach() also works from one print to the next. The laptop on the desk
+// (interior.ts) can be stepped up to like a print, and leaving it glides back to where
+// the visitor stood, because its viewing pose is inside the desk.
 
 // src/gallery/engine.ts
 // The part that touches the DOM and the clock: a renderer on the canvas, a frame
@@ -30,7 +32,7 @@ import { plinths, plinthObstacles } from './sculpture'
 import {
   emptyKeys, fromPose, integrate, keyFor, look, toPose, walkToward, type Keys, type PlayerState,
 } from './controls'
-import { applyPose, easeInOut, lerpPose, projectedRect, viewingPose, type ScreenRect } from './approach'
+import { applyPose, easeInOut, lerpPose, projectedRect, viewingEye, viewingPose, type ScreenRect } from './approach'
 import { CAPTION_RANGE, EYE_Y, FOV, GLIDE_MS } from './constants'
 import { buildInterior, type Props } from './interior'
 
@@ -45,7 +47,8 @@ export interface EngineEvents {
   onArrive(p: Painting, rect: ScreenRect): void
 }
 
-interface Glide { from: Pose; to: Pose; fromPitch: number; fromEye: number; start: number; painting: Painting }
+/** `painting` is null on the way back from the laptop. */
+interface Glide { from: Pose; to: Pose; fromPitch: number; toPitch: number; fromEye: number; toEye: number; start: number; painting: Painting | null }
 interface Touch { id: number; x: number; y: number; startX: number; startY: number; start: number; moved: boolean }
 
 const TAP_MS = 300
@@ -67,6 +70,8 @@ export class GalleryEngine {
   private walkTarget: Point | null = null
   private viewing: Painting | null = null
   private hovered: Painting | null = null
+  /** Where the visitor stood before bending over the laptop. */
+  private stoodAt: PlayerState | null = null
   private room: Room | null = null
   private touch: Touch | null = null
   private raycaster = new Raycaster()
@@ -103,7 +108,7 @@ export class GalleryEngine {
     const labels = makeLabelTexture(gallery.signs, small ? 2048 : 4096)
     this.labelTexture = labels?.texture ?? null
     this.built = buildScene(gallery, atlases, labels)
-    this.props = buildInterior(gallery.interior, gallery.slideshow, gallery.photos ?? [], quality === 'high')
+    this.props = buildInterior(gallery.interior, gallery.slideshow, gallery.photos ?? [], quality === 'high', gallery.laptop)
     this.built.scene.add(this.props.group)
     // A generic lit room as the environment: what the polished floor reflects
     // and what fills in the walls' shading between the lights.
@@ -131,6 +136,8 @@ export class GalleryEngine {
   /** Glide to the viewing pose. Pointer lock goes first: the piece needs the mouse. */
   approach(p: Painting): void {
     if (this.mode === 'glide') return
+    if (this.viewing?.tilt) this.props.laptop?.stop()
+    else this.stoodAt = this.state
     this.viewing = null
     if (document.pointerLockElement === this.canvas) document.exitPointerLock()
     this.walkTarget = null
@@ -139,6 +146,7 @@ export class GalleryEngine {
     this.glide = {
       from: toPose(this.state), to: viewingPose(p, FOV, this.camera.aspect),
       fromPitch: this.state.pitch, fromEye: this.eye, start: performance.now(), painting: p,
+      toPitch: -(p.tilt ?? 0), toEye: viewingEye(p, FOV, this.camera.aspect),
     }
     this.setMode('glide')
   }
@@ -146,9 +154,16 @@ export class GalleryEngine {
   /** Back to walking, from where the viewing pose left the camera. Does not re-lock: that needs a gesture. */
   leaveView(): void {
     if (this.mode !== 'view') return
+    const back = this.viewing?.tilt ? this.stoodAt : null
     this.viewing = null
     this.props.release()
     this.setLight(this.light)
+    if (back) {
+      this.props.laptop?.stop()
+      this.glide = { from: toPose(this.state), to: toPose(back), fromPitch: this.state.pitch, toPitch: back.pitch, fromEye: this.eye, toEye: EYE_Y, start: performance.now(), painting: null }
+      this.setMode('glide')
+      return
+    }
     this.setMode('walk')
   }
 
@@ -156,14 +171,18 @@ export class GalleryEngine {
   setLight(light: Light): void {
     this.light = light
     this.props.setLight(light)
-    this.built.setLight(light, Boolean(this.viewing && !this.viewing.slideshow))
+    this.built.setLight(light, Boolean(this.viewing && !this.viewing.slideshow && this.viewing.kind !== 'laptop'))
   }
 
   /** Which photograph the projection shows, from 0; and holding it on one. */
   slide(): number { return this.props.slide() }
   holdSlide(n: number): void { this.props.hold(n) }
 
+  /** The laptop, for whoever leafs through the things in the room. */
+  get laptop(): Painting | undefined { return this.props.laptop?.painting }
+
   teleport(pose: Pose): void {
+    this.props.laptop?.stop()
     this.viewing = null
     this.glide = null
     this.walkTarget = null
@@ -250,7 +269,9 @@ export class GalleryEngine {
     if (this.mode === 'view' && this.viewing) {
       // The viewing distance depends on the aspect, so stand again and tell the overlay.
       this.state = fromPose(viewingPose(this.viewing, FOV, this.camera.aspect))
-      applyPose(this.camera, toPose(this.state), 0, this.eye)
+      this.state.pitch = -(this.viewing.tilt ?? 0)
+      this.eye = viewingEye(this.viewing, FOV, this.camera.aspect)
+      applyPose(this.camera, toPose(this.state), this.state.pitch, this.eye)
       this.events.onArrive(this.viewing, projectedRect(this.camera, this.viewing, w, h))
     }
   }
@@ -292,13 +313,17 @@ export class GalleryEngine {
     } else if (this.mode === 'glide' && this.glide) {
       const g = this.glide
       const t = easeInOut(Math.min(1, (now - g.start) / GLIDE_MS))
-      this.eye = g.fromEye + ((g.painting.y ?? EYE_Y) - g.fromEye) * t
-      applyPose(this.camera, lerpPose(g.from, g.to, t), g.fromPitch * (1 - t), this.eye)
+      this.eye = g.fromEye + (g.toEye - g.fromEye) * t
+      applyPose(this.camera, lerpPose(g.from, g.to, t), g.fromPitch + (g.toPitch - g.fromPitch) * t, this.eye)
       if (t >= 1) {
-        this.state = fromPose(g.to)
+        this.state = { ...fromPose(g.to), pitch: g.toPitch }
         this.viewing = g.painting
         this.setLight(this.light)
         this.glide = null
+      }
+      if (t >= 1 && !g.painting) this.setMode('walk')
+      else if (t >= 1 && g.painting) {
+        if (g.painting.kind === 'laptop') this.props.laptop?.play()
         this.setMode('view')
         this.events.onArrive(g.painting, projectedRect(this.camera, g.painting, this.canvas.clientWidth, this.canvas.clientHeight))
       }
@@ -327,8 +352,9 @@ export class GalleryEngine {
   private paintingAt(ndc: Vector2, range = Infinity): Painting | null {
     this.raycaster.setFromCamera(ndc, this.camera)
     this.raycaster.far = range
-    const hit = this.raycaster.intersectObjects([...this.built.paintingMeshes, this.built.wallsMesh], false)[0]
+    const hit = this.raycaster.intersectObjects([...this.built.paintingMeshes, this.built.wallsMesh, ...(this.props.laptop?.meshes ?? [])], false)[0]
     if (!hit || hit.faceIndex === undefined) return null
+    if (this.props.laptop?.meshes.includes(hit.object as Mesh)) return this.props.laptop.painting
     const f = this.built.paintingMeshes.indexOf(hit.object as Mesh)
     if (f === -1) return null   // nearest hit was the wall, not a painting
     return this.built.paintingIndex[f]?.[Math.floor(hit.faceIndex! / 2)] ?? null

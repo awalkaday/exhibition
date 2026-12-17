@@ -287,6 +287,12 @@
    "IMG_2026_09_12_181904129143.jpg"
   ]
  },
+ "laptop": {
+  "name": "The first virtual exhibition, 2024",
+  "src": "laptop/first-virtual-exhibition-2024.mp4",
+  "poster": "laptop/first-virtual-exhibition-2024.jpg",
+  "text": "In September 2025, visitors of Simulation #1 first entered a virtual exhibition on a laptop, placed on a table. This is a video tour of it, filmed in February 2024. Their next step was to leave a mark on the walls."
+ },
  "names": {
   "IMG_2026_09_12_17180903227.jpg": {
    "name": "Present, for roll call",
@@ -529,6 +535,14 @@
     "Visitors came in through Reactor; the street door was closed behind the glass-fronted cabinet.",
     "This room is rebuilt from photographs of that installation.",
     "“Trait d'union” is French for a hyphen: here it joins marks from 2025, names from 2026, and whoever comes next."
+   ]
+  },
+  {
+   "heading": "Time is the material",
+   "lines": [
+    "The marks left in 2025 waited a year for their first names. In 2026 they became light in a shop window, and visitors began to name them. Now they wait online, for you.",
+    "Chalk, light and code only carry the work. The time between a mark and its name is what it is made of.",
+    "It began on a laptop on a table. There is one on the desk: go and look at its screen."
    ]
   },
   {
