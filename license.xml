@@ -7,13 +7,17 @@
       <payment type="free"/>
     </license>
     <license>
-      <permits type="usage">ai-train ai-input ai-index</permits>
+      <permits type="usage">ai-input ai-index</permits>
+      <payment type="attribution"/>
+    </license>
+    <license>
+      <permits type="usage">ai-train</permits>
       <payment type="purchase">
         <custom>https://exhibition.awalkaday.art/rights</custom>
       </payment>
-      <legal type="contact">https://daqhris.com</legal>
+      <legal type="contact">https://daqhris.com/contact/</legal>
     </license>
-    <copyright type="person" contactUrl="https://daqhris.com">Chris-Armel Iradukunda</copyright>
+    <copyright type="person" contactUrl="https://daqhris.com/contact/">Chris-Armel Iradukunda</copyright>
     <terms>https://exhibition.awalkaday.art/rights</terms>
   </content>
 </rsl>

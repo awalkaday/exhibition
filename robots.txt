@@ -1,5 +1,6 @@
-# Search engines are welcome. The photographs, films and texts are artworks,
-# all rights reserved: AI training and AI input need a paid licence, agreed first.
+# Search engines and AI assistants are welcome to read this site and answer from it,
+# with credit to the artist and a link. The photographs, films and texts are artworks,
+# all rights reserved: AI training needs a paid licence, agreed first.
 # Terms for people: https://exhibition.awalkaday.art/rights
 # Terms for machines (RSL 1.0): https://exhibition.awalkaday.art/license.xml
 #
@@ -11,7 +12,7 @@
 License: https://exhibition.awalkaday.art/license.xml
 
 User-agent: *
-Content-Signal: search=yes, ai-input=no, ai-train=no
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://exhibition.awalkaday.art/sitemap.xml

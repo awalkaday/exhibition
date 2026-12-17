@@ -19,29 +19,35 @@ Please credit: _Chris-Armel Iradukunda (daqhris), exhibition.awalkaday.art_
 - reproduce, print, publish or exhibit a photograph;
 - change one, or use it in another work;
 - use one commercially;
-- use them for artificial intelligence, as below.
+- train artificial intelligence on them, as below.
 
 ## Artificial intelligence
 
-Search engines may index this site and show links, short excerpts and preview pictures.
+__Answers: yes.__ Search engines and AI assistants may read this site to find it, describe it and answer questions about it. Please name the artist and link to the page.
 
-Using the photographs, films or texts to train, fine-tune or feed an AI system needs a paid licence, agreed in advance. This applies to companies and to agents acting on their own. Text and data mining is expressly reserved, under Article 4 of Directive (EU) 2019/790.
+__Training: no, unless licensed.__ Using the photographs, films or texts to train or fine-tune an AI model needs a paid licence, agreed in advance. This applies to companies and to agents acting on their own. These rights are expressly reserved under Article 4 of Directive (EU) 2019/790.
 
-Machines find the same terms in [robots.txt](https://exhibition.awalkaday.art/robots.txt) and [license.xml](https://exhibition.awalkaday.art/license.xml).
+Machines find a summary in [llms.txt](https://exhibition.awalkaday.art/llms.txt), and the same terms in [robots.txt](https://exhibition.awalkaday.art/robots.txt) and [license.xml](https://exhibition.awalkaday.art/license.xml).
 
 ## How to get a licence
 
-1. __Write__ to the artist, through the contact details on [daqhris.com](https://daqhris.com): which works, for what, and for how long.
+1. __Write__ to the artist, through [daqhris.com/contact](https://daqhris.com/contact/): which works, for what, and for how long.
 2. __Agree__ on the use, the credit and the price.
 3. __Pay__ in Ether on Ethereum to [daqhris.eth](https://app.ens.domains/daqhris.eth).
 4. __Receive__ a written confirmation. This is your licence. A payment alone is not.
+
+The name daqhris.eth stands for this address. Check that your wallet shows the same one before you pay:  
+`0xb5ee030c71e76C3E03B2A8d425dBb9B395037C82`
 
 _Please do not send money to the name awalkaday.art. It belongs to the contract that holds the artworks, not to a wallet._
 
 ## Support the artist
 
 - Collect a photograph of the awalkaday.art Photo Collection at [collect.awalkaday.art](https://collect.awalkaday.art).
-- Or send a contribution to [daqhris.eth](https://app.ens.domains/daqhris.eth). It is a gift, and gives no rights in the works.
+- Sponsor the project at [github.com/sponsors/awalkaday](https://github.com/sponsors/awalkaday).
+- Or send a contribution to [daqhris.eth](https://app.ens.domains/daqhris.eth).
+
+Support is a gift, and gives no rights in the works.
 
 ## The source code: open
 
