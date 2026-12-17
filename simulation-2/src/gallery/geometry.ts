@@ -230,6 +230,7 @@ const border = (p: Painting) => 0.06 * Math.min(1, p.w / PAINTING) ** 2
 export function buildFrameGeometry(paintings: Painting[]): BufferGeometry {
   const m = new MeshArrays()
   for (const p of paintings) {
+    if (p.bare) continue
     const n = normalOf(p)
     m.quad([p.x - n[0] * 0.01, p.y ?? EYE_Y, p.z - n[2] * 0.01], scale(rightOf(p), p.w / 2 + border(p)), [0, p.h / 2 + border(p), 0], n)
   }
@@ -279,7 +280,7 @@ export function buildPoolGeometry(paintings: Painting[]): BufferGeometry {
   const m = new MeshArrays()
   for (const p of paintings) {
     const n = normalOf(p)
-    if (p.lamp === false) continue
+    if (p.bare) continue
     const k = Math.min(1, p.w / PAINTING)
     m.quad([p.x - n[0] * POOL_BACK, p.y ?? EYE_Y, p.z - n[2] * POOL_BACK], scale(rightOf(p), (POOL_W / 2) * k), [0, (POOL_H / 2) * k, 0], n)
   }
@@ -312,7 +313,8 @@ const STRIP_MAX = 4
  */
 export function buildLightStripGeometry(rooms: Room[]): BufferGeometry {
   const m = new MeshArrays()
-  for (const { rect, h } of rooms) {
+  for (const { rect, h, unlit } of rooms) {
+    if (unlit) continue
     const alongZ = rect.d >= rect.w
     const across = alongZ ? rect.w : rect.d
     const half = (alongZ ? rect.d : rect.w) / 2 - 1

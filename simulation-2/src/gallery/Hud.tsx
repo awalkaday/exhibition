@@ -13,8 +13,8 @@
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { REPO_URL, SITE_URL } from '../lib/links'
-import type { AboutPanel, Room } from './types'
+import { CREDITS_URL, REPO_URL, SITE_URL } from '../lib/links'
+import type { AboutPanel, Light, Room } from './types'
 import type { Mode } from './engine'
 
 interface Props {
@@ -27,6 +27,10 @@ interface Props {
   /** A coarse pointer: no pointer lock, different hints. */
   touch: boolean
   onTeleport: (room: Room) => void
+  /** Straight to the projection, where the photographs can be leafed through. */
+  onPhotographs?: () => void
+  light: Light
+  onLight: (light: Light) => void
   /** The lobby's wall text. No text, no About button — old gallery.json has none. */
   about?: AboutPanel[]
 }
@@ -35,7 +39,7 @@ interface Props {
  * The little that sits over the canvas. Everything is pointer-events: none except
  * the controls, so the canvas still gets the clicks that lock the pointer.
  */
-export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, onTeleport, about }: Props) {
+export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, onTeleport, onPhotographs, light, onLight, about }: Props) {
   // Both panels hang off the same corner, so at most one is ever open.
   const [panel, setPanel] = useState<'rooms' | 'about' | null>(null)
   const open = panel === 'rooms'
@@ -77,6 +81,10 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
             Rooms
           </button>
         )}
+        <button className="load-more gallery-rooms-button" onClick={() => onLight(light === 'evening' ? 'day' : 'evening')} aria-label={`Switch to ${light === 'evening' ? 'day' : 'evening'} light`}>
+          {light === 'evening' ? 'Day' : 'Evening'}
+        </button>
+        {onPhotographs && <button className="load-more gallery-rooms-button" onClick={onPhotographs}>Photos</button>}
         <Link className="load-more gallery-rooms-button" to="/list">List</Link>
         {about && about.length > 0 && (
           <button className="load-more gallery-rooms-button" onClick={() => setPanel((p) => (p === 'about' ? null : 'about'))} aria-expanded={panel === 'about'}>
@@ -103,6 +111,8 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
               <p>{(touch && p.touch ? p.touch : p.lines).join(' ')}</p>
             </section>
           ))}
+          <p><a href={CREDITS_URL}>Credits: who made what</a></p>
+          <p><Link to="/documentation">Photographs of the installation</Link></p>
           {/* The way out of the building — out to the main site, not to a second
               in-app route, since this app has only ever the one. */}
           <p><a href={SITE_URL}>Leave the gallery for the rest of the site</a></p>
@@ -123,8 +133,8 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
       {mode === 'walk' && !panel && !acted && (
         <p className="gallery-hint gallery-hint-bottom">
           {touch
-            ? 'Drag to look · tap the floor to walk · tap a print to look closer'
-            : 'WASD to walk · click a print to look closer'}
+            ? 'Drag to look · tap the floor to walk · tap the projection or a sheet'
+            : 'WASD to walk · click the projection or a sheet to come closer'}
         </p>
       )}
     </div>

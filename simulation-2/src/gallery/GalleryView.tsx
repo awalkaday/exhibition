@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { loadGallery } from '../lib/data'
 import LoadError from '../components/LoadError'
-import type { Gallery, Painting, Pose, Room } from './types'
+import type { Gallery, Light, Painting, Pose, Room } from './types'
 import { GalleryEngine, type Mode } from './engine'
 import { chooseQuality, chooseSmall, loadAtlases, probeCapabilities, type Quality } from './load'
 import { standingPose, type ScreenRect } from './approach'
@@ -41,12 +41,38 @@ export default function GalleryView() {
   const [mode, setMode] = useState<Mode>('walk')
   const [view, setView] = useState<{ painting: Painting; rect: ScreenRect } | null>(null)
 
-  /** To the neighbouring print, in hanging order, round and round. */
+  /** Which photograph the projection shows while a visitor stands in front of it. */
+  const [slide, setSlide] = useState(0)
+  /** Evening first, as the first visitors found it. `?light=day` starts in the day. */
+  const [light, setLight] = useState<Light>(search.get('light') === 'day' ? 'day' : 'evening')
+  const switchLight = (to: Light) => { setLight(to); engineRef.current?.setLight(to) }
+  const atScreen = Boolean(view?.painting.slideshow)
+  useEffect(() => {
+    if (!atScreen) return
+    const read = () => setSlide(engineRef.current?.slide() ?? 0)
+    read()
+    const timer = window.setInterval(read, 200)
+    return () => window.clearInterval(timer)
+  }, [atScreen])
+
+  /** At the projection, the next photograph; anywhere else, the next thing in the room. Round and round. */
   const step = (by: 1 | -1) => {
-    if (!gallery || !view) return
+    const engine = engineRef.current
+    if (!gallery || !view || !engine) return
+    if (view.painting.slideshow && gallery.photos) {
+      const n = gallery.photos.length
+      const to = (engine.slide() + by + n) % n
+      engine.holdSlide(to)
+      setSlide(to)
+      return
+    }
     const n = gallery.paintings.length
     const i = gallery.paintings.findIndex((p) => p.project === view.painting.project)
-    engineRef.current?.approach(gallery.paintings[(i + by + n) % n])
+    engine.approach(gallery.paintings[(i + by + n) % n])
+  }
+  const toPhotographs = () => {
+    const screen = gallery?.paintings.find((p) => p.slideshow)
+    if (screen && !atScreen) engineRef.current?.approach(screen)
   }
   useEffect(() => {
     if (!view) return
@@ -92,6 +118,7 @@ export default function GalleryView() {
           onArrive: (painting, rect) => setView({ painting, rect }),
         })
         engineRef.current = engine
+        engine.setLight(light)
         engine.start(spawnFor(gallery, `?${search.toString()}`))
         setStatus('ready')
       } catch (err) {
@@ -124,21 +151,26 @@ export default function GalleryView() {
         <Hud
           rooms={gallery.rooms}
           roomTitle={room?.title}
-          caption={hovered ? `${hovered.name}, no. ${hovered.project}` : null}
+          caption={hovered ? hovered.name : null}
           locked={locked}
           mode={mode}
           touch={touch}
           about={gallery.about}
+          light={light}
+          onLight={switchLight}
+          onPhotographs={gallery.slideshow ? toPhotographs : undefined}
           onTeleport={(r) => engineRef.current?.teleport(r.entry)}
         />
       )}
-      {view && mode === 'view' && (
+      {gallery && view && mode === 'view' && (
         <ViewCard
+          gallery={gallery}
           painting={view.painting}
-          total={gallery?.total}
+          slide={slide}
           touch={touch}
           onStep={step}
           onLeave={() => engineRef.current?.leaveView()}
+          onHold={(n) => { engineRef.current?.holdSlide(n); setSlide(n) }}
         />
       )}
     </div>

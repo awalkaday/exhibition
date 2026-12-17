@@ -21,6 +21,10 @@ export interface Room {
   rect: FloorRect
   entry: Pose                    // just inside the doorway, facing in
   h?: number                     // ceiling height; falls back to a default if absent
+  /** True: no gallery light strips; the room brings its own lamps. */
+  unlit?: boolean
+  /** Ceiling colour, 0xrrggbb. */
+  ceiling?: number
   /** Wall tint driven by the room's art — see scene.ts. Optional; a room with none stays white. */
   tint?: { hue: number; strength: number }
 }
@@ -63,13 +67,14 @@ export interface Painting {
   preview?: string
   /** This piece's own colour, the way a room's is — see scene.ts / sculpture.ts. Optional; unset pieces come out plaster white. */
   tint?: { hue: number; strength: number }
-  /** False: no pool of lamplight behind it. Meant for dark walls, where the pools show as blotches. */
-  lamp?: boolean
+  /** True: no frame and no pool of lamplight, for paper on a wall. */
+  bare?: boolean
+  /** True: this is the projection; standing in front of it steps through the photographs. */
+  slideshow?: boolean
   /** What the photograph shows, in words — for the list version and screen readers. */
   alt?: string
-  /** The full photograph and a small one, relative to the app's root. */
+  /** The picture itself, relative to the app's root. */
   photo?: string
-  thumb?: string
   naming?: Naming                     // absent until a visitor has named it
   /** Forward-compatible only. Unused this year — populated once the white cube is ported here. */
   tokenId?: number
@@ -98,14 +103,32 @@ export interface AboutPanel {
   touch?: string[]
 }
 
-/** A slideshow on a wall: a muted video. `crop` is the horizontal part of the frame to show, 0-1. */
-export interface Screen { src: string; title: string; crop?: [number, number]; x: number; y: number; z: number; yaw: number; size: number }
+/** The projection: a muted video holding one photograph every `seconds`. `crop` is the horizontal part of the frame to show, 0-1. */
+export interface Slideshow { src: string; seconds: number; crop: [number, number]; name: string }
 
-/** The street side of a former shop, in metres. `z` is the inner face of that wall. */
-export interface Shopfront {
-  z: number
-  door: { from: number; to: number; height: number }
-  window: { from: number; to: number; sill: number; top: number; lettering?: string }
+/** One photograph of the series, in slideshow order. `name` is there once a visitor has given one. */
+export interface Photo { photo: string; thumb: string; alt?: string; name?: string; clue?: string
+  by?: 'visitor' | 'claude'
+  /** How a visitor's name found its photograph: by the clue they left, by the words in the picture, or by lot for now. */
+  how?: 'clue' | 'words' | 'lot'
+}
+
+/** Colour photographs of the installation itself. */
+export interface Documentation { heading: string; note?: string; photos: { photo: string; caption: string; w: number; h: number }[] }
+
+/** Evening: projection and lamp. Day: the room as it looked with light in it. */
+export type Light = 'evening' | 'day'
+
+/** The room as it was furnished, in metres — see rooms/ and interior.ts. */
+export interface Interior {
+  width: number; depth: number; height: number
+  stoneFrom: number
+  lowCeiling: number
+  doorway: { from: number; to: number; height: number; image: string }
+  window: { from: number; to: number; shelf: number }
+  screen: { x: number; y: number; w: number; h: number }
+  ceilingProjection: { x: number; z: number; w: number; h: number; turn: number; image: string }
+  objects: { kind: string; x: number; z: number; turn: number }[]
 }
 
 /**
@@ -118,8 +141,12 @@ export interface Gallery {
   generatedAt: string
   title?: string
   subtitle?: string
-  /** How many photographs the series holds, hung or not. */
-  total?: number
+  artist?: string
+  /** What to call a photograph nobody has named. */
+  untitled?: string
+  /** Where suggested names go. */
+  suggest?: { email: string; issues: string }
+  documentation?: Documentation[]
   /** artists/soloRooms inherited from the source engine's shape; both stay 0 until a room has kind 'solo'. */
   counts: { paintings: number; artists: number; soloRooms: number; years: [number, number] }
   atlas: AtlasMeta
@@ -130,6 +157,7 @@ export interface Gallery {
   walls: Wall[]
   paintings: Painting[]
   signs: Sign[]
-  screen?: Screen
-  shopfront?: Shopfront
+  photos?: Photo[]
+  slideshow?: Slideshow
+  interior?: Interior
 }

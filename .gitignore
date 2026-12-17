@@ -1,0 +1,4 @@
+# Made by the deploy workflow, never committed
+simulation-2-build/
+_site/
+.jekyll-cache/

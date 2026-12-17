@@ -1,6 +1,6 @@
 // Vendored from KilledByAPixel/fxhashArchive (github.com/KilledByAPixel/fxhashArchive),
 // MIT licensed — see simulation-2/THIRD_PARTY_LICENSES/fxhashArchive-LICENSE.
-// Changed here: the shopfront and slideshow (shopfront.ts) join the scene; the
+// Changed here: the furnished room and slideshow (interior.ts) join the scene; the
 // camera's height follows a print hung off the eye-level row and eases back
 // afterwards; approach() also works from one print to the next.
 
@@ -21,7 +21,7 @@ import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js'
 import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import type { Quality } from './load'
-import type { Gallery, Painting, Pose, Room, Wall } from './types'
+import type { Gallery, Painting, Pose, Room, Wall, Light } from './types'
 import { buildScene, hidden, type BuiltScene } from './scene'
 import { makeFloorMirror, type FloorMirror } from './mirror'
 import { makeLabelTexture } from './labels'
@@ -32,7 +32,7 @@ import {
 } from './controls'
 import { applyPose, easeInOut, lerpPose, projectedRect, viewingPose, type ScreenRect } from './approach'
 import { CAPTION_RANGE, EYE_Y, FOV, GLIDE_MS } from './constants'
-import { buildProps, type Props } from './shopfront'
+import { buildInterior, type Props } from './interior'
 
 export type Mode = 'walk' | 'glide' | 'view'
 
@@ -78,6 +78,7 @@ export class GalleryEngine {
   private environment: Texture | null = null
   private composer: EffectComposer | null = null
   private mirror: FloorMirror | null = null
+  private light: Light = 'evening'
   private quality: Quality
   private props: Props
   /** Camera height. Standing, unless a print is being looked at that hangs higher or lower. */
@@ -102,7 +103,7 @@ export class GalleryEngine {
     const labels = makeLabelTexture(gallery.signs, small ? 2048 : 4096)
     this.labelTexture = labels?.texture ?? null
     this.built = buildScene(gallery, atlases, labels)
-    this.props = buildProps(gallery.shopfront, gallery.screen)
+    this.props = buildInterior(gallery.interior, gallery.slideshow, gallery.photos ?? [], quality === 'high')
     this.built.scene.add(this.props.group)
     // A generic lit room as the environment: what the polished floor reflects
     // and what fills in the walls' shading between the lights.
@@ -112,8 +113,9 @@ export class GalleryEngine {
     this.built.scene.environment = this.environment
     this.built.scene.environmentIntensity = 0.5
     this.setQuality(quality)
+    this.setLight(this.light)
     this.walls = solidWalls(gallery.walls)
-    this.obstacles = plinthObstacles(plinths(gallery))
+    this.obstacles = [...plinthObstacles(plinths(gallery)), ...this.props.obstacles]
     this.state = fromPose(gallery.spawn)
     this.listen()
   }
@@ -145,8 +147,21 @@ export class GalleryEngine {
   leaveView(): void {
     if (this.mode !== 'view') return
     this.viewing = null
+    this.props.release()
+    this.setLight(this.light)
     this.setMode('walk')
   }
+
+  /** Evening or day. Reading something on a wall brings a little more light to it. */
+  setLight(light: Light): void {
+    this.light = light
+    this.props.setLight(light)
+    this.built.setLight(light, Boolean(this.viewing && !this.viewing.slideshow))
+  }
+
+  /** Which photograph the projection shows, from 0; and holding it on one. */
+  slide(): number { return this.props.slide() }
+  holdSlide(n: number): void { this.props.hold(n) }
 
   teleport(pose: Pose): void {
     this.viewing = null
@@ -282,6 +297,7 @@ export class GalleryEngine {
       if (t >= 1) {
         this.state = fromPose(g.to)
         this.viewing = g.painting
+        this.setLight(this.light)
         this.glide = null
         this.setMode('view')
         this.events.onArrive(g.painting, projectedRect(this.camera, g.painting, this.canvas.clientWidth, this.canvas.clientHeight))

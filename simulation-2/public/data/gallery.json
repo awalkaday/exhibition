@@ -2,59 +2,176 @@
  "generatedAt": "1970-01-01T00:00:00.000Z",
  "title": "Simulation #2",
  "subtitle": "Born of many marks, named by few minds",
- "total": 123,
+ "artist": "Chris-Armel Iradukunda (daqhris)",
+ "untitled": "Untitled mark",
+ "suggest": {
+  "email": "media@daqhris.com",
+  "issues": "https://github.com/awalkaday/exhibition/issues/new"
+ },
+ "documentation": [
+  {
+   "heading": "Two ways in",
+   "photos": [
+    {
+     "photo": "documentation/006.jpg",
+     "caption": "The old doors at the top of the steps, with a lamp beside them.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/010.jpg",
+     "caption": "Through the doors: carpet, steps down, and the curtain on the left.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/024.jpg",
+     "caption": "One way led past the mirrors.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/022.jpg",
+     "caption": "The other led past the brick wall, under coloured lights.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/017.jpg",
+     "caption": "The hall, with Trait d’Union behind the raised curtain.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/066.jpg",
+     "caption": "The same curtain from inside the room, with the hall lit purple behind it.",
+     "w": 1400,
+     "h": 934
+    }
+   ],
+   "note": "Visitors came in through Reactor, where the rest of the exhibition began on the first day. The street door of Trait d'Union stayed closed, behind the glass-fronted cabinet."
+  },
+  {
+   "heading": "The room",
+   "photos": [
+    {
+     "photo": "documentation/054.jpg",
+     "caption": "The doorway, with two of the naming sheets and the stool that held the red markers.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/067.jpg",
+     "caption": "The naming wall: two sheets, the labels, and seats for whoever wanted to write.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/088.jpg",
+     "caption": "The first sheet, 1 to 45.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/086.jpg",
+     "caption": "The third sheet, 96 to 127, with the artist’s note that any work of art needs a title.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/055.jpg",
+     "caption": "The desk and projectors, and the exhibition website on the ceiling.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/041.jpg",
+     "caption": "The artist’s desk, for three roles at once: producer, technician and exhibitor.",
+     "w": 1400,
+     "h": 934
+    }
+   ]
+  },
+  {
+   "heading": "The projection",
+   "photos": [
+    {
+     "photo": "documentation/070.jpg",
+     "caption": "The screen in the shop window, the glass blocks below it, and the cabinet in front of the closed street door.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/077.jpg",
+     "caption": "The slideshow from the desk, in the dark: Inception.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/044.jpg",
+     "caption": "Be patient and breath, on the screen and in the old mirror.",
+     "w": 1400,
+     "h": 934
+    }
+   ]
+  }
+ ],
  "counts": {
-  "paintings": 24,
+  "paintings": 6,
   "artists": 1,
   "soloRooms": 0,
   "years": [
    2025,
-   2025
+   2026
   ]
  },
  "atlas": {
   "size": 4096,
-  "tile": 1008,
+  "tile": 1349,
   "gutter": 8,
-  "cols": 4,
+  "cols": 3,
   "files": [
-   "atlas-0.jpg",
-   "atlas-1.jpg"
+   "atlas-0.jpg"
   ],
   "small": [
-   "atlas-0-small.jpg",
-   "atlas-1-small.jpg"
+   "atlas-0-small.jpg"
   ]
  },
  "spawn": {
-  "x": 2,
-  "z": 4.3,
-  "yaw": 3.141592653589793
+  "x": 1.9,
+  "z": 0.6,
+  "yaw": 0.12
  },
  "about": [
   {
    "heading": "Simulation #2",
    "lines": [
-    "Visitors left chalk and spray marks on a white room and a black room at Hectolitre, Brussels, in September 2025.",
-    "These photographs of them hang here in Trait d'Union, the former shop on the street side.",
-    "The slideshow on the back wall runs through all 123."
+    "In September 2025 visitors left chalk and spray marks on two rooms at Hectolitre, Brussels. A year later, on 12 and 13 September 2026, 123 photographs of those marks were projected in the window of Trait d'Union, and visitors were asked to name them on three sheets of paper.",
+    "Visitors came in through Reactor; the street door was closed behind the glass-fronted cabinet.",
+    "This room is rebuilt from photographs of that installation."
    ]
   },
   {
    "heading": "Moving around",
    "lines": [
     "Click to look around, WASD or arrow keys to walk.",
-    "Click a print to stand in front of it. Esc lets go of the mouse."
+    "Click the projection or a sheet to stand in front of it. Esc lets go of the mouse."
    ],
    "touch": [
     "Drag to look, tap the floor to walk.",
-    "Tap a print to stand in front of it, tap again to step back."
+    "Tap the projection or a sheet to come closer, tap again to step back."
    ]
   },
   {
-   "heading": "The room",
+   "heading": "The names",
    "lines": [
-    "A first approximation of the real room, not a measured copy."
+    "Visitors wrote the first names on the paper sheets. The sheets' numbers do not follow the slideshow, so names were matched by the clue their visitor left, or by what the photograph says; those that fit nowhere were placed by lot for now. Others were proposed by Claude, an AI. Step up to the projection and suggest one yourself."
+   ]
+  },
+  {
+   "heading": "Made by",
+   "lines": [
+    "Photographs, exhibition and direction: Chris-Armel Iradukunda (daqhris). Virtual room: Chris-Armel Iradukunda with Claude, an AI by Anthropic. Marks: visitors. Names: visitors and Claude."
    ]
   }
  ],
@@ -66,14 +183,16 @@
    "rect": {
     "x": 0,
     "z": 0,
-    "w": 4,
-    "d": 5
+    "w": 4.2,
+    "d": 4.8
    },
-   "h": 3.2,
+   "h": 3.4,
+   "unlit": true,
+   "ceiling": 12170928,
    "entry": {
-    "x": 2,
-    "z": 4.3,
-    "yaw": 3.141592653589793
+    "x": 1.9,
+    "z": 0.6,
+    "yaw": 0.12
    }
   }
  ],
@@ -81,585 +200,926 @@
   {
    "x1": -0.15,
    "z1": -0.15,
-   "x2": 4.15,
+   "x2": 4.3500000000000005,
    "z2": -0.15,
    "y0": 0,
-   "y1": 3.2
+   "y1": 3.4,
+   "paint": 14605009
+  },
+  {
+   "x1": -0.15,
+   "z1": 4.95,
+   "x2": 4.3500000000000005,
+   "z2": 4.95,
+   "y0": 0,
+   "y1": 3.4,
+   "paint": 7828847
   },
   {
    "x1": -0.15,
    "z1": -0.15,
    "x2": -0.15,
-   "z2": 5.15,
+   "z2": 4.95,
    "y0": 0,
-   "y1": 3.2
+   "y1": 3.4,
+   "paint": 14605009
   },
   {
-   "x1": 4.15,
+   "x1": 4.3500000000000005,
    "z1": -0.15,
-   "x2": 4.15,
-   "z2": 5.15,
+   "x2": 4.3500000000000005,
+   "z2": 4.95,
    "y0": 0,
-   "y1": 3.2,
-   "paint": 1841946
-  },
-  {
-   "x1": -0.15,
-   "z1": 5.15,
-   "x2": 1.2,
-   "z2": 5.15,
-   "y0": 0,
-   "y1": 3.2
-  },
-  {
-   "x1": 4,
-   "z1": 5.15,
-   "x2": 4.15,
-   "z2": 5.15,
-   "y0": 0,
-   "y1": 3.2
-  },
-  {
-   "x1": 1.35,
-   "z1": 5.15,
-   "x2": 3.85,
-   "z2": 5.15,
-   "y0": 0,
-   "y1": 0.8
-  },
-  {
-   "x1": 1.35,
-   "z1": 5.15,
-   "x2": 3.85,
-   "z2": 5.15,
-   "y0": 2.6,
-   "y1": 3.2
+   "y1": 3.4,
+   "paint": 14605009
   }
  ],
  "paintings": [
   {
-   "project": 74,
-   "slug": "mark-74",
-   "name": "Untitled mark",
+   "project": 6,
+   "slug": "slideshow",
+   "name": "Slideshow of 123 marks",
    "artist": "Chris-Armel Iradukunda (daqhris)",
    "year": 2025,
    "room": "trait-d-union",
-   "alt": "Black spray paint on white wall: You're beautiful.",
-   "photo": "photos/IMG_2026_09_12_17532487894.jpg",
-   "x": 0.02,
-   "z": 4.45,
+   "x": 2.85,
+   "y": 1.66,
+   "z": 4.66,
+   "yaw": 3.141592653589793,
+   "w": 1.4249999999999998,
+   "h": 1.4249999999999998,
+   "tile": 5,
+   "bare": true,
+   "slideshow": true
+  },
+  {
+   "project": 1,
+   "slug": "sheet-1",
+   "name": "Random photo naming, 1 to 45",
+   "artist": "Chris-Armel Iradukunda (daqhris)",
+   "year": 2026,
+   "room": "trait-d-union",
+   "x": 0.012,
+   "z": 2.36,
    "yaw": 1.5707963267948966,
-   "y": 1.98,
+   "y": 1.46,
+   "w": 0.65,
+   "h": 0.98,
    "tile": 0,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/074.jpg"
+   "bare": true,
+   "alt": "Names written by visitors: Politique du reste. Acceptance (notre besoin de consolation est impossible…). This moment in time. Matière pauvre (Rich spirit). Space bar (white line of paper tape, horizontal). Wall speach.",
+   "photo": "data/room/sheet-1.jpg"
   },
   {
-   "project": 10,
-   "slug": "mark-10",
-   "name": "Untitled mark",
+   "project": 2,
+   "slug": "label",
+   "name": "Exhibition label",
    "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
+   "year": 2026,
    "room": "trait-d-union",
-   "alt": "Outline of an open hand drawn on a white wall.",
-   "photo": "photos/IMG_2026_09_12_17180903227.jpg",
-   "x": 0.02,
-   "z": 3.67,
+   "x": 0.012,
+   "z": 1.5,
    "yaw": 1.5707963267948966,
-   "y": 1.98,
+   "y": 1.53,
+   "w": 0.17,
+   "h": 0.141,
    "tile": 1,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/010.jpg"
-  },
-  {
-   "project": 31,
-   "slug": "mark-31",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Handwriting on white wall: Rich spirit.",
-   "photo": "photos/IMG_2026_09_12_17284603948.jpg",
-   "x": 0.02,
-   "z": 2.89,
-   "yaw": 1.5707963267948966,
-   "y": 1.98,
-   "tile": 2,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/031.jpg"
+   "bare": true,
+   "alt": "The label on the wall: photographs of marks made by strangers and kept anonymous for a year. “Naming them, live, is this edition's task, shared between the artist and whoever walks in.”",
+   "photo": "data/room/label.jpg"
   },
   {
    "project": 3,
-   "slug": "mark-3",
-   "name": "Untitled mark",
+   "slug": "biography",
+   "name": "The artist",
    "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
+   "year": 2026,
    "room": "trait-d-union",
-   "alt": "Stencilled black squares on white wall, with the word Respeto.",
-   "photo": "photos/IMG_2026_09_12_17133404220.jpg",
-   "x": 0.02,
-   "z": 2.11,
+   "x": 0.012,
+   "z": 1.5,
    "yaw": 1.5707963267948966,
-   "y": 1.98,
-   "tile": 3,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/003.jpg"
+   "y": 1.4,
+   "w": 0.17,
+   "h": 0.063,
+   "tile": 2,
+   "bare": true,
+   "alt": "Chris-Armel Iradukunda (b. 1992) is a multifaceted artist born in Burundi, educated as a computer engineer in China. For 8 years, he documented daily walks with an art form that led to exile in Europe: digital photography. He wears the hats of a dramaturg, actor, performer, coder, hacker, and eyeballs alienhood and smarter-than-human beings. At the 61st Venice Biennale, the Bosnia and Herzegovina pavilion exhibits his guest works, presented in the name of the nation he fled, while absent due to being undocumented by Belgian laws.",
+   "photo": "data/room/biography.jpg"
   },
   {
-   "project": 48,
-   "slug": "mark-48",
-   "name": "Untitled mark",
+   "project": 4,
+   "slug": "sheet-2",
+   "name": "Random photo naming, 46 to 95",
    "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
+   "year": 2026,
    "room": "trait-d-union",
-   "alt": "Dripping black spray paint on white wall: Do!",
-   "photo": "photos/IMG_2026_09_12_17373433467.jpg",
-   "x": 0.02,
-   "z": 1.33,
+   "x": 0.012,
+   "z": 0.68,
    "yaw": 1.5707963267948966,
-   "y": 1.98,
-   "tile": 4,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/048.jpg"
-  },
-  {
-   "project": 75,
-   "slug": "mark-75",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Drawing of a single wing on a white wall.",
-   "photo": "photos/IMG_2026_09_12_17535312595.jpg",
-   "x": 0.02,
-   "z": 0.55,
-   "yaw": 1.5707963267948966,
-   "y": 1.98,
-   "tile": 5,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/075.jpg"
-  },
-  {
-   "project": 49,
-   "slug": "mark-49",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Black spray paint on white wall: the sign for a heart, less-than and three.",
-   "photo": "photos/IMG_2026_09_12_17381407968.jpg",
-   "x": 0.02,
-   "z": 4.45,
-   "yaw": 1.5707963267948966,
-   "y": 1.22,
-   "tile": 6,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/049.jpg"
-  },
-  {
-   "project": 43,
-   "slug": "mark-43",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chinese characters sprayed in black on a white wall.",
-   "photo": "photos/IMG_2026_09_12_17350482462.jpg",
-   "x": 0.02,
-   "z": 3.67,
-   "yaw": 1.5707963267948966,
-   "y": 1.22,
-   "tile": 7,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/043.jpg"
-  },
-  {
-   "project": 56,
-   "slug": "mark-56",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "A question in Greek letters on a white wall: in which language do I speak?",
-   "photo": "photos/IMG_2026_09_12_17424394076.jpg",
-   "x": 0.02,
-   "z": 2.89,
-   "yaw": 1.5707963267948966,
-   "y": 1.22,
-   "tile": 8,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/056.jpg"
-  },
-  {
-   "project": 57,
-   "slug": "mark-57",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Thick black spray paint on white wall: BXL, for Brussels.",
-   "photo": "photos/IMG_2026_09_12_17431531577.jpg",
-   "x": 0.02,
-   "z": 2.11,
-   "yaw": 1.5707963267948966,
-   "y": 1.22,
-   "tile": 9,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/057.jpg"
-  },
-  {
-   "project": 76,
-   "slug": "mark-76",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Drawing of an eye resting on a cocktail glass, with drops falling.",
-   "photo": "photos/IMG_2026_09_12_17541876796.jpg",
-   "x": 0.02,
-   "z": 1.33,
-   "yaw": 1.5707963267948966,
-   "y": 1.22,
-   "tile": 10,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/076.jpg"
-  },
-  {
-   "project": 62,
-   "slug": "mark-62",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Sprayed profile of a person with a large ear and nose, on a white wall.",
-   "photo": "photos/IMG_2026_09_12_17461106582.jpg",
-   "x": 0.02,
-   "z": 0.55,
-   "yaw": 1.5707963267948966,
-   "y": 1.22,
-   "tile": 11,
-   "w": 0.62,
-   "h": 0.62,
-   "thumb": "data/prints/062.jpg"
-  },
-  {
-   "project": 14,
-   "slug": "mark-14",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chalk on black wall: the word Resilience inside a cloud.",
-   "photo": "photos/IMG_2026_09_12_17194853831.jpg",
-   "x": 3.98,
-   "z": 0.55,
-   "yaw": -1.5707963267948966,
-   "y": 1.98,
-   "tile": 12,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/014.jpg"
-  },
-  {
-   "project": 17,
-   "slug": "mark-17",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chalk on black wall: Open to like.",
-   "photo": "photos/IMG_2026_09_12_17212878934.jpg",
-   "x": 3.98,
-   "z": 1.33,
-   "yaw": -1.5707963267948966,
-   "y": 1.98,
-   "tile": 13,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/017.jpg"
-  },
-  {
-   "project": 19,
-   "slug": "mark-19",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chalk on black wall: Siempre es hoy, it is always today.",
-   "photo": "photos/IMG_2026_09_12_17223081636.jpg",
-   "x": 3.98,
-   "z": 2.11,
-   "yaw": -1.5707963267948966,
-   "y": 1.98,
-   "tile": 14,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/019.jpg"
-  },
-  {
-   "project": 20,
-   "slug": "mark-20",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "White figure under an arch on black wall, with the words Becoming in common.",
-   "photo": "photos/IMG_2026_09_12_17225922537.jpg",
-   "x": 3.98,
-   "z": 2.89,
-   "yaw": -1.5707963267948966,
-   "y": 1.98,
-   "tile": 15,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/020.jpg"
-  },
-  {
-   "project": 30,
-   "slug": "mark-30",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "A window with curtains sprayed in white on a black wall.",
-   "photo": "photos/IMG_2026_09_12_17282041947.jpg",
-   "x": 3.98,
-   "z": 3.67,
-   "yaw": -1.5707963267948966,
-   "y": 1.98,
-   "tile": 16,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/030.jpg"
-  },
-  {
-   "project": 46,
-   "slug": "mark-46",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chalk drawing of a rain cloud above an open eye.",
-   "photo": "photos/IMG_2026_09_12_17363689665.jpg",
-   "x": 3.98,
-   "z": 4.45,
-   "yaw": -1.5707963267948966,
-   "y": 1.98,
-   "tile": 17,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/046.jpg"
-  },
-  {
-   "project": 93,
-   "slug": "mark-93",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chalk on black wall, underlined: I see u.",
-   "photo": "photos/IMG_2026_09_12_180432155113.jpg",
-   "x": 3.98,
-   "z": 0.55,
-   "yaw": -1.5707963267948966,
-   "y": 1.22,
-   "tile": 18,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/093.jpg"
-  },
-  {
-   "project": 100,
-   "slug": "mark-100",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chalk drawing of a fish with an arm, on a black wall.",
-   "photo": "photos/IMG_2026_09_12_180808517120.jpg",
-   "x": 3.98,
-   "z": 1.33,
-   "yaw": -1.5707963267948966,
-   "y": 1.22,
-   "tile": 19,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/100.jpg"
-  },
-  {
-   "project": 97,
-   "slug": "mark-97",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chalk on black wall: Todo pasa por algo, everything happens for a reason.",
-   "photo": "photos/IMG_2026_09_12_180639643117.jpg",
-   "x": 3.98,
-   "z": 2.11,
-   "yaw": -1.5707963267948966,
-   "y": 1.22,
-   "tile": 20,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/097.jpg"
-  },
-  {
-   "project": 55,
-   "slug": "mark-55",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "A white disc on black wall, with rays drawn around it like a sun.",
-   "photo": "photos/IMG_2026_09_12_17421725175.jpg",
-   "x": 3.98,
-   "z": 2.89,
-   "yaw": -1.5707963267948966,
-   "y": 1.22,
-   "tile": 21,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/055.jpg"
-  },
-  {
-   "project": 59,
-   "slug": "mark-59",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chalk on black wall: Be patient and breath.",
-   "photo": "photos/IMG_2026_09_12_17445243479.jpg",
-   "x": 3.98,
-   "z": 3.67,
-   "yaw": -1.5707963267948966,
-   "y": 1.22,
-   "tile": 22,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/059.jpg"
-  },
-  {
-   "project": 118,
-   "slug": "mark-118",
-   "name": "Untitled mark",
-   "artist": "Chris-Armel Iradukunda (daqhris)",
-   "year": 2025,
-   "room": "trait-d-union",
-   "alt": "Chalk on black wall: Open your heart and you will find love.",
-   "photo": "photos/IMG_2026_09_12_181557231138.jpg",
-   "x": 3.98,
-   "z": 4.45,
-   "yaw": -1.5707963267948966,
-   "y": 1.22,
-   "tile": 23,
-   "w": 0.62,
-   "h": 0.62,
-   "lamp": false,
-   "thumb": "data/prints/118.jpg"
-  }
- ],
- "signs": [
-  {
-   "text": "Simulation #2",
-   "kind": "title",
-   "x": 0.8,
-   "y": 2.1,
-   "z": 0.01,
-   "yaw": 0,
-   "w": 1.2,
-   "h": 0.32
-  },
-  {
-   "text": "Born of many marks,",
-   "kind": "panel",
-   "x": 0.8,
-   "y": 1.82,
-   "z": 0.01,
-   "yaw": 0,
-   "w": 1.2,
-   "h": 0.11
-  },
-  {
-   "text": "named by few minds",
-   "kind": "panel",
-   "x": 0.8,
-   "y": 1.7000000000000002,
-   "z": 0.01,
-   "yaw": 0,
-   "w": 1.2,
-   "h": 0.11
-  },
-  {
-   "text": "Chris-Armel Iradukunda",
-   "kind": "panel",
-   "x": 0.8,
    "y": 1.46,
-   "z": 0.01,
-   "yaw": 0,
-   "w": 1.2,
-   "h": 0.11
+   "w": 0.65,
+   "h": 0.98,
+   "tile": 3,
+   "bare": true,
+   "alt": "Names written by visitors: Hungry 4 more. Petit salut (Saluki). Harmed fish. The rich are eaten. Take space.",
+   "photo": "data/room/sheet-2.jpg"
   },
   {
-   "text": "Trait d'Union, Hectolitre",
-   "kind": "panel",
-   "x": 0.8,
-   "y": 1.34,
-   "z": 0.01,
+   "project": 5,
+   "slug": "sheet-3",
+   "name": "Random photo naming, 96 to 127",
+   "artist": "Chris-Armel Iradukunda (daqhris)",
+   "year": 2026,
+   "room": "trait-d-union",
+   "x": 1.08,
+   "z": 0.012,
    "yaw": 0,
-   "w": 1.2,
-   "h": 0.11
+   "y": 1.46,
+   "w": 0.65,
+   "h": 0.98,
+   "tile": 4,
+   "bare": true,
+   "alt": "Names written by visitors: 100% U have choice. Wake up. Personal is political. Below, the artist's note: any work of art needs a title; toute œuvre d'art a besoin d'un nom.",
+   "photo": "data/room/sheet-3.jpg"
   }
  ],
- "screen": {
+ "signs": [],
+ "photos": [
+  {
+   "photo": "photos/IMG_2026_09_12_17092953417.jpg",
+   "thumb": "data/prints/001.jpg",
+   "alt": "Framed sign: your shoes stay here until you exit."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17130008719.jpg",
+   "thumb": "data/prints/002.jpg",
+   "alt": "A sprayed frame dripping beside a printed page."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17133404220.jpg",
+   "thumb": "data/prints/003.jpg",
+   "alt": "Stencilled black squares, with the word Respeto."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17143039821.jpg",
+   "thumb": "data/prints/004.jpg",
+   "alt": "The letters PLAPLA, written down the wall."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17154976122.jpg",
+   "thumb": "data/prints/005.jpg",
+   "alt": "Handwriting around a light switch: ACAB, and a line against racism, bigotry and discrimination."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17161652023.jpg",
+   "thumb": "data/prints/006.jpg",
+   "alt": "A heart with Edie Hele, and arrows: I have to go."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17164919924.jpg",
+   "thumb": "data/prints/007.jpg",
+   "alt": "A crown in a corner: Eléonore de Schaerbeek."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17171350725.jpg",
+   "thumb": "data/prints/008.jpg",
+   "alt": "Sprayed words: Cree en tu error, believe in your error, with a heart."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17174022426.jpg",
+   "thumb": "data/prints/009.jpg",
+   "alt": "Handwriting: From the river to the sea Palestine is and will be free."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17180903227.jpg",
+   "thumb": "data/prints/010.jpg",
+   "alt": "Outline of an open hand.",
+   "name": "Present, for roll call",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17183354228.jpg",
+   "thumb": "data/prints/011.jpg",
+   "alt": "Sprayed words over an empty corner: taking space.",
+   "name": "Take space",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17185945729.jpg",
+   "thumb": "data/prints/012.jpg",
+   "alt": "Chalk: Free your mind from mental slavery, no one can free you but yourself."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17192360030.jpg",
+   "thumb": "data/prints/013.jpg",
+   "alt": "Chalk: Turn off TVs, turn on TVs-ET."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17194853831.jpg",
+   "thumb": "data/prints/014.jpg",
+   "alt": "Chalk: Resilience, inside a cloud.",
+   "name": "Wall speach",
+   "by": "visitor",
+   "how": "lot"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17201318432.jpg",
+   "thumb": "data/prints/015.jpg",
+   "alt": "A bouncing white line above the words everything will stay forever."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17204453133.jpg",
+   "thumb": "data/prints/016.jpg",
+   "alt": "Chalk: Why? Turn on a TV, gather around it with many people, mostly ignore the TV, enjoy."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17212878934.jpg",
+   "thumb": "data/prints/017.jpg",
+   "alt": "Chalk: Open to like."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17220311135.jpg",
+   "thumb": "data/prints/018.jpg",
+   "alt": "Two chalk hands, one pointing and one with a raised thumb."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17223081636.jpg",
+   "thumb": "data/prints/019.jpg",
+   "alt": "Chalk: Siempre es hoy, it is always today.",
+   "name": "This moment in time",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17225922537.jpg",
+   "thumb": "data/prints/020.jpg",
+   "alt": "A white cat-like figure under an arch: Becoming in common."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17233127738.jpg",
+   "thumb": "data/prints/021.jpg",
+   "alt": "Chalk lines whirling out from one point.",
+   "name": "Centre of a small wind",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17240640439.jpg",
+   "thumb": "data/prints/022.jpg",
+   "alt": "Chalk: Déchet nation y'en a…"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17245562240.jpg",
+   "thumb": "data/prints/023.jpg",
+   "alt": "Layers of white spray and chalk: U have a choice, and home."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17252074841.jpg",
+   "thumb": "data/prints/024.jpg",
+   "alt": "Curved brush strokes on a dark wall."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17255062242.jpg",
+   "thumb": "data/prints/025.jpg",
+   "alt": "A dark wall with a bare light bulb and patches of paint."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17262687543.jpg",
+   "thumb": "data/prints/026.jpg",
+   "alt": "A grid of glass blocks, painted and scratched."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17270586844.jpg",
+   "thumb": "data/prints/027.jpg",
+   "alt": "A small face drawn on a glass block.",
+   "name": "Tenant of the glass",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17273020945.jpg",
+   "thumb": "data/prints/028.jpg",
+   "alt": "A cloud of scribbled chalk.",
+   "name": "Words, withdrawn",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17275708046.jpg",
+   "thumb": "data/prints/029.jpg",
+   "alt": "Chalk: L'intime est politique, la rivière de feu coule. The intimate is political, the river of fire flows.",
+   "name": "Personal is political",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17282041947.jpg",
+   "thumb": "data/prints/030.jpg",
+   "alt": "A window with curtains, sprayed in white.",
+   "name": "A view with no street",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17284603948.jpg",
+   "thumb": "data/prints/031.jpg",
+   "alt": "Handwriting: Rich spirit.",
+   "name": "Matière pauvre",
+   "by": "visitor",
+   "how": "clue",
+   "clue": "Rich spirit"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17290963749.jpg",
+   "thumb": "data/prints/032.jpg",
+   "alt": "A smoking head, flowers, and the letters BFF.",
+   "name": "Hungry 4 more",
+   "by": "visitor",
+   "how": "lot"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17301878951.jpg",
+   "thumb": "data/prints/033.jpg",
+   "alt": "Writing on a wall: Where am I? Freedom is a place. And BXL."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17304468052.jpg",
+   "thumb": "data/prints/034.jpg",
+   "alt": "Two chalk shoe prints above a doorway, seen from below.",
+   "name": "Where to stand",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17311187853.jpg",
+   "thumb": "data/prints/035.jpg",
+   "alt": "A corner of the white room: Embrace your shadow."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17314123554.jpg",
+   "thumb": "data/prints/036.jpg",
+   "alt": "A nearly empty wall with two tiny lines of writing, one beginning Something small."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17320362955.jpg",
+   "thumb": "data/prints/037.jpg",
+   "alt": "Handwriting: We are not on sale!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17323470256.jpg",
+   "thumb": "data/prints/038.jpg",
+   "alt": "Handwriting: Saluki.",
+   "name": "Petit salut",
+   "by": "visitor",
+   "how": "clue",
+   "clue": "Saluki"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17330392157.jpg",
+   "thumb": "data/prints/039.jpg",
+   "alt": "Sprayed words: eat the rich.",
+   "name": "The rich are eaten",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17332837458.jpg",
+   "thumb": "data/prints/040.jpg",
+   "alt": "Light bulbs above a beam: Run Forest! Run!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17335110959.jpg",
+   "thumb": "data/prints/041.jpg",
+   "alt": "Chalk: All cops are bastards."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17341475260.jpg",
+   "thumb": "data/prints/042.jpg",
+   "alt": "Chalk: Be patient and breath, rest is political, above a sprayed tulip."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17350482462.jpg",
+   "thumb": "data/prints/043.jpg",
+   "alt": "Chinese characters sprayed in black."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17354904763.jpg",
+   "thumb": "data/prints/044.jpg",
+   "alt": "Scratched into paint: Be gentle with yourself."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17361363364.jpg",
+   "thumb": "data/prints/045.jpg",
+   "alt": "Letters running down a door frame: Open your door."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17363689665.jpg",
+   "thumb": "data/prints/046.jpg",
+   "alt": "Chalk rain cloud above an open eye.",
+   "name": "Weather report from inside",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17370054466.jpg",
+   "thumb": "data/prints/047.jpg",
+   "alt": "A doorway covered in drawings, one titled Rituals."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17373433467.jpg",
+   "thumb": "data/prints/048.jpg",
+   "alt": "Dripping black spray paint: Do!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17381407968.jpg",
+   "thumb": "data/prints/049.jpg",
+   "alt": "The sign for a heart: less-than and three."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17385845469.jpg",
+   "thumb": "data/prints/050.jpg",
+   "alt": "A sprayed profile with one round eye."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17392522270.jpg",
+   "thumb": "data/prints/051.jpg",
+   "alt": "Chalk, underlined: Пумпај, pump it."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17402409872.jpg",
+   "thumb": "data/prints/052.jpg",
+   "alt": "Chalk legs standing above two shoe prints."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17405281873.jpg",
+   "thumb": "data/prints/053.jpg",
+   "alt": "A horizontal strip of paper tape on a black wall.",
+   "name": "Space bar",
+   "by": "visitor",
+   "how": "clue",
+   "clue": "white line of paper tape, horizontal"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17414063074.jpg",
+   "thumb": "data/prints/054.jpg",
+   "alt": "A flock of small chalk signs.",
+   "name": "Birds learning to write",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17421725175.jpg",
+   "thumb": "data/prints/055.jpg",
+   "alt": "A white disc on black, with rays drawn around it.",
+   "name": "Noon, indoors",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17424394076.jpg",
+   "thumb": "data/prints/056.jpg",
+   "alt": "A question in Greek: in which language do I speak?"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17431531577.jpg",
+   "thumb": "data/prints/057.jpg",
+   "alt": "Thick black spray paint: BXL, for Brussels."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17440750078.jpg",
+   "thumb": "data/prints/058.jpg",
+   "alt": "Chalk: Rest is political.",
+   "name": "Politique du reste",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17445243479.jpg",
+   "thumb": "data/prints/059.jpg",
+   "alt": "Chalk: Be patient and breath."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17451603780.jpg",
+   "thumb": "data/prints/060.jpg",
+   "alt": "A corner of the white room: Inception, taking space."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17454553781.jpg",
+   "thumb": "data/prints/061.jpg",
+   "alt": "Sprayed word: Inception."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17461106582.jpg",
+   "thumb": "data/prints/062.jpg",
+   "alt": "Sprayed profile of a person with a large ear and nose."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17463796983.jpg",
+   "thumb": "data/prints/063.jpg",
+   "alt": "Handwriting: Racist Europe shame on you, viva Palestina."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17471398684.jpg",
+   "thumb": "data/prints/064.jpg",
+   "alt": "Sprayed words: Cree en tu error, with a heart."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17480298085.jpg",
+   "thumb": "data/prints/065.jpg",
+   "alt": "A sprayed shield in a corner."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17483130386.jpg",
+   "thumb": "data/prints/066.jpg",
+   "alt": "A drawn flag with the word Zeitreise, time travel."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17485884887.jpg",
+   "thumb": "data/prints/067.jpg",
+   "alt": "A sprayed sun with curls above the word (R)esisti."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17492163688.jpg",
+   "thumb": "data/prints/068.jpg",
+   "alt": "A faint pencil drawing of playful creatures."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17495049489.jpg",
+   "thumb": "data/prints/069.jpg",
+   "alt": "Handwriting: To be swag is to be free."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17502128590.jpg",
+   "thumb": "data/prints/070.jpg",
+   "alt": "Handwriting: As you prepare your breakfast, think of others. M. Darwish."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17514949091.jpg",
+   "thumb": "data/prints/071.jpg",
+   "alt": "A blurred heart of spray mist under the foot of a glass."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17522753892.jpg",
+   "thumb": "data/prints/072.jpg",
+   "alt": "Handwriting: Art make us free, thank you guys!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17525103993.jpg",
+   "thumb": "data/prints/073.jpg",
+   "alt": "Handwriting: notre besoin de consolation est impossible à rassasier, our need for consolation is impossible to satisfy.",
+   "name": "Acceptance",
+   "by": "visitor",
+   "how": "clue",
+   "clue": "notre besoin de consolation est impossible…"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17532487894.jpg",
+   "thumb": "data/prints/074.jpg",
+   "alt": "Sprayed words: You're beautiful."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17535312595.jpg",
+   "thumb": "data/prints/075.jpg",
+   "alt": "Drawing of a single wing.",
+   "name": "Half a flight",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17541876796.jpg",
+   "thumb": "data/prints/076.jpg",
+   "alt": "An eye resting on a cocktail glass, with drops falling.",
+   "name": "Last round",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17544585797.jpg",
+   "thumb": "data/prints/077.jpg",
+   "alt": "Handwriting: Can aliade, with two stick figures."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17551723598.jpg",
+   "thumb": "data/prints/078.jpg",
+   "alt": "A corner of the white room with the sun, (R)esisti and flowers."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17554765299.jpg",
+   "thumb": "data/prints/079.jpg",
+   "alt": "A watermelon slice: Palestine will be free."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_175610506100.jpg",
+   "thumb": "data/prints/080.jpg",
+   "alt": "Handwriting beside a light switch: ACAB, and a line against racism."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_175631812101.jpg",
+   "thumb": "data/prints/081.jpg",
+   "alt": "Sprayed word: One."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_175656136102.jpg",
+   "thumb": "data/prints/082.jpg",
+   "alt": "Handwriting: My mercy prevails over my wrath. Master key society."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_175936979103.jpg",
+   "thumb": "data/prints/083.jpg",
+   "alt": "The black room seen whole, with window, legs and words."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180012203104.jpg",
+   "thumb": "data/prints/084.jpg",
+   "alt": "Chalk: Positivity is the way we go!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180039833105.jpg",
+   "thumb": "data/prints/085.jpg",
+   "alt": "Sprayed words: everything is political, with a heart."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180118228106.jpg",
+   "thumb": "data/prints/086.jpg",
+   "alt": "Chalk: a joke in French, chatte, j'ai pété!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180144530107.jpg",
+   "thumb": "data/prints/087.jpg",
+   "alt": "Chalk: The power of manifestation."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180210567108.jpg",
+   "thumb": "data/prints/088.jpg",
+   "alt": "Chalk: Eat, tax the rich!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180233651109.jpg",
+   "thumb": "data/prints/089.jpg",
+   "alt": "Chalk under the ceiling: Merci, courage."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180303185110.jpg",
+   "thumb": "data/prints/090.jpg",
+   "alt": "Chalk: Bigleux was standing here and he was seeing not a thing."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180334637111.jpg",
+   "thumb": "data/prints/091.jpg",
+   "alt": "A crowded wall of chalk drawings and words.",
+   "name": "Wake up",
+   "by": "visitor",
+   "how": "lot"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180410500112.jpg",
+   "thumb": "data/prints/092.jpg",
+   "alt": "Overlapping drawings with the word everything."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180432155113.jpg",
+   "thumb": "data/prints/093.jpg",
+   "alt": "Chalk, underlined: I see u."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180519651114.jpg",
+   "thumb": "data/prints/094.jpg",
+   "alt": "The word Ocean over a sprayed look."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180550397115.jpg",
+   "thumb": "data/prints/095.jpg",
+   "alt": "Sprayed words: Things are hard to see unless you look well."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180616523116.jpg",
+   "thumb": "data/prints/096.jpg",
+   "alt": "The word Help inside a thick white outline."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180639643117.jpg",
+   "thumb": "data/prints/097.jpg",
+   "alt": "Chalk: Todo pasa por algo, everything happens for a reason."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180712208118.jpg",
+   "thumb": "data/prints/098.jpg",
+   "alt": "A chalk oval filled with small curves and a word."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180745278119.jpg",
+   "thumb": "data/prints/099.jpg",
+   "alt": "Chalk under glass blocks: U have a choice.",
+   "name": "100% U have choice",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180808517120.jpg",
+   "thumb": "data/prints/100.jpg",
+   "alt": "A chalk fish with an arm.",
+   "name": "Harmed fish",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180831241121.jpg",
+   "thumb": "data/prints/101.jpg",
+   "alt": "The word moving under a window of glass blocks."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180851783122.jpg",
+   "thumb": "data/prints/102.jpg",
+   "alt": "Chalk: Hay luz en todas las esquinas, there is light in every corner."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180929239123.jpg",
+   "thumb": "data/prints/103.jpg",
+   "alt": "A chalk panel: Call us your friends."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180952265124.jpg",
+   "thumb": "data/prints/104.jpg",
+   "alt": "Chalk figure with a moustache, a tear and a wide skirt."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181013236125.jpg",
+   "thumb": "data/prints/105.jpg",
+   "alt": "Chalk: ACAB, beside a small figure and a heart."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181040982126.jpg",
+   "thumb": "data/prints/106.jpg",
+   "alt": "A sprayed dog saying Waf, with Help on its belly."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181104303127.jpg",
+   "thumb": "data/prints/107.jpg",
+   "alt": "A sprayed face made of loose white lines."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181125235128.jpg",
+   "thumb": "data/prints/108.jpg",
+   "alt": "Chalk: Love is everywhere if you look for it."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181148898129.jpg",
+   "thumb": "data/prints/109.jpg",
+   "alt": "A row of chalk bars, like a skyline.",
+   "name": "City drawn from memory",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181219234130.jpg",
+   "thumb": "data/prints/110.jpg",
+   "alt": "Chalk: Open eyes, open mind, open heart. ¿Te sientes libre?"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181242231131.jpg",
+   "thumb": "data/prints/111.jpg",
+   "alt": "A square rubbed full of chalk."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181323626132.jpg",
+   "thumb": "data/prints/112.jpg",
+   "alt": "Chalk: Watch the stars around you."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181347663133.jpg",
+   "thumb": "data/prints/113.jpg",
+   "alt": "A sprayed tulip with the words ACAB 4 ever."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181422684134.jpg",
+   "thumb": "data/prints/114.jpg",
+   "alt": "Sprayed words: Freedom for all!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181444804135.jpg",
+   "thumb": "data/prints/115.jpg",
+   "alt": "A large chalk face drawn across two doors."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181511603136.jpg",
+   "thumb": "data/prints/116.jpg",
+   "alt": "Chalk: Ci vuole coraggio! It takes courage!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181533512137.jpg",
+   "thumb": "data/prints/117.jpg",
+   "alt": "A sprayed eye with lines."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181557231138.jpg",
+   "thumb": "data/prints/118.jpg",
+   "alt": "Chalk: Open your heart and you will find love."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181622678139.jpg",
+   "thumb": "data/prints/119.jpg",
+   "alt": "Crowded chalk and spray: Merci, Cree."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181647958140.jpg",
+   "thumb": "data/prints/120.jpg",
+   "alt": "Chalk: A.W.A.D."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181728739141.jpg",
+   "thumb": "data/prints/121.jpg",
+   "alt": "A painted smile on old boards."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181753372142.jpg",
+   "thumb": "data/prints/122.jpg",
+   "alt": "White lines drawn over sprayed letters."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181904129143.jpg",
+   "thumb": "data/prints/123.jpg",
+   "alt": "Handwriting: on est de moins en moins habillé, échos du passé."
+  }
+ ],
+ "slideshow": {
   "src": "slideshow/marks-loop.mp4",
-  "title": "123 photographs of marks, in a loop",
+  "seconds": 5,
   "crop": [
    0.21875,
    0.78125
   ],
-  "x": 2.65,
-  "y": 1.65,
-  "z": 0.03,
-  "yaw": 0,
-  "size": 1.9
+  "name": "Slideshow of 123 marks"
  },
- "shopfront": {
-  "z": 5,
-  "door": {
-   "from": 0.12,
-   "to": 0.98,
-   "height": 2.2
+ "interior": {
+  "width": 4.2,
+  "depth": 4.8,
+  "height": 3.4,
+  "stoneFrom": 3.1,
+  "lowCeiling": 3.1,
+  "doorway": {
+   "from": 1.47,
+   "to": 3.03,
+   "height": 2.95,
+   "image": "doorway"
   },
   "window": {
-   "from": 1.35,
-   "to": 3.85,
-   "sill": 0.8,
-   "top": 2.6,
-   "lettering": "TRAIT D'UNION"
-  }
+   "from": 1.55,
+   "to": 4.1,
+   "shelf": 0.85
+  },
+  "screen": {
+   "x": 2.85,
+   "y": 1.66,
+   "w": 2.4,
+   "h": 1.5
+  },
+  "ceilingProjection": {
+   "x": 3,
+   "z": 1.5,
+   "w": 1.25,
+   "h": 0.7,
+   "turn": -25,
+   "image": "ceiling"
+  },
+  "objects": [
+   {
+    "kind": "cabinet",
+    "x": 0.66,
+    "z": 4.56,
+    "turn": 180
+   },
+   {
+    "kind": "redChair",
+    "x": 0.36,
+    "z": 3.25,
+    "turn": 90
+   },
+   {
+    "kind": "stool",
+    "x": 0.42,
+    "z": 1.55,
+    "turn": 0
+   },
+   {
+    "kind": "redChair",
+    "x": 0.42,
+    "z": 0.42,
+    "turn": 45
+   },
+   {
+    "kind": "projectorStand",
+    "x": 2.62,
+    "z": 1.5,
+    "turn": 4
+   },
+   {
+    "kind": "desk",
+    "x": 3.4,
+    "z": 1.62,
+    "turn": -32
+   },
+   {
+    "kind": "officeChair",
+    "x": 3.66,
+    "z": 1,
+    "turn": -50
+   },
+   {
+    "kind": "lamp",
+    "x": 4,
+    "z": 0.42,
+    "turn": 0
+   }
+  ]
  }
 }

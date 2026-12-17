@@ -1,0 +1,47 @@
+# Credits
+
+## Simulation #2: Born of many marks, Named by few minds
+
+| | |
+|---|---|
+| Concept, photographs, exhibition, production, direction | [Chris-Armel Iradukunda (daqhris)](https://daqhris.com) |
+| Virtual room: design and code | Chris-Armel Iradukunda and Claude |
+| Marks on the walls, 2025 | Visitors of Simulation #1 |
+| Names, 2026 and after | Visitors of Simulation #2, in the room and online, and Claude |
+| Venue | [Hectolitre](https://hectolitre.space), Brussels, during RendezVous Brussels Art Week |
+
+## A work by a human and an AI
+
+The virtual room is co-authored by a human artist and an AI system, and says so on purpose.
+
+__Chris-Armel Iradukunda__ conceived both exhibitions, took all the photographs, installed the real room and received its visitors. He chose what the virtual room should become, corrected it, and decides what is published.
+
+__Claude__, an AI system made by Anthropic, wrote most of the room's code, estimated its measurements from photographs of the installation, described the 123 marks, matched visitors' names to photographs and proposed some names of its own. The December 2026 version was made with Claude Opus 5.5. Claude's names are marked as such wherever they appear.
+
+Claude is credited by the artist's choice. This is not an endorsement by Anthropic.
+
+Every change, and who wrote it, is kept in the [history of the source code](https://github.com/awalkaday/exhibition/commits/main).
+
+## Where the names come from
+
+Each name in the room says how it got there:
+
+- written by a visitor who noted which photograph was meant;
+- written by a visitor, and matched later by what the photograph says;
+- written by a visitor, and placed by lot until somebody knows better;
+- proposed by Claude.
+
+The site stores nothing about its visitors. A suggestion travels by email or as a public GitHub issue, and the artist adds it by hand.
+
+## Built with
+
+- The walking engine of [fxhashArchive](https://github.com/KilledByAPixel/fxhashArchive) by KilledByAPixel, under the MIT licence
+- [three.js](https://threejs.org), [React](https://react.dev) and [Vite](https://vite.dev)
+
+The source code is public at [github.com/awalkaday/exhibition](https://github.com/awalkaday/exhibition) under the [EUPL-1.2](https://github.com/awalkaday/exhibition/blob/main/LICENSE). To cite the work, see [CITATION.cff](https://github.com/awalkaday/exhibition/blob/main/CITATION.cff).
+
+## Simulation #1: Leave your marks on my exhibition
+
+Its credits are on [its own page](https://exhibition.awalkaday.art/hectolitre).
+
+__[← Back to the exhibitions](https://exhibition.awalkaday.art/)__
