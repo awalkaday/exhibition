@@ -13,6 +13,7 @@
   "window": { "from": 1.55, "to": 4.1, "shelf": 0.85 },
   "screen": { "x": 2.85, "y": 1.66, "w": 2.4, "h": 1.5 },
   "ceilingProjection": { "x": 3.0, "z": 1.5, "w": 1.25, "h": 0.7, "turn": -25, "image": "ceiling" },
+  "platform": { "from": 2.66, "to": 4.2, "depth": 2.25 },
   "objects": [
     { "kind": "cabinet", "x": 0.66, "z": 4.56, "turn": 180 },
     { "kind": "redChair", "x": 0.36, "z": 3.25, "turn": 90 },

@@ -111,7 +111,7 @@ if (laptop?.sound) {
 
 const T = 0.15   // half a wall's thickness (WALL_T / 2 in constants.ts)
 const paint = hex(room.plaster)
-const { id, title, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, objects } = room
+const { id, title, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, platform, objects } = room
 await writeFile(join(DATA, 'gallery.json'), `${JSON.stringify({
   generatedAt: new Date(0).toISOString(),   // fixed, so rebuilding the same show changes nothing in git
   title: show.title, subtitle: show.subtitle, artist: show.artist, untitled: show.untitled, suggest: show.suggest, documentation: show.documentation,
@@ -129,6 +129,6 @@ await writeFile(join(DATA, 'gallery.json'), `${JSON.stringify({
     { x1: W + T, z1: -T, x2: W + T, z2: D + T, y0: 0, y1: H, paint },
   ],
   paintings, signs: [], photos, slideshow: { ...slideshow, src: await versioned(slideshow.src) },
-  interior: { width: W, depth: D, height: H, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, pictures, objects },
+  interior: { width: W, depth: D, height: H, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, platform, pictures, objects },
 }, null, 1)}\n`)
 console.log(`${title}: ${paintings.length} things to walk up to, ${photos.length} photographs, ${photos.filter((p) => p.name).length} named`)
