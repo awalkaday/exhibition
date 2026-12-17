@@ -38,9 +38,9 @@ The site stores nothing about its visitors. A suggestion travels by email or as 
 - The walking engine of [fxhashArchive](https://github.com/KilledByAPixel/fxhashArchive) by KilledByAPixel, under the MIT licence
 - [three.js](https://threejs.org), [React](https://react.dev) and [Vite](https://vite.dev)
 
-The source code is public at [github.com/awalkaday/exhibition](https://github.com/awalkaday/exhibition) under the [EUPL-1.2](https://github.com/awalkaday/exhibition/blob/main/LICENSE). To cite the work, see [CITATION.cff](https://github.com/awalkaday/exhibition/blob/main/CITATION.cff).
+The photographs, texts and films are © Chris-Armel Iradukunda, all rights reserved: see [rights and licences](https://exhibition.awalkaday.art/rights). The source code is public at [github.com/awalkaday/exhibition](https://github.com/awalkaday/exhibition) under the [EUPL-1.2](https://github.com/awalkaday/exhibition/blob/main/LICENSE). To cite the work, see [CITATION.cff](https://github.com/awalkaday/exhibition/blob/main/CITATION.cff).
 
-## Simulation #1: Leave your marks on my exhibition
+## Simulation #1: Leave your marks on my exhibition walls
 
 Its credits are on [its own page](https://exhibition.awalkaday.art/hectolitre).
 

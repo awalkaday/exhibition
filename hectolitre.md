@@ -1,4 +1,4 @@
-# Leave your marks on my exhibition
+# Leave your marks on my exhibition walls
 
 > _Archive of Simulation #1, 4 - 6 September 2025. The doors at Hectolitre have closed and the invitation below is kept as it was written. The marks live on: **[walk into Simulation #2](https://exhibition.awalkaday.art/simulation-2/)**, where you can name them._
 

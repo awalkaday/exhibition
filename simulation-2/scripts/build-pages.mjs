@@ -24,13 +24,14 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const artist = { '@type': 'Person', '@id': `${HOME}#artist`, name: 'Chris-Armel Iradukunda', alternateName: 'daqhris', url: 'https://daqhris.com' }
 const picture = (file, year, rest) => ({
   '@type': 'ImageObject', contentUrl: APP + file, ...rest,
-  creator: { '@id': artist['@id'] }, creditText: gallery.artist, copyrightNotice: `© ${year} Chris-Armel Iradukunda`,
+  creator: { '@id': artist['@id'] }, creditText: gallery.artist, copyrightNotice: `© ${year} Chris-Armel Iradukunda, all rights reserved`,
+  license: `${HOME}rights`, acquireLicensePage: `${HOME}rights`,
 })
 const work = {
   '@type': ['VisualArtwork', 'WebApplication'], '@id': `${APP}#work`, name: pages[0].title, url: APP, image: pages[0].image,
   description: pages[0].description, artform: 'Participatory photographic installation and net art',
   applicationCategory: 'Art', operatingSystem: 'Any, in a web browser', datePublished: '2026-12-24', inLanguage: 'en',
-  isAccessibleForFree: true, license: 'https://github.com/awalkaday/exhibition/blob/main/LICENSE', creator: { '@id': artist['@id'] },
+  isAccessibleForFree: true, license: `${HOME}rights`, creator: { '@id': artist['@id'] },
   creditText: 'Photographs and exhibition: Chris-Armel Iradukunda (daqhris). Virtual room: Chris-Armel Iradukunda with Claude, an AI by Anthropic. Marks: visitors. Names: visitors and Claude.',
   locationCreated: { '@type': 'Place', name: "Trait d'Union, Hectolitre", address: "Rue de l'Hectolitre 3, 1000 Brussels, Belgium" },
 }

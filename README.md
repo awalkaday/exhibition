@@ -33,6 +33,7 @@ _Any work of art needs a title… Toute œuvre d'art a besoin d'un nom…_
 - [Colour photographs of the installation](https://exhibition.awalkaday.art/simulation-2/documentation/)
 - [The slideshow, as a video](https://exhibition.awalkaday.art/simulation-2/slideshow/marks-loop.mp4)
 - [Credits: who made what](https://exhibition.awalkaday.art/credits)
+- [Rights and licences](https://exhibition.awalkaday.art/rights), also for AI
 
 #### On brick-and-mortar walls
 

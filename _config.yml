@@ -37,7 +37,7 @@ defaults:
       canonical_url: https://exhibition.awalkaday.art/
   - scope: { path: "hectolitre.md" }
     values:
-      title: "Simulation #1: Leave your marks on my exhibition"
+      title: "Simulation #1: Leave your marks on my exhibition walls"
       description: "Archive of the interactive exhibition by Chris-Armel Iradukunda (daqhris) at Hectolitre, Brussels, 4 to 6 September 2025, where visitors wrote on the walls."
       canonical_url: https://exhibition.awalkaday.art/hectolitre
       image:
@@ -50,6 +50,11 @@ defaults:
       title: "Credits: who made what"
       description: "Who made Simulation #2: Chris-Armel Iradukunda (daqhris), the visitors who left and named the marks, and Claude, an AI. With sources and licences."
       canonical_url: https://exhibition.awalkaday.art/credits
+  - scope: { path: "rights.md" }
+    values:
+      title: "Rights and licences"
+      description: "The photographs are © Chris-Armel Iradukunda (daqhris), all rights reserved. How to credit, share, license or support the work, also for AI companies and agents."
+      canonical_url: https://exhibition.awalkaday.art/rights
 
 # No exclude for simulation-2/ here on purpose. By the time Jekyll runs (see
 # deploy.yml), that folder no longer holds the app's source — the workflow has

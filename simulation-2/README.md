@@ -119,7 +119,8 @@ not kept in git.
 By Chris-Armel Iradukunda (daqhris) and Claude, an AI system by Anthropic: see
 [credits.md](../credits.md) for who did what. Commits carry their author's name.
 
-This repository is under the EUPL-1.2. The walking engine comes from
+The code is under the EUPL-1.2. The photographs, films and texts are © Chris-Armel
+Iradukunda, all rights reserved: see [rights.md](../rights.md). The walking engine comes from
 [fxhashArchive](https://github.com/KilledByAPixel/fxhashArchive) and stays under the
 MIT licence; its notice is in `THIRD_PARTY_LICENSES/` and at the top of each file,
 together with what was changed.
