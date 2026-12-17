@@ -140,7 +140,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
   }
   const loader = new TextureLoader()
   const photo = (name: string) => {
-    const t = loader.load(`${BASE}data/room/${name}.jpg`)
+    const t = loader.load(`${BASE}${room!.pictures[name]}`)
     t.colorSpace = SRGBColorSpace
     t.anisotropy = 8
     textures.push(t)
