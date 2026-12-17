@@ -4,13 +4,13 @@
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { loadGallery } from '../lib/data'
+import { loadGallery, peekGallery } from '../lib/data'
+import { BASE } from '../lib/base'
 import type { Gallery } from '../gallery/types'
 
-const BASE = import.meta.env.BASE_URL
 
 export default function DocumentationPage() {
-  const [gallery, setGallery] = useState<Gallery | null>(null)
+  const [gallery, setGallery] = useState<Gallery | null>(peekGallery)
   const [failed, setFailed] = useState(false)
   useEffect(() => { loadGallery().then(setGallery, () => setFailed(true)) }, [])
 
@@ -35,7 +35,7 @@ export default function DocumentationPage() {
           </ul>
         </section>
       ))}
-      <p><Link to="/list">All 123 photographs of the marks</Link></p>
+      <p><Link to="/list/">All 123 photographs of the marks</Link></p>
     </main>
   )
 }

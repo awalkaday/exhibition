@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://exhibition.awalkaday.art/sitemap.xml

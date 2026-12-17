@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { nameSource, Suggest } from './Suggest'
+import { BASE } from '../lib/base'
 import type { Gallery, Painting } from './types'
 
 interface Props {
@@ -21,7 +22,6 @@ interface Props {
   onHold: (slide: number) => void
 }
 
-const BASE = import.meta.env.BASE_URL
 
 export default function ViewCard({ gallery, painting: p, slide, touch, onStep, onLeave, onHold }: Props) {
   const photos = gallery.photos ?? []
@@ -45,7 +45,7 @@ export default function ViewCard({ gallery, painting: p, slide, touch, onStep, o
           : <span>{p.alt}</span>}
         <span>
           {link && <><a href={`${BASE}${link}`} target="_blank" rel="noreferrer">{photo ? 'Full photograph' : 'Open the picture'}</a> · </>}
-          {p.transcript && <><Link to="/list">Read it as text</Link> · </>}
+          {p.transcript && <><Link to="/list/">Read it as text</Link> · </>}
           {photo && gallery.suggest && <><button className="link-button" onClick={() => { onHold(slide); setNaming(true) }}>Suggest a name</button> · </>}
           {photo && nextOpen >= 0 && <><button className="link-button" onClick={() => onHold(nextOpen)}>Next without a name</button> · </>}
           <button className="link-button" onClick={onLeave}>Step back{touch ? '' : ' (Esc)'}</button>

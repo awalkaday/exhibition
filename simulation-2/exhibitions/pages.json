@@ -1,0 +1,23 @@
+[
+  {
+    "path": "",
+    "title": "Simulation #2: Born of many marks, Named by few minds",
+    "description": "Walk into the virtual Trait d'Union at Hectolitre, Brussels, and give a name to one of 123 photographs of marks left by strangers. Free, without an account.",
+    "image": "https://exhibition.awalkaday.art/assets/cards/room.jpg",
+    "alt": "The virtual room Trait d'Union in the evening, with a photograph projected in the shop window. Title: Born of many marks, Named by few minds."
+  },
+  {
+    "path": "list/",
+    "title": "123 marks left by strangers: give one a name | Simulation #2",
+    "description": "All 123 photographs of Simulation #2 with descriptions, the names given so far, and what hung on the walls of Trait d'Union at Hectolitre, Brussels.",
+    "image": "https://exhibition.awalkaday.art/assets/cards/list.jpg",
+    "alt": "Photographs of chalk and spray marks side by side. Title: 123 marks left by strangers. Give one a name."
+  },
+  {
+    "path": "documentation/",
+    "title": "Simulation #2 as it stood, September 2026 | Trait d'Union, Hectolitre",
+    "description": "Colour photographs of Simulation #2 by Chris-Armel Iradukunda (daqhris) at Trait d'Union, Hectolitre, Brussels, during RendezVous Brussels Art Week 2026.",
+    "image": "https://exhibition.awalkaday.art/assets/cards/documentation.jpg",
+    "alt": "A chalk mark, Be patient and breath, projected in the dark room and reflected in an old mirror."
+  }
+]

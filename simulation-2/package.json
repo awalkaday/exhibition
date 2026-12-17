@@ -8,11 +8,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/prerender.tsx --outDir node_modules/.prerender && node scripts/build-pages.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "optimize-photos": "node scripts/optimize-photos.mjs",
-    "build:gallery": "node scripts/build-gallery.mjs"
+    "build:gallery": "node scripts/build-gallery.mjs",
+    "build:cards": "node scripts/build-cards.mjs"
   },
   "dependencies": {
     "ffmpeg": "^1.1.3",

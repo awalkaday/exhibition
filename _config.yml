@@ -3,15 +3,53 @@ description: A series of pop-up artistic installations inside of exhibition venu
 theme: jekyll-theme-slate
 url: https://exhibition.awalkaday.art
 lang: en
-author: Chris-Armel Iradukunda (daqhris)
+author:
+  name: Chris-Armel Iradukunda (daqhris)
+  twitter: awalkadayart
+  url: https://daqhris.com
+logo: /assets/icons/icon-512.png
+twitter:
+  username: awalkadayart
+  card: summary_large_image
+social:
+  name: awalkaday.art Exhibitions
+  links:
+    - https://awalkaday.art
+    - https://www.instagram.com/walk.day
+    - https://twitter.com/awalkadayart
+    - https://github.com/awalkaday
+
+# Titles, descriptions and preview cards for search engines and shared links. They are
+# here because the pages are plain Markdown, also read on GitHub. The cards are made by
+# simulation-2/scripts/build-cards.mjs.
 defaults:
   - scope: { path: "" }
     values:
       image:
-        path: /assets/trait-dunion-evening.jpg
+        path: /assets/cards/room.jpg
         width: 1200
         height: 630
-        alt: The virtual Trait d'Union in the evening, with a photograph projected in the shop window
+        alt: "The virtual room Trait d'Union in the evening. Title: Born of many marks, Named by few minds."
+  - scope: { path: "README.md" }
+    values:
+      title: "Simulation #1 and #2, photo art shows in Brussels and online"
+      description: "Participatory photo exhibitions by Chris-Armel Iradukunda (daqhris) at Hectolitre, Brussels. Walk into the virtual room and name marks left by strangers."
+      canonical_url: https://exhibition.awalkaday.art/
+  - scope: { path: "hectolitre.md" }
+    values:
+      title: "Simulation #1: Leave your marks on my exhibition"
+      description: "Archive of the interactive exhibition by Chris-Armel Iradukunda (daqhris) at Hectolitre, Brussels, 4 to 6 September 2025, where visitors wrote on the walls."
+      canonical_url: https://exhibition.awalkaday.art/hectolitre
+      image:
+        path: /assets/cards/simulation-1.jpg
+        width: 1200
+        height: 630
+        alt: "The words Simulation #1 drawn in white over a photograph of a wall covered in marks"
+  - scope: { path: "credits.md" }
+    values:
+      title: "Credits: who made what"
+      description: "Who made Simulation #2: Chris-Armel Iradukunda (daqhris), the visitors who left and named the marks, and Claude, an AI. With sources and licences."
+      canonical_url: https://exhibition.awalkaday.art/credits
 
 # No exclude for simulation-2/ here on purpose. By the time Jekyll runs (see
 # deploy.yml), that folder no longer holds the app's source — the workflow has

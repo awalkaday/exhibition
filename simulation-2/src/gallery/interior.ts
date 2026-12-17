@@ -6,6 +6,7 @@
 // The doorway, cabinet and ceiling projection carry straightened photographs; the
 // stone is drawn here; the furniture is plain boxes and cylinders.
 
+import { BASE } from '../lib/base'
 import {
   BoxGeometry, CanvasTexture, CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   PlaneGeometry, PointLight, SRGBColorSpace, Shape, ShapeGeometry, SphereGeometry, TextureLoader, VideoTexture,
@@ -139,7 +140,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
   }
   const loader = new TextureLoader()
   const photo = (name: string) => {
-    const t = loader.load(`${import.meta.env.BASE_URL}data/room/${name}.jpg`)
+    const t = loader.load(`${BASE}data/room/${name}.jpg`)
     t.colorSpace = SRGBColorSpace
     t.anisotropy = 8
     textures.push(t)
@@ -249,7 +250,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
       const side = screen.h * 0.95
       add(group, new PlaneGeometry(side, side), picture, screen.x, screen.y, D - 0.146).rotation.y = Math.PI
       video.addEventListener('loadeddata', () => { if (held < 0) project(texture) }, { once: true })
-      video.src = `${import.meta.env.BASE_URL}${show.src}`
+      video.src = `${BASE}${show.src}`
       const glow = new PointLight(0xf2f4ff, 1.6, 5, 2)
       glow.position.set(screen.x, screen.y, D - 0.7)
       group.add(glow)
@@ -377,7 +378,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
         project(still)
         old?.dispose()
       }
-      image.src = `${import.meta.env.BASE_URL}${photos[n].photo}`
+      image.src = `${BASE}${photos[n].photo}`
     },
     release() {
       held = -1

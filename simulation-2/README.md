@@ -6,9 +6,9 @@ September 2026, rebuilt from photographs of the installation: the slideshow of 1
 marks in the shop window, the three sheets on which visitors named them, the
 labels, the website on the ceiling and the furniture.
 
-Open `/simulation-2/` for the room, `/simulation-2/#/list` for the same show as a
+Open `/simulation-2/` for the room, `/simulation-2/list/` for the same show as a
 plain page (screen readers, old phones, browsers without WebGL) and
-`/simulation-2/#/?project=1` to arrive in front of one of the sheets.
+`/simulation-2/?project=1` to arrive in front of one of the sheets.
 
 ## Changing things
 
@@ -35,10 +35,15 @@ sheet, line by line.
 among the unnamed photographs, from a fixed seed, and the room says so. Move a
 name from `lots` to `names` once its photograph is known.
 
+**Titles, descriptions and preview cards** of the three pages are in
+`exhibitions/pages.json`. The cards themselves are made with `npm run build:cards` and
+kept in `../assets/cards/`. For the Markdown pages they are in `../_config.yml`.
+A new page also needs a line in `../sitemap.xml`.
+
 **Evening and day:** the room opens in the evening; `?light=day` starts in the day.
 
 **Colour photographs** of the installation are in `public/documentation/`, with
-their captions under `documentation` in the show file, at `/simulation-2/#/documentation`.
+their captions under `documentation` in the show file, at `/simulation-2/documentation/`.
 
 **The slideshow order** in the show file was read from the video itself. If the
 video is made again, the order has to be updated with it.
@@ -80,6 +85,8 @@ photographs with the 65 x 98 cm flip-chart sheets as the yardstick.
   what stops three.js from loading on a device that can't run it.
 - **`scripts/build-gallery.mjs`** — puts a show in a room: writes `gallery.json`,
   the texture atlas (full and phone size) and the list's pictures.
+- **`scripts/build-pages.mjs`** — the last step of the build: a file for every page at
+  its own address, with its full text and what search engines and link previews read.
 - **`src/gallery/interior.ts`** — ours: the room itself, its projections, stone,
   mirror and furniture.
 - **`src/gallery/ViewCard.tsx`, `src/pages/ListPage.tsx`** — ours: the card in front
