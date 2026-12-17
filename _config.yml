@@ -1,6 +1,17 @@
 title: 2-in-1 awalkaday.art Exhibitions
 description: A series of pop-up artistic installations inside of exhibition venues which are designed to host the awalkaday.art Photo Collection and much more.
-theme: jekyll-theme-slate 
+theme: jekyll-theme-slate
+url: https://exhibition.awalkaday.art
+lang: en
+author: Chris-Armel Iradukunda (daqhris)
+defaults:
+  - scope: { path: "" }
+    values:
+      image:
+        path: /assets/trait-dunion-evening.jpg
+        width: 1200
+        height: 630
+        alt: The virtual Trait d'Union in the evening, with a photograph projected in the shop window
 
 # No exclude for simulation-2/ here on purpose. By the time Jekyll runs (see
 # deploy.yml), that folder no longer holds the app's source — the workflow has

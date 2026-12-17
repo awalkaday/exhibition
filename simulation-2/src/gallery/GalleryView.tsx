@@ -170,7 +170,7 @@ export default function GalleryView() {
           touch={touch}
           onStep={step}
           onLeave={() => engineRef.current?.leaveView()}
-          onHold={() => engineRef.current?.holdSlide(slide)}
+          onHold={(n) => { engineRef.current?.holdSlide(n); setSlide(n) }}
         />
       )}
     </div>

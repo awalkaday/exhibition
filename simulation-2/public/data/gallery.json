@@ -165,7 +165,13 @@
   {
    "heading": "The names",
    "lines": [
-    "Visitors wrote thirteen of the names shown here on the paper sheets. The sheets' numbers do not follow the slideshow, so names were matched by the clue their visitor left, or by what the photograph says; three that fit nowhere were placed by lot for now. Twelve were proposed by Claude, an AI. The others are waiting: step up to the projection and suggest one."
+    "Visitors wrote the first names on the paper sheets. The sheets' numbers do not follow the slideshow, so names were matched by the clue their visitor left, or by what the photograph says; those that fit nowhere were placed by lot for now. Others were proposed by Claude, an AI. Step up to the projection and suggest one yourself."
+   ]
+  },
+  {
+   "heading": "Made by",
+   "lines": [
+    "Photographs, exhibition and direction: Chris-Armel Iradukunda (daqhris). Virtual room: Chris-Armel Iradukunda with Claude, an AI by Anthropic. Marks: visitors. Names: visitors and Claude."
    ]
   }
  ],
@@ -315,7 +321,7 @@
    "h": 0.98,
    "tile": 3,
    "bare": true,
-   "alt": "Names written by visitors: Hungry 4 more. Petit salut (Saluki). Harmed fish. The rich are eaten. Number 91 is hard to read in the photograph.",
+   "alt": "Names written by visitors: Hungry 4 more. Petit salut (Saluki). Harmed fish. The rich are eaten. Take space.",
    "photo": "data/room/sheet-2.jpg"
   },
   {
@@ -394,7 +400,10 @@
   {
    "photo": "photos/IMG_2026_09_12_17183354228.jpg",
    "thumb": "data/prints/011.jpg",
-   "alt": "Sprayed words over an empty corner: taking space."
+   "alt": "Sprayed words over an empty corner: taking space.",
+   "name": "Take space",
+   "by": "visitor",
+   "how": "words"
   },
   {
    "photo": "photos/IMG_2026_09_12_17185945729.jpg",

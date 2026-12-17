@@ -15,8 +15,8 @@ interface Props {
   touch: boolean
   onStep: (by: 1 | -1) => void
   onLeave: () => void
-  /** Keep the photograph now showing. */
-  onHold: () => void
+  /** Keep a photograph showing: this one, or another. */
+  onHold: (slide: number) => void
 }
 
 const BASE = import.meta.env.BASE_URL
@@ -69,6 +69,8 @@ function Suggest({ gallery, photo, slide, onClose }: { gallery: Gallery; photo: 
 export default function ViewCard({ gallery, painting: p, slide, touch, onStep, onLeave, onHold }: Props) {
   const photos = gallery.photos ?? []
   const photo = p.slideshow ? photos[slide % photos.length] : undefined
+  const ahead = photos.findIndex((q, i) => i > slide && !q.name)
+  const nextOpen = ahead >= 0 ? ahead : photos.findIndex((q) => !q.name)
   const link = photo?.photo ?? p.photo
   const [naming, setNaming] = useState(false)
   useEffect(() => setNaming(false), [p])
@@ -86,7 +88,8 @@ export default function ViewCard({ gallery, painting: p, slide, touch, onStep, o
           : <span>{p.alt}</span>}
         <span>
           {link && <><a href={`${BASE}${link}`} target="_blank" rel="noreferrer">{photo ? 'Full photograph' : 'Open the picture'}</a> · </>}
-          {photo && gallery.suggest && <><button className="link-button" onClick={() => { onHold(); setNaming(true) }}>Suggest a name</button> · </>}
+          {photo && gallery.suggest && <><button className="link-button" onClick={() => { onHold(slide); setNaming(true) }}>Suggest a name</button> · </>}
+          {photo && nextOpen >= 0 && <><button className="link-button" onClick={() => onHold(nextOpen)}>Next without a name</button> · </>}
           <button className="link-button" onClick={onLeave}>Step back{touch ? '' : ' (Esc)'}</button>
         </span>
       </div>

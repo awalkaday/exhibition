@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you show, study or archive this work, please cite it as below."
+type: software
+title: "Simulation #2: Born of many marks, Named by few minds"
+abstract: >-
+  A participatory exhibition in a browser. 123 photographs of marks left by
+  visitors on the walls of Hectolitre, Brussels, are shown in a virtual
+  reconstruction of the room Trait d'Union, where visitors suggest names for them.
+authors:
+  - family-names: Iradukunda
+    given-names: Chris-Armel
+    alias: daqhris
+    website: "https://daqhris.com"
+  - name: "Claude (AI system by Anthropic)"
+    website: "https://claude.ai"
+date-released: "2026-12-24"
+url: "https://exhibition.awalkaday.art/simulation-2/"
+repository-code: "https://github.com/awalkaday/exhibition"
+license: EUPL-1.2
+keywords:
+  - net art
+  - participatory art
+  - photography
+  - virtual exhibition
+  - human-AI collaboration

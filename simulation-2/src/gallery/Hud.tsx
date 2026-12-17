@@ -13,7 +13,7 @@
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { REPO_URL, SITE_URL } from '../lib/links'
+import { CREDITS_URL, REPO_URL, SITE_URL } from '../lib/links'
 import type { AboutPanel, Light, Room } from './types'
 import type { Mode } from './engine'
 
@@ -111,6 +111,7 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
               <p>{(touch && p.touch ? p.touch : p.lines).join(' ')}</p>
             </section>
           ))}
+          <p><a href={CREDITS_URL}>Credits: who made what</a></p>
           <p><Link to="/documentation">Photographs of the installation</Link></p>
           {/* The way out of the building — out to the main site, not to a second
               in-app route, since this app has only ever the one. */}

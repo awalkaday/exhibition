@@ -1,7 +1,10 @@
 {
   "name": "simulation-2",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "author": "Chris-Armel Iradukunda (daqhris) <media@daqhris.com>",
+  "contributors": ["Claude (AI system by Anthropic)"],
   "type": "module",
   "scripts": {
     "dev": "vite",

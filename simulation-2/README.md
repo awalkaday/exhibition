@@ -85,8 +85,8 @@ Small changes to vendored files are described at the top of each file.
 
 ## Not here yet
 
-The white and black rooms of
-Simulation #1: `floorplan.ts` keeps their outline, but they are not built.
+The white and black rooms of Simulation #1: `floorplan.ts` keeps their outline,
+but they are not built.
 
 ## Running it
 
@@ -99,11 +99,15 @@ npm run build:gallery # after editing exhibitions/ or rooms/
 npm run typecheck    # tsc --noEmit
 ```
 
-## One thing to know about the license
+The deploy workflow builds the app on every push to `main`, so the build itself is
+not kept in git.
 
-This repo is EUPL-1.2. The vendored engine files are MIT — a permissive license
-with no copyleft, so they can sit in an EUPL repo as their own thing without
-relicensing anything, as long as their license notice travels with them (which
-`THIRD_PARTY_LICENSES/fxhashArchive-LICENSE` and each file's header do). I'm not
-a lawyer and this isn't legal advice — if it matters for how "open" you want this
-repo to read, worth a real look.
+## Credits and licences
+
+By Chris-Armel Iradukunda (daqhris) and Claude, an AI system by Anthropic: see
+[credits.md](../credits.md) for who did what. Commits carry their author's name.
+
+This repository is under the EUPL-1.2. The walking engine comes from
+[fxhashArchive](https://github.com/KilledByAPixel/fxhashArchive) and stays under the
+MIT licence; its notice is in `THIRD_PARTY_LICENSES/` and at the top of each file,
+together with what was changed.

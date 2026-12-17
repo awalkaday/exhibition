@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadGallery } from '../lib/data'
-import { SITE_URL } from '../lib/links'
+import { CREDITS_URL, SITE_URL } from '../lib/links'
 import type { Gallery } from '../gallery/types'
 import { nameSource } from '../gallery/ViewCard'
 
@@ -42,6 +42,7 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
       </ul>
 
       <h2>The {photos.length} photographs, in slideshow order</h2>
+      <p>{photos.filter((p) => p.name).length} have a name so far. The others can be named at the projection in the 3D room.</p>
       <ul>
         {photos.map((p, i) => (
           <li key={p.photo}>
@@ -55,6 +56,7 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
         ))}
       </ul>
       <p><Link to="/documentation">Photographs of the installation</Link></p>
+      <p><a href={CREDITS_URL}>Credits: who made what</a></p>
       <p><a href={SITE_URL}>About the exhibition</a></p>
     </main>
   )

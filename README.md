@@ -3,31 +3,49 @@
 
 ### Simulation #2
 ### Born of many marks, Named by few minds
-_Photographic installation with participatory workshop and 3D web application software_
+_Photographic installation with participatory performance and 3D web application software_
 
-The photographs on view were taken on a single evening after RendezVous Brussels Art Week 2025, at the close of Simulation #1  — documentation of chalk and spray marks left by visitors across two rooms at Hectolitre over three days. They have not been shown until now. 
+__[Enter the virtual room →](https://exhibition.awalkaday.art/simulation-2/)__  
+_Online from 24 December 2026. Free, at any hour, without an account or a wallet._
 
-For Simulation #2, Iradukunda has built software that reconstructs both rooms as a digital space, so the photographs can be hung a second time — on physical walls, and on walls that only exist in a browser, accessible on-site or from anywhere. The marks were made by strangers and kept anonymous for a year. 
+In September 2025, visitors of Simulation #1 left chalk and spray marks on the walls of two rooms at Hectolitre, in Brussels. On a single evening after the closing, Chris-Armel Iradukunda (daqhris) photographed them. The marks were made by strangers and kept anonymous for a year.
 
-Naming them, in the re-opened "Trait d'Union" room, eyes moving side-to-side from wall slideshow to wall papers, is this edition's task, during RendezVous Brussels Art Week 2026, shared between the artist and whoever walks in. 
+In September 2026, 123 of these photographs were shown for the first time, in the window of the re-opened "Trait d'Union" room. Eyes moved side-to-side from wall slideshow to wall papers, where whoever walked in could give a photograph its name. 
 
-#### Where: Trait d'Union. Rue de l'Hectolitre, 3. 1000 Bruxelles. 
-##### When: 12 - 13 September 2026. Saturday 21h - 22h, Sunday 13h - 18h.  
+Now the room stands a second time, on walls that only exist in a browser. It was rebuilt from photographs of the real one, and the naming goes on.
 
-3D Web Gallery (_under construction_): [Cyber Room for Simulation #2](https://exhibition.awalkaday.art/simulation-2/)  
-Slideshow of B&W Wall Marks: [123 Photographs from Simulation #1](https://exhibition.awalkaday.art/simulation-2/slideshow/marks-loop.mp4)
+#### How to take part
 
-<video controls width="100%" max-width="800" src="https://exhibition.awalkaday.art/simulation-2/slideshow/marks-loop.mp4" title="https://exhibition.awalkaday.art/simulation-2/"></video>  
+1. __Enter.__ Evening or day, the light is yours to switch.
+2. __Look.__ Walk up to the projection and leaf through the marks.
+3. __Name.__ Choose a photograph and suggest a name, in any language.
+4. __Sign,__ or stay anonymous like the hands that made the marks.
+5. __Come back.__ The artist adds names by hand, next to those already on the walls.
+
+_Any work of art needs a title… Toute œuvre d'art a besoin d'un nom…_
+
+#### Around the room
+
+- [All 123 photographs, with descriptions](https://exhibition.awalkaday.art/simulation-2/#/list), also for screen readers and browsers without 3D
+- [Colour photographs of the installation](https://exhibition.awalkaday.art/simulation-2/#/documentation)
+- [The slideshow, as a video](https://exhibition.awalkaday.art/simulation-2/slideshow/marks-loop.mp4)
+- [Credits: who made what](https://exhibition.awalkaday.art/credits)
+
+#### On brick-and-mortar walls
+
+Trait d'Union, Rue de l'Hectolitre 3, 1000 Brussels.  
+12 - 13 September 2026, during RendezVous Brussels Art Week. _This part has ended._
+
 _ _ _  
 
 ### Simulation #1
 ### Leave your marks on my exhibition walls  
 
-Welcome to an indoors exhibition of black-and-white photographs shot by __Chris-Armel Iradukunda (daqhris)__, showcased during __RendezVous Brussels Art Week__ on the __4th__ (12:00-22:00), __5th__ and __6th__ (18:00-21:00) of __September 2025__.  
+An indoors exhibition of black-and-white photographs shot by __Chris-Armel Iradukunda (daqhris)__, showcased during __RendezVous Brussels Art Week__ on the __4th__, __5th__ and __6th__ of __September 2025__. _This part has ended._
 
-It's a couple of 3-dimensional exhibitions walking their first steps in the minds of visitors, from the virtual world to the physical walls, at __Hectolitre__ for 3 days, on the 2nd floor of Reactor space. Next door or on other floors, your senses will also discover mind-blowing works of art presented by five artists-in-residence.    
+It was a couple of 3-dimensional exhibitions walking their first steps in the minds of visitors, from the virtual world to the physical walls, at __Hectolitre__ for 3 days, on the 2nd floor of Reactor space. Next door and on other floors, works of art were presented by five artists-in-residence.    
 
-__Start here → [exhibition.awalkaday.art/hectolitre](https://exhibition.awalkaday.art/hectolitre)__  
+__Its archive → [exhibition.awalkaday.art/hectolitre](https://exhibition.awalkaday.art/hectolitre)__  
 
 
-> _Date of last website update: [3rd of October 2026](https://github.com/awalkaday/exhibition/commits/main/README.md)_
+> _Date of last website update: [17th of December 2026](https://github.com/awalkaday/exhibition/commits/main/README.md)_
