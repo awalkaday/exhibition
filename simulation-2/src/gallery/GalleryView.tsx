@@ -46,6 +46,7 @@ export default function GalleryView() {
   /** Evening first, as the first visitors found it. `?light=day` starts in the day. */
   const [light, setLight] = useState<Light>(search.get('light') === 'day' ? 'day' : 'evening')
   const switchLight = (to: Light) => { setLight(to); engineRef.current?.setLight(to) }
+  const [muted, setMuted] = useState(false)
   const atScreen = Boolean(view?.painting.slideshow)
   useEffect(() => {
     if (!atScreen) return
@@ -169,6 +170,8 @@ export default function GalleryView() {
           painting={view.painting}
           slide={slide}
           touch={touch}
+          muted={muted}
+          onMute={(off) => { setMuted(off); engineRef.current?.muteLaptop(off) }}
           onStep={step}
           onLeave={() => engineRef.current?.leaveView()}
           onHold={(n) => { engineRef.current?.holdSlide(n); setSlide(n) }}

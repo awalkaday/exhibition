@@ -114,8 +114,12 @@ export interface AboutPanel {
 /** The projection: a muted video holding one photograph every `seconds`. `crop` is the horizontal part of the frame to show, 0-1. */
 export interface Slideshow { src: string; seconds: number; crop: [number, number]; name: string }
 
-/** The laptop on the desk: a still picture until somebody comes to look, then a silent video. */
-export interface Laptop { name: string; text: string; src: string; poster: string }
+/** The laptop on the desk: a still picture until somebody comes to look, then a video. */
+export interface Laptop {
+  name: string; text: string; src: string; poster: string
+  /** The soundscape heard with it, by somebody else: always credited, played when its file is there. */
+  sound?: { title: string; by: string; url: string; src?: string }
+}
 
 /** One photograph of the series, in slideshow order. `name` is there once a visitor has given one. */
 export interface Photo { photo: string; thumb: string; alt?: string; name?: string; clue?: string

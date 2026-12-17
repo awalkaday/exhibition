@@ -16,6 +16,8 @@ interface Props {
   /** Which photograph the projection shows, from 0. */
   slide: number
   touch: boolean
+  muted: boolean
+  onMute: (off: boolean) => void
   onStep: (by: 1 | -1) => void
   onLeave: () => void
   /** Keep a photograph showing: this one, or another. */
@@ -23,7 +25,7 @@ interface Props {
 }
 
 
-export default function ViewCard({ gallery, painting: p, slide, touch, onStep, onLeave, onHold }: Props) {
+export default function ViewCard({ gallery, painting: p, slide, touch, muted, onMute, onStep, onLeave, onHold }: Props) {
   const photos = gallery.photos ?? []
   const photo = p.slideshow ? photos[slide % photos.length] : undefined
   const ahead = photos.findIndex((q, i) => i > slide && !q.name)
@@ -31,6 +33,7 @@ export default function ViewCard({ gallery, painting: p, slide, touch, onStep, o
   const link = photo?.photo ?? p.photo
   const [naming, setNaming] = useState(false)
   useEffect(() => setNaming(false), [p])
+  const sound = p.kind === 'laptop' ? gallery.laptop?.sound : undefined
   const what = p.slideshow ? 'photograph' : 'work'
   if (naming && photo && gallery.suggest) {
     return <section className="gallery-card"><Suggest key={slide} gallery={gallery} photo={photo} slide={slide} onClose={() => setNaming(false)} /></section>
@@ -43,8 +46,10 @@ export default function ViewCard({ gallery, painting: p, slide, touch, onStep, o
         {photo
           ? <span>{photo.name ? `${nameSource(photo)} · ` : ''}{slide + 1} of {photos.length} · photograph by {p.artist}, {p.year}</span>
           : <span>{p.alt}</span>}
+        {sound && <span>Soundscape of Simulation #1: <a href={sound.url} target="_blank" rel="noreferrer">{sound.title}</a> by {sound.by}</span>}
         <span>
           {link && <><a href={`${BASE}${link}`} target="_blank" rel="noreferrer">{photo ? 'Full photograph' : p.kind === 'laptop' ? 'Open the video' : 'Open the picture'}</a> · </>}
+          {sound?.src && <><button className="link-button" onClick={() => onMute(!muted)}>{muted ? 'Sound on' : 'Sound off'}</button> · </>}
           {p.transcript && <><Link to="/list/">Read it as text</Link> · </>}
           {photo && gallery.suggest && <><button className="link-button" onClick={() => { onHold(slide); setNaming(true) }}>Suggest a name</button> · </>}
           {photo && nextOpen >= 0 && <><button className="link-button" onClick={() => onHold(nextOpen)}>Next without a name</button> · </>}

@@ -291,13 +291,15 @@
   "name": "The first virtual exhibition, 2024",
   "src": "laptop/first-virtual-exhibition-2024.mp4",
   "poster": "laptop/first-virtual-exhibition-2024.jpg",
-  "text": "In September 2025, visitors of Simulation #1 first entered a virtual exhibition on a laptop, placed on a table. This is a video tour of it, filmed in February 2024. Their next step was to leave a mark on the walls."
+  "text": "In September 2025, visitors of Simulation #1 first entered a virtual exhibition on a laptop, placed on a table. This is a video tour of it, filmed in February 2024. Their next step was to leave a mark on the walls.",
+  "sound": {
+   "title": "caméléon.be #2",
+   "by": "Aziz InterMarrakesh",
+   "url": "https://youtu.be/T24Tpv02TxY",
+   "src": "laptop/soundscape.mp3"
+  }
  },
  "names": {
-  "IMG_2026_09_12_17180903227.jpg": {
-   "name": "Present, for roll call",
-   "by": "claude"
-  },
   "IMG_2026_09_12_17183354228.jpg": {
    "name": "Take space",
    "by": "visitor",
@@ -366,6 +368,10 @@
   },
   "IMG_2026_09_12_17421725175.jpg": {
    "name": "Noon, indoors",
+   "by": "claude"
+  },
+  "IMG_2026_09_12_17424394076.jpg": {
+   "name": "All of them, borrowed",
    "by": "claude"
   },
   "IMG_2026_09_12_17440750078.jpg": {

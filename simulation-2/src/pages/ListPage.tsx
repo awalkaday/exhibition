@@ -102,8 +102,10 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
         <section>
           <h2>On the desk</h2>
           <p><strong>{gallery.laptop.name}.</strong> {gallery.laptop.text}</p>
-          <p>It plays on the laptop of the virtual room, and was added for the opening online. It has no sound.</p>
+          <p>It plays on the laptop of the virtual room, and was added for the opening online. The video has no sound of its own.</p>
           <video controls muted playsInline preload="none" poster={`${BASE}${gallery.laptop.poster}`} src={`${BASE}${gallery.laptop.src}`} aria-label="Video tour of the first virtual exhibition, without sound" />
+          {gallery.laptop.sound && <p>Soundscape of Simulation #1: <a href={gallery.laptop.sound.url}>{gallery.laptop.sound.title}</a> by {gallery.laptop.sound.by}.</p>}
+          {gallery.laptop.sound?.src && <audio controls preload="none" src={`${BASE}${gallery.laptop.sound.src}`} aria-label={`${gallery.laptop.sound.title} by ${gallery.laptop.sound.by}`} />}
         </section>
       )}
 

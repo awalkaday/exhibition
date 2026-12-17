@@ -188,7 +188,12 @@
   "name": "The first virtual exhibition, 2024",
   "src": "laptop/first-virtual-exhibition-2024.mp4?v=7732dc67",
   "poster": "laptop/first-virtual-exhibition-2024.jpg?v=04721a0d",
-  "text": "In September 2025, visitors of Simulation #1 first entered a virtual exhibition on a laptop, placed on a table. This is a video tour of it, filmed in February 2024. Their next step was to leave a mark on the walls."
+  "text": "In September 2025, visitors of Simulation #1 first entered a virtual exhibition on a laptop, placed on a table. This is a video tour of it, filmed in February 2024. Their next step was to leave a mark on the walls.",
+  "sound": {
+   "title": "caméléon.be #2",
+   "by": "Aziz InterMarrakesh",
+   "url": "https://youtu.be/T24Tpv02TxY"
+  }
  },
  "rooms": [
   {
@@ -493,9 +498,7 @@
   {
    "photo": "photos/IMG_2026_09_12_17180903227.jpg",
    "thumb": "data/prints/010.jpg?v=3e13aa9b",
-   "alt": "Outline of an open hand.",
-   "name": "Present, for roll call",
-   "by": "claude"
+   "alt": "Outline of an open hand."
   },
   {
    "photo": "photos/IMG_2026_09_12_17183354228.jpg",
@@ -771,7 +774,9 @@
   {
    "photo": "photos/IMG_2026_09_12_17424394076.jpg",
    "thumb": "data/prints/056.jpg?v=aee8f767",
-   "alt": "A question in Greek: in which language do I speak?"
+   "alt": "A question in Greek: in which language do I speak?",
+   "name": "All of them, borrowed",
+   "by": "claude"
   },
   {
    "photo": "photos/IMG_2026_09_12_17431531577.jpg",

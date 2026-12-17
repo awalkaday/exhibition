@@ -8,7 +8,7 @@
 //   npm run build:gallery                        (exhibitions/simulation-2.json)
 //   npm run build:gallery -- exhibitions/x.json
 
-import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { access, copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -100,6 +100,15 @@ for (const f of await readdir(PICTURES)) {
 for (const p of paintings) if (p.photo) p.photo = pictures[p.photo]
 const atlas = async (f) => (await versioned(`data/${f}`)).replace('data/', '')
 
+// The soundscape plays once its file is there; until then the room credits it and links to it.
+const laptop = show.laptop && { ...show.laptop, src: await versioned(show.laptop.src), poster: await versioned(show.laptop.poster) }
+if (laptop?.sound) {
+  const { src, ...credit } = laptop.sound
+  const here = await access(join(ROOT, 'public', src)).then(() => true, () => false)
+  laptop.sound = here ? { ...credit, src: await versioned(src) } : credit
+  if (!here) console.warn(`build-gallery: no public/${src} yet, so the laptop stays silent`)
+}
+
 const T = 0.15   // half a wall's thickness (WALL_T / 2 in constants.ts)
 const paint = hex(room.plaster)
 const { id, title, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, objects } = room
@@ -111,7 +120,7 @@ await writeFile(join(DATA, 'gallery.json'), `${JSON.stringify({
   // Just inside the curtain, facing the window, as a visitor came in.
   spawn: { x: (doorway.from + doorway.to) / 2 - 0.35, z: 0.6, yaw: 0.12 },
   about: show.about,
-  laptop: show.laptop && { ...show.laptop, src: await versioned(show.laptop.src), poster: await versioned(show.laptop.poster) },
+  laptop,
   rooms: [{ id, kind: 'lobby', title, rect: { x: 0, z: 0, w: W, d: D }, h: H, unlit: true, ceiling: hex(room.ceiling), entry: { x: 1.9, z: 0.6, yaw: 0.12 } }],
   walls: [
     { x1: -T, z1: -T, x2: W + T, z2: -T, y0: 0, y1: H, paint },

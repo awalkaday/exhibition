@@ -8,6 +8,8 @@
 | Virtual room: design and code | Chris-Armel Iradukunda and Claude |
 | Marks on the walls, 2025 | Visitors of Simulation #1 |
 | Names, 2026 and after | Visitors of Simulation #2, in the room and online, and Claude |
+| Soundscape | [caméléon.be #2](https://youtu.be/T24Tpv02TxY?feature=shared) by [Aziz InterMarrakesh](https://www.youtube.com/@abdelaaziz13030), with his support |
+| Lyrical inspiration | [On Ecrit Sur Les Murs](https://www.youtube.com/watch?v=ir31nLRLXLI) by [Kids United](https://en.wikipedia.org/wiki/Kids_United) |
 | Venue | [Hectolitre](https://hectolitre.space), Brussels, during RendezVous Brussels Art Week |
 
 ## A work by a human and an AI

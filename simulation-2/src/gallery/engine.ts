@@ -139,6 +139,7 @@ export class GalleryEngine {
     if (this.viewing?.tilt) this.props.laptop?.stop()
     else this.stoodAt = this.state
     this.viewing = null
+    if (p.kind === 'laptop') this.props.laptop?.listen()
     if (document.pointerLockElement === this.canvas) document.exitPointerLock()
     this.walkTarget = null
     this.keys = emptyKeys()
@@ -180,6 +181,8 @@ export class GalleryEngine {
 
   /** The laptop, for whoever leafs through the things in the room. */
   get laptop(): Painting | undefined { return this.props.laptop?.painting }
+
+  muteLaptop(off: boolean): void { this.props.laptop?.mute(off) }
 
   teleport(pose: Pose): void {
     this.props.laptop?.stop()

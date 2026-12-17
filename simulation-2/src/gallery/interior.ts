@@ -27,7 +27,7 @@ export interface Props {
   hold(slide: number): void
   release(): void
   /** The laptop's screen, as something to step up to, and what can be pointed at. */
-  laptop?: { painting: Painting; meshes: Mesh[]; play(): void; stop(): void }
+  laptop?: { painting: Painting; meshes: Mesh[]; play(): void; stop(): void; listen(): void; mute(off: boolean): void }
   dispose(): void
 }
 
@@ -136,7 +136,28 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     showing(poster, 0xa8a8a8)
     let film: HTMLVideoElement | null = null
     let texture: VideoTexture | null = null
+    const VOLUME = 0.7
+    let sound: HTMLAudioElement | null = null
+    let muted = false
+    const FADE = 900   // ms
+    /** By the clock, so that a slow device is not left with music after the visitor has gone. */
+    const fade = (a: HTMLAudioElement, to: number, then?: () => void) => {
+      const from = a.volume, began = performance.now()
+      const timer = window.setInterval(() => {
+        const k = Math.min(1, (performance.now() - began) / FADE)
+        if (to > 0 && sound !== a) { window.clearInterval(timer); return }   // it is being faded out by now
+        a.volume = from + (to - from) * k
+        if (k === 1) { window.clearInterval(timer); then?.() }
+      }, 40)
+    }
+    // Nobody wants to look for the tab that is playing music.
+    const hush = () => { if (sound) { if (document.hidden) sound.pause(); else void sound.play().catch(() => {}) } }
+    document.addEventListener('visibilitychange', hush)
+    extra.push(() => { document.removeEventListener('visibilitychange', hush); sound?.pause() })
     const stop = () => {
+      const s = sound
+      sound = null
+      if (s) fade(s, 0, () => { s.pause(); s.removeAttribute('src'); s.load() })
       if (film) { film.pause(); film.removeAttribute('src'); film.load() }
       texture?.dispose()
       film = texture = null
@@ -159,6 +180,16 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
         void v.play().catch(() => {})
       },
       stop,
+      /** Called from the click itself: some browsers allow sound at no other moment. */
+      listen() {
+        if (sound || !t.sound?.src) return
+        const a = sound = new Audio(`${BASE}${t.sound.src}`)
+        a.loop = true
+        a.volume = 0
+        a.muted = muted
+        void a.play().then(() => { if (sound === a) fade(a, VOLUME) }, () => {})
+      },
+      mute(off) { muted = off; if (sound) sound.muted = off },
     }
   }
   const matte = (color: number, roughness = 0.7, metalness = 0) => keep(new MeshStandardMaterial({ color, roughness, metalness }))
