@@ -4,11 +4,11 @@ A self-hosted, walletless 3D room — kiosk and online, no ID or wallet. It is
 **Trait d'Union** at Hectolitre as it stood for Simulation #2 on 12 and 13
 September 2026, rebuilt from photographs of the installation: the slideshow of 123
 marks in the shop window, the three sheets on which visitors named them, the
-exhibition label, the website on the ceiling and the furniture.
+labels, the website on the ceiling and the furniture.
 
 Open `/simulation-2/` for the room, `/simulation-2/#/list` for the same show as a
 plain page (screen readers, old phones, browsers without WebGL) and
-`/simulation-2/#/?project=3` to arrive in front of one of the sheets.
+`/simulation-2/#/?project=1` to arrive in front of one of the sheets.
 
 ## Changing things
 
@@ -21,9 +21,20 @@ plain page (screen readers, old phones, browsers without WebGL) and
 Then run `npm run build:gallery` and commit what it writes in `public/data/`.
 
 **Naming a photograph:** add its file name to `names` in the show file, with
-`"name"` and, if the visitor left one, `"clue"`. The numbers on the paper sheets do
-not follow the slideshow, so only names whose visitor wrote down which photograph
-was meant are entered so far.
+`"name"` and who gave it: `"by": "visitor"` or `"by": "claude"`. For a visitor's
+name, `"how"` says how it found its photograph: `"clue"` (they wrote down which one)
+or `"words"` (matched by what the photograph says); leave it out when they chose it
+themselves. Visitors suggest names at the projection; the form opens an email or a
+GitHub issue, and nothing is stored by the site.
+
+**Names without a photograph** stand in `lots`. The build draws a place for each
+among the unnamed photographs, from a fixed seed, and the room says so. Move a
+name from `lots` to `names` once its photograph is known.
+
+**Evening and day:** the room opens in the evening; `?light=day` starts in the day.
+
+**Colour photographs** of the installation are in `public/documentation/`, with
+their captions under `documentation` in the show file, at `/simulation-2/#/documentation`.
 
 **The slideshow order** in the show file was read from the video itself. If the
 video is made again, the order has to be updated with it.
@@ -74,7 +85,7 @@ Small changes to vendored files are described at the top of each file.
 
 ## Not here yet
 
-The kiosk form for naming marks on the spot, and the white and black rooms of
+The white and black rooms of
 Simulation #1: `floorplan.ts` keeps their outline, but they are not built.
 
 ## Running it

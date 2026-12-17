@@ -84,3 +84,12 @@ img { max-width: 100%; }
 .gallery-card { max-width: min(40rem, calc(100vw - 2rem)); }
 .list h2 { margin: 3rem 0 0; font-size: 1.3rem; }
 .list .list-sheet { height: 22rem; width: auto; max-width: 100%; object-fit: contain; }
+.documentation ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+.documentation section > p { max-width: 42rem; }
+.gallery-suggest { display: grid; gap: 0.6rem; width: min(26rem, calc(100vw - 4rem)); }
+.gallery-suggest label { display: grid; gap: 0.2rem; color: #ccc; }
+.gallery-suggest input, .gallery-suggest textarea { font: inherit; font-size: 1rem; box-sizing: border-box; width: 100%; padding: 0.45rem 0.6rem; color: #fff; background: #222; border: 1px solid #555; border-radius: 4px; }
+.gallery-suggest p { margin: 0; color: #aaa; }
+.gallery-suggest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.gallery-card .gallery-suggest-actions .load-more { width: auto; height: auto; padding: 0.5rem 0.9rem; }
+@media (max-width: 480px) { .gallery-hud-top { gap: 0.35rem; } .gallery-hud .gallery-rooms-button, .gallery-hud .gallery-room { padding: 0.4rem 0.6rem; margin-left: 0; } }

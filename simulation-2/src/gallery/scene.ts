@@ -1,7 +1,7 @@
 // Vendored from KilledByAPixel/fxhashArchive (github.com/KilledByAPixel/fxhashArchive),
 // MIT licensed — see simulation-2/THIRD_PARTY_LICENSES/fxhashArchive-LICENSE.
 // Changed here: a room can set its ceiling colour, and one without gallery
-// strips (`unlit`) gets softer general light, so its own lamps show.
+// strips (`unlit`) has an evening and a day — see setLight.
 
 // The building as three.js objects. Lit like a gallery, unlit where the art is:
 // the walls take light so the rooms read as rooms, the paintings do not, so a
@@ -20,7 +20,7 @@ import {
   AdditiveBlending, Color, DirectionalLight, FogExp2, HemisphereLight, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, Object3D, Scene, Texture,
 } from 'three'
-import type { Gallery, Painting, Room } from './types'
+import type { Gallery, Light, Painting, Room } from './types'
 import {
   atlasFile, buildCeilingGeometry, buildFloorGeometry, buildFrameGeometry, buildLightStripGeometry,
   buildPaintingGeometry, buildPoolGeometry, buildSignGeometry, buildWallGeometry,
@@ -33,6 +33,8 @@ import { buildSculptureGeometry, plinths } from './sculpture'
 
 export interface BuiltScene {
   scene: Scene
+  /** Dim the general light for the evening. `near`: a visitor is reading something on a wall, so let it be read. */
+  setLight(light: Light, near?: boolean): void
   /** The one merged walls mesh, so picking can be blocked by it — see engine.ts paintingAt. */
   wallsMesh: Mesh
   /** The one signs mesh, so a pass that must not see it can take it out — see hidden(). Null without labels. */
@@ -259,11 +261,26 @@ export function buildScene(
   key.position.set(2, 8, -3)
   const fill = new DirectionalLight(0xcfe0ff, 0.3)
   fill.position.set(-3, 6, 4)
-  if (gallery.rooms[0]?.unlit) { hemi.intensity = 0.75; key.intensity = 0.35; fill.intensity = 0.25 }
   scene.add(hemi, key, key.target, fill)
+
+  const unlit = Boolean(gallery.rooms[0]?.unlit)
+  const ceiling = scene.getObjectByName('ceilings') as Mesh
+  const ceilingColor = gallery.rooms[0]?.ceiling ?? 0xd9d9d9
+  const setLight = (light: Light, near = false) => {
+    if (!unlit) return   // a white gallery has no evening
+    const dark = light === 'evening'
+    hemi.intensity = dark ? 0.1 : 0.75
+    key.intensity = dark ? 0 : 0.35
+    fill.intensity = dark ? 0.04 : 0.25
+    scene.environmentIntensity = dark ? 0.07 : 0.5
+    ;(ceiling.material as MeshBasicMaterial).color.set(ceilingColor).multiplyScalar(dark ? 0.12 : 1)
+    const paper = dark ? (near ? 0.85 : 0.3) : 1
+    for (const m of paintingMeshes) (m.material as MeshBasicMaterial).color.setRGB(paper, paper * (dark ? 0.94 : 1), paper * (dark ? 0.84 : 1))
+  }
 
   return {
     scene,
+    setLight,
     wallsMesh,
     signsMesh,
     paintingMeshes,

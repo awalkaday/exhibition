@@ -12,12 +12,13 @@ import {
   type BufferGeometry, type Material, type Object3D, type Texture,
 } from 'three'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
-import type { Interior, Photo, Slideshow } from './types'
+import type { Interior, Light, Photo, Slideshow } from './types'
 import type { Obstacle } from './collide'
 
 export interface Props {
   group: Group
   obstacles: Obstacle[]
+  setLight(light: Light): void
   play(): void
   /** Which photograph is showing, from 0. */
   slide(): number
@@ -98,6 +99,10 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
   const textures: Texture[] = []
   const obstacles: Obstacle[] = []
   const extra: Array<() => void> = []
+  /** What changes between evening and day, each with its own two values. */
+  const moods: Array<(dark: boolean) => void> = []
+  const lamp = (l: PointLight, evening: number, day: number) => moods.push((dark) => { l.intensity = dark ? evening : day })
+  const tone = (m: MeshBasicMaterial, evening: number, day: number) => moods.push((dark) => { m.color.set(dark ? evening : day) })
   let video: HTMLVideoElement | null = null
   let lit: MeshBasicMaterial | null = null
   let moving: VideoTexture | null = null
@@ -188,6 +193,8 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     const ww = win.to - win.from, wx = (win.from + win.to) / 2
     box(group, matte(0x2b2a29), ww + 0.12, L, 0.03, wx, L / 2, D - 0.015)
     const panes = [0xe3e8e5, 0xd3dbd9, 0xdde3df, 0xc6cfce].map((color) => keep(new MeshBasicMaterial({ color, toneMapped: false })))
+    // By day the street shines in; at night, a little street lamp.
+    panes.forEach((m, i) => tone(m, [0x3b3022, 0x2c261f, 0x352c21, 0x241f1b][i], m.color.getHex()))
     const half = (ww - 0.2) / 2
     for (const start of [win.from, win.to - half]) {
       const cols = 6
@@ -198,6 +205,12 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     const daylight = new PointLight(0xdfeaf0, 0.7, 3.5, 2)
     daylight.position.set(wx, 0.35, D - 0.35)
     group.add(daylight)
+    lamp(daylight, 0, 0.7)
+    // The hall's coloured lamps, through the curtain.
+    const hall = new PointLight(0x8a4dff, 0, 2.6, 2)
+    hall.position.set(cx - 0.35, 1.5, 0.35)
+    group.add(hall)
+    lamp(hall, 0.55, 0)
     box(group, black, ww + 0.1, 0.05, 0.34, wx, win.shelf, D - 0.17)
     box(group, black, ww + 0.1, 0.14, 0.05, wx, win.shelf - 0.09, D - 0.05)
     box(group, grey, 0.09, L, 0.12, win.to + 0.05, L / 2, D - 0.06)
@@ -219,6 +232,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
     add(group, new PlaneGeometry(ww, L - top + 0.1), keep(new MeshStandardMaterial({ map: drawn(folds), roughness: 1 })), wx, (L + top - 0.1) / 2, D - 0.08).rotation.y = Math.PI
     box(group, matte(0xb4a999, 0.8), screen.w + 0.06, screen.h + 0.06, 0.03, screen.x, screen.y, D - 0.117)
     const unlit = keep(new MeshBasicMaterial({ color: 0x6f6d6a }))   // the projector's black, which is never black
+    tone(unlit, 0x3b3a39, 0x6f6d6a)
     add(group, new PlaneGeometry(screen.w, screen.h), unlit, screen.x, screen.y, D - 0.134).rotation.y = Math.PI
 
     if (show) {
@@ -239,6 +253,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
       const glow = new PointLight(0xf2f4ff, 1.6, 5, 2)
       glow.position.set(screen.x, screen.y, D - 0.7)
       group.add(glow)
+      lamp(glow, 3.4, 1.6)
     }
 
     const c = room.ceilingProjection
@@ -324,6 +339,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
         const light = new PointLight(0xffb45e, 1.7, 3.2, 2)
         light.position.set(-0.24, 1.15, 0.05)
         g.add(light)
+        lamp(light, 2.6, 1.7)
       } },
     }
     for (const o of room.objects) {
@@ -341,6 +357,7 @@ export function buildInterior(room: Interior | undefined, show: Slideshow | unde
   return {
     group,
     obstacles,
+    setLight(light) { for (const m of moods) m(light === 'evening') },
     /** Muted video may start by itself nearly everywhere; where it may not, the engine calls again on the first tap. */
     play() { if (held < 0) void video?.play().catch(() => {}) },
     slide: () => (held >= 0 ? held : video ? Math.floor((video.currentTime + 0.05) / seconds) : 0),

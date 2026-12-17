@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { loadGallery } from '../lib/data'
 import LoadError from '../components/LoadError'
-import type { Gallery, Painting, Pose, Room } from './types'
+import type { Gallery, Light, Painting, Pose, Room } from './types'
 import { GalleryEngine, type Mode } from './engine'
 import { chooseQuality, chooseSmall, loadAtlases, probeCapabilities, type Quality } from './load'
 import { standingPose, type ScreenRect } from './approach'
@@ -43,6 +43,9 @@ export default function GalleryView() {
 
   /** Which photograph the projection shows while a visitor stands in front of it. */
   const [slide, setSlide] = useState(0)
+  /** Evening first, as the first visitors found it. `?light=day` starts in the day. */
+  const [light, setLight] = useState<Light>(search.get('light') === 'day' ? 'day' : 'evening')
+  const switchLight = (to: Light) => { setLight(to); engineRef.current?.setLight(to) }
   const atScreen = Boolean(view?.painting.slideshow)
   useEffect(() => {
     if (!atScreen) return
@@ -115,6 +118,7 @@ export default function GalleryView() {
           onArrive: (painting, rect) => setView({ painting, rect }),
         })
         engineRef.current = engine
+        engine.setLight(light)
         engine.start(spawnFor(gallery, `?${search.toString()}`))
         setStatus('ready')
       } catch (err) {
@@ -152,6 +156,8 @@ export default function GalleryView() {
           mode={mode}
           touch={touch}
           about={gallery.about}
+          light={light}
+          onLight={switchLight}
           onPhotographs={gallery.slideshow ? toPhotographs : undefined}
           onTeleport={(r) => engineRef.current?.teleport(r.entry)}
         />
@@ -164,6 +170,7 @@ export default function GalleryView() {
           touch={touch}
           onStep={step}
           onLeave={() => engineRef.current?.leaveView()}
+          onHold={() => engineRef.current?.holdSlide(slide)}
         />
       )}
     </div>

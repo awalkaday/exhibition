@@ -9,6 +9,7 @@
 //   npm run build:gallery -- exhibitions/x.json
 
 import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -37,12 +38,21 @@ const files = new Set((await readdir(PHOTOS)).filter((f) => /\.jpe?g$/i.test(f))
 const { order, ...slideshow } = show.slideshow
 if (new Set(order).size !== order.length) fail('a photograph is in the slideshow order twice')
 for (const f of [...order, ...Object.keys(show.names), ...Object.keys(show.descriptions)]) if (!files.has(f)) fail(`no such photo: ${f}`)
+// Names nobody can place yet are drawn by lot among the photographs without one.
+// Each name goes where its hash comes out lowest, so adding a name elsewhere
+// does not reshuffle the rest.
+const names = { ...show.names }
+for (const name of show.lots?.names ?? []) {
+  const draw = (f) => createHash('sha256').update(`${show.lots.seed} ${name} ${f}`).digest('hex')
+  const [winner] = order.filter((f) => !names[f]).sort((a, b) => (draw(a) < draw(b) ? -1 : 1))
+  if (winner) names[winner] = { name, by: 'visitor', how: 'lot' }
+}
 const photos = []
 for (const [i, file] of order.entries()) {
   const thumb = `data/prints/${String(i + 1).padStart(3, '0')}.jpg`
   const image = sharp(join(PHOTOS, file))
   await (show.crop ? image.extract(show.crop) : image).resize(640).jpeg({ quality: 76, mozjpeg: true }).toFile(join(ROOT, 'public', thumb))
-  photos.push({ photo: `photos/${file}`, thumb, alt: show.descriptions[file], ...show.names[file] })
+  photos.push({ photo: `photos/${file}`, thumb, alt: show.descriptions[file], ...names[file] })
 }
 
 // ---- what can be walked up to: the sheets, the label, the projection ----
@@ -83,7 +93,7 @@ const paint = hex(room.plaster)
 const { id, title, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, objects } = room
 await writeFile(join(DATA, 'gallery.json'), `${JSON.stringify({
   generatedAt: new Date(0).toISOString(),   // fixed, so rebuilding the same show changes nothing in git
-  title: show.title, subtitle: show.subtitle, artist: show.artist, untitled: show.untitled,
+  title: show.title, subtitle: show.subtitle, artist: show.artist, untitled: show.untitled, suggest: show.suggest, documentation: show.documentation,
   counts: { paintings: paintings.length, artists: 1, soloRooms: 0, years: [show.year, 2026] },
   atlas: { size: SIZE, tile: TILE, gutter: GUTTER, cols: COLS, files: ['atlas-0.jpg'], small: ['atlas-0-small.jpg'] },
   // Just inside the curtain, facing the window, as a visitor came in.

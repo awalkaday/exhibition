@@ -21,7 +21,7 @@ import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js'
 import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import type { Quality } from './load'
-import type { Gallery, Painting, Pose, Room, Wall } from './types'
+import type { Gallery, Painting, Pose, Room, Wall, Light } from './types'
 import { buildScene, hidden, type BuiltScene } from './scene'
 import { makeFloorMirror, type FloorMirror } from './mirror'
 import { makeLabelTexture } from './labels'
@@ -78,6 +78,7 @@ export class GalleryEngine {
   private environment: Texture | null = null
   private composer: EffectComposer | null = null
   private mirror: FloorMirror | null = null
+  private light: Light = 'evening'
   private quality: Quality
   private props: Props
   /** Camera height. Standing, unless a print is being looked at that hangs higher or lower. */
@@ -112,6 +113,7 @@ export class GalleryEngine {
     this.built.scene.environment = this.environment
     this.built.scene.environmentIntensity = 0.5
     this.setQuality(quality)
+    this.setLight(this.light)
     this.walls = solidWalls(gallery.walls)
     this.obstacles = [...plinthObstacles(plinths(gallery)), ...this.props.obstacles]
     this.state = fromPose(gallery.spawn)
@@ -146,7 +148,15 @@ export class GalleryEngine {
     if (this.mode !== 'view') return
     this.viewing = null
     this.props.release()
+    this.setLight(this.light)
     this.setMode('walk')
+  }
+
+  /** Evening or day. Reading something on a wall brings a little more light to it. */
+  setLight(light: Light): void {
+    this.light = light
+    this.props.setLight(light)
+    this.built.setLight(light, Boolean(this.viewing && !this.viewing.slideshow))
   }
 
   /** Which photograph the projection shows, from 0; and holding it on one. */
@@ -287,6 +297,7 @@ export class GalleryEngine {
       if (t >= 1) {
         this.state = fromPose(g.to)
         this.viewing = g.painting
+        this.setLight(this.light)
         this.glide = null
         this.setMode('view')
         this.events.onArrive(g.painting, projectedRect(this.camera, g.painting, this.canvas.clientWidth, this.canvas.clientHeight))

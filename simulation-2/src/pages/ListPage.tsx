@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom'
 import { loadGallery } from '../lib/data'
 import { SITE_URL } from '../lib/links'
 import type { Gallery } from '../gallery/types'
+import { nameSource } from '../gallery/ViewCard'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -48,11 +49,12 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
               <img src={`${BASE}${p.thumb}`} alt={p.alt ?? `Photograph ${i + 1}: marks left by visitors on a wall`} width="640" height="640" loading="lazy" />
             </a>
             <p><strong>{p.name ?? gallery.untitled}</strong>, {i + 1}</p>
-            {p.name && <p>Named by a visitor in September 2026</p>}
+            {p.name && <p>{nameSource(p)}</p>}
             {p.alt && <p>{p.alt}</p>}
           </li>
         ))}
       </ul>
+      <p><Link to="/documentation">Photographs of the installation</Link></p>
       <p><a href={SITE_URL}>About the exhibition</a></p>
     </main>
   )

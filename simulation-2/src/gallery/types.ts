@@ -107,7 +107,17 @@ export interface AboutPanel {
 export interface Slideshow { src: string; seconds: number; crop: [number, number]; name: string }
 
 /** One photograph of the series, in slideshow order. `name` is there once a visitor has given one. */
-export interface Photo { photo: string; thumb: string; alt?: string; name?: string; clue?: string }
+export interface Photo { photo: string; thumb: string; alt?: string; name?: string; clue?: string
+  by?: 'visitor' | 'claude'
+  /** How a visitor's name found its photograph: by the clue they left, by the words in the picture, or by lot for now. */
+  how?: 'clue' | 'words' | 'lot'
+}
+
+/** Colour photographs of the installation itself. */
+export interface Documentation { heading: string; note?: string; photos: { photo: string; caption: string; w: number; h: number }[] }
+
+/** Evening: projection and lamp. Day: the room as it looked with light in it. */
+export type Light = 'evening' | 'day'
 
 /** The room as it was furnished, in metres — see rooms/ and interior.ts. */
 export interface Interior {
@@ -134,6 +144,9 @@ export interface Gallery {
   artist?: string
   /** What to call a photograph nobody has named. */
   untitled?: string
+  /** Where suggested names go. */
+  suggest?: { email: string; issues: string }
+  documentation?: Documentation[]
   /** artists/soloRooms inherited from the source engine's shape; both stay 0 until a room has kind 'solo'. */
   counts: { paintings: number; artists: number; soloRooms: number; years: [number, number] }
   atlas: AtlasMeta
