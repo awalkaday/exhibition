@@ -91,5 +91,18 @@ img { max-width: 100%; }
 .gallery-suggest input, .gallery-suggest textarea { font: inherit; font-size: 1rem; box-sizing: border-box; width: 100%; padding: 0.45rem 0.6rem; color: #fff; background: #222; border: 1px solid #555; border-radius: 4px; }
 .gallery-suggest p { margin: 0; color: #aaa; }
 .gallery-suggest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-.gallery-card .gallery-suggest-actions .load-more { width: auto; height: auto; padding: 0.5rem 0.9rem; }
+.gallery-suggest-actions .load-more, .gallery-card .gallery-suggest-actions .load-more { margin: 0; width: auto; height: auto; padding: 0.5rem 0.9rem; }
 @media (max-width: 480px) { .gallery-hud-top { gap: 0.35rem; } .gallery-hud .gallery-rooms-button, .gallery-hud .gallery-room { padding: 0.4rem 0.6rem; margin-left: 0; } }
+.list h3 { margin: 2.5rem 0 0.5rem; font-size: 1.1rem; }
+.list h2 + p, .list section > p { max-width: 42rem; }
+.list .gallery-suggest { width: 100%; margin-top: 0.6rem; }
+.list li .link-button { color: #9ecbff; padding: 0.4rem 0; text-align: left; }
+.list .load-more { color: #eee; }
+.list-filter { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; cursor: pointer; }
+.list-filter input { width: 1.2rem; height: 1.2rem; margin: 0; }
+.list-paper { display: grid; gap: 1rem 2rem; align-items: start; margin-top: 1rem; }
+.list-paper blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid #555; max-width: 42rem; }
+.list-paper blockquote p { margin: 0 0 0.75rem; }
+@media (min-width: 48rem) { .list-paper { grid-template-columns: 20rem 1fr; } }
+.list li ul.list-names { display: block; margin: 0.5rem 0 0; padding: 0; }
+.list-names li { margin: 0.35rem 0; color: #ccc; }

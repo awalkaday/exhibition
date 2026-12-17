@@ -24,8 +24,12 @@ Then run `npm run build:gallery` and commit what it writes in `public/data/`.
 `"name"` and who gave it: `"by": "visitor"` or `"by": "claude"`. For a visitor's
 name, `"how"` says how it found its photograph: `"clue"` (they wrote down which one)
 or `"words"` (matched by what the photograph says); leave it out when they chose it
-themselves. Visitors suggest names at the projection; the form opens an email or a
+themselves. Visitors suggest names at the projection or in the list; the form opens an email or a
 GitHub issue, and nothing is stored by the site.
+
+**What hung on the walls** is under `hangings`: `what` says what a paper was,
+`transcript` gives a label's words as printed, and `names` what visitors wrote on a
+sheet, line by line.
 
 **Names without a photograph** stand in `lots`. The build draws a place for each
 among the unnamed photographs, from a fixed seed, and the room says so. Move a
@@ -79,7 +83,8 @@ photographs with the 65 x 98 cm flip-chart sheets as the yardstick.
 - **`src/gallery/interior.ts`** — ours: the room itself, its projections, stone,
   mirror and furniture.
 - **`src/gallery/ViewCard.tsx`, `src/pages/ListPage.tsx`** — ours: the card in front
-  of a sheet or the projection, and the list version.
+  of a sheet or the projection, and the list version. Both use the naming form in
+  `src/gallery/Suggest.tsx`.
 
 Small changes to vendored files are described at the top of each file.
 

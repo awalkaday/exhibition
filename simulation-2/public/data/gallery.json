@@ -148,7 +148,8 @@
    "lines": [
     "In September 2025 visitors left chalk and spray marks on two rooms at Hectolitre, Brussels. A year later, on 12 and 13 September 2026, 123 photographs of those marks were projected in the window of Trait d'Union, and visitors were asked to name them on three sheets of paper.",
     "Visitors came in through Reactor; the street door was closed behind the glass-fronted cabinet.",
-    "This room is rebuilt from photographs of that installation."
+    "This room is rebuilt from photographs of that installation.",
+    "“Trait d'union” is French for a hyphen: here it joins marks from 2025, names from 2026, and whoever comes next."
    ]
   },
   {
@@ -165,7 +166,7 @@
   {
    "heading": "The names",
    "lines": [
-    "Visitors wrote the first names on the paper sheets. The sheets' numbers do not follow the slideshow, so names were matched by the clue their visitor left, or by what the photograph says; those that fit nowhere were placed by lot for now. Others were proposed by Claude, an AI. Step up to the projection and suggest one yourself."
+    "Visitors wrote the first names on the paper sheets. The sheets' numbers do not follow the slideshow, so names were matched by the clue their visitor left, or by what the photograph says; those that fit nowhere were placed by lot for now. Others were proposed by Claude, an AI. Suggest one yourself, at the projection or from the list."
    ]
   },
   {
@@ -255,7 +256,7 @@
   {
    "project": 1,
    "slug": "sheet-1",
-   "name": "Random photo naming, 1 to 45",
+   "name": "Naming sheet 1, lines 1 to 45",
    "artist": "Chris-Armel Iradukunda (daqhris)",
    "year": 2026,
    "room": "trait-d-union",
@@ -267,8 +268,38 @@
    "h": 0.98,
    "tile": 0,
    "bare": true,
-   "alt": "Names written by visitors: Politique du reste. Acceptance (notre besoin de consolation est impossible…). This moment in time. Matière pauvre (Rich spirit). Space bar (white line of paper tape, horizontal). Wall speach.",
-   "photo": "data/room/sheet-1.jpg"
+   "alt": "One of three paper sheets on which visitors named the photographs. Written on it: Politique du reste. Acceptance (notre besoin de consolation est impossible…). This moment in time. Matière pauvre (Rich spirit). Space bar (white line of paper tape, horizontal). Wall speach.",
+   "photo": "data/room/sheet-1.jpg",
+   "kind": "sheet",
+   "names": [
+    {
+     "line": 7,
+     "name": "Politique du reste"
+    },
+    {
+     "line": 8,
+     "name": "Acceptance",
+     "clue": "notre besoin de consolation est impossible…"
+    },
+    {
+     "line": 12,
+     "name": "This moment in time"
+    },
+    {
+     "line": 30,
+     "name": "Matière pauvre",
+     "clue": "Rich spirit"
+    },
+    {
+     "line": 32,
+     "name": "Space bar",
+     "clue": "white line of paper tape, horizontal"
+    },
+    {
+     "line": 39,
+     "name": "Wall speach"
+    }
+   ]
   },
   {
    "project": 2,
@@ -285,13 +316,24 @@
    "h": 0.141,
    "tile": 1,
    "bare": true,
-   "alt": "The label on the wall: photographs of marks made by strangers and kept anonymous for a year. “Naming them, live, is this edition's task, shared between the artist and whoever walks in.”",
-   "photo": "data/room/label.jpg"
+   "alt": "The exhibition's label: what visitors were looking at, and what the show set out to do. “Naming them, live, is this edition's task, shared between the artist and whoever walks in.”",
+   "photo": "data/room/label.jpg",
+   "kind": "label",
+   "what": "Printed on paper, between the first two naming sheets. It told visitors what they were looking at, and what the exhibition set out to do.",
+   "transcript": [
+    "Simulation #2",
+    "exhibition.awalkaday.art",
+    "Chris-Armel Iradukunda (daqhris)",
+    "The photographs on view were taken on a single evening after RendezVous Brussels Art Week 2025, at the close of Simulation #1 — documentation of chalk and spray marks left by visitors across two rooms at Hectolitre over three days. They have not been shown until now.",
+    "For Simulation #2, Iradukunda has built software that reconstructs both rooms as a digital space, so the photographs can be hung a second time — on physical walls, and on walls that only exist in a browser, accessible on-site or from anywhere. The marks were made by strangers and kept anonymous for a year. Naming them, live, is this edition's task, shared between the artist and whoever walks in.",
+    "Photographic installation with participatory performance and custom 3D web application software",
+    "2026"
+   ]
   },
   {
    "project": 3,
    "slug": "biography",
-   "name": "The artist",
+   "name": "The artist's biography",
    "artist": "Chris-Armel Iradukunda (daqhris)",
    "year": 2026,
    "room": "trait-d-union",
@@ -304,12 +346,17 @@
    "tile": 2,
    "bare": true,
    "alt": "Chris-Armel Iradukunda (b. 1992) is a multifaceted artist born in Burundi, educated as a computer engineer in China. For 8 years, he documented daily walks with an art form that led to exile in Europe: digital photography. He wears the hats of a dramaturg, actor, performer, coder, hacker, and eyeballs alienhood and smarter-than-human beings. At the 61st Venice Biennale, the Bosnia and Herzegovina pavilion exhibits his guest works, presented in the name of the nation he fled, while absent due to being undocumented by Belgian laws.",
-   "photo": "data/room/biography.jpg"
+   "photo": "data/room/biography.jpg",
+   "kind": "biography",
+   "what": "A smaller print under the exhibition label. It introduced the artist.",
+   "transcript": [
+    "Chris-Armel Iradukunda (b. 1992) is a multifaceted artist born in Burundi, educated as a computer engineer in China. For 8 years, he documented daily walks with an art form that led to exile in Europe: digital photography. He wears the hats of a dramaturg, actor, performer, coder, hacker, and eyeballs alienhood and smarter-than-human beings. At the 61st Venice Biennale, the Bosnia and Herzegovina pavilion exhibits his guest works, presented in the name of the nation he fled, while absent due to being undocumented by Belgian laws."
+   ]
   },
   {
    "project": 4,
    "slug": "sheet-2",
-   "name": "Random photo naming, 46 to 95",
+   "name": "Naming sheet 2, lines 46 to 95",
    "artist": "Chris-Armel Iradukunda (daqhris)",
    "year": 2026,
    "room": "trait-d-union",
@@ -321,13 +368,37 @@
    "h": 0.98,
    "tile": 3,
    "bare": true,
-   "alt": "Names written by visitors: Hungry 4 more. Petit salut (Saluki). Harmed fish. The rich are eaten. Take space.",
-   "photo": "data/room/sheet-2.jpg"
+   "alt": "One of three paper sheets on which visitors named the photographs. Written on it: Hungry 4 more. Petit salut (Saluki). H@rmed fish. The rich are eaten. Take space.",
+   "photo": "data/room/sheet-2.jpg",
+   "kind": "sheet",
+   "names": [
+    {
+     "line": 51,
+     "name": "Hungry 4 more"
+    },
+    {
+     "line": 54,
+     "name": "Petit salut",
+     "clue": "Saluki"
+    },
+    {
+     "line": 72,
+     "name": "H@rmed fish"
+    },
+    {
+     "line": 81,
+     "name": "The rich are eaten"
+    },
+    {
+     "line": 91,
+     "name": "Take space"
+    }
+   ]
   },
   {
    "project": 5,
    "slug": "sheet-3",
-   "name": "Random photo naming, 96 to 127",
+   "name": "Naming sheet 3, lines 96 to 127",
    "artist": "Chris-Armel Iradukunda (daqhris)",
    "year": 2026,
    "room": "trait-d-union",
@@ -339,8 +410,23 @@
    "h": 0.98,
    "tile": 4,
    "bare": true,
-   "alt": "Names written by visitors: 100% U have choice. Wake up. Personal is political. Below, the artist's note: any work of art needs a title; toute œuvre d'art a besoin d'un nom.",
-   "photo": "data/room/sheet-3.jpg"
+   "alt": "One of three paper sheets on which visitors named the photographs. Written on it: 100% U have choice. Wake up. Personal is political. At the bottom, the artist asks for help: any work of art needs a title.",
+   "photo": "data/room/sheet-3.jpg",
+   "kind": "sheet",
+   "names": [
+    {
+     "line": 100,
+     "name": "100% U have choice"
+    },
+    {
+     "line": 101,
+     "name": "Wake up"
+    },
+    {
+     "line": 124,
+     "name": "Personal is political"
+    }
+   ]
   }
  ],
  "signs": [],
@@ -909,7 +995,7 @@
    "photo": "photos/IMG_2026_09_12_180808517120.jpg",
    "thumb": "data/prints/100.jpg",
    "alt": "A chalk fish with an arm.",
-   "name": "Harmed fish",
+   "name": "H@rmed fish",
    "by": "visitor",
    "how": "words"
   },
