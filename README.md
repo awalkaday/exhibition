@@ -48,6 +48,10 @@ _Any work of art needs a title… Toute œuvre d'art a besoin d'un nom…_
 Trait d'Union, Rue de l'Hectolitre 3, 1000 Brussels.  
 12 - 13 September 2026, during RendezVous Brussels Art Week. _This part has ended._
 
+<a href="https://hectolitre.space"><img src="https://exhibition.awalkaday.art/assets/hectolitre/logo-blue.svg" alt="Hectolitre" width="140" height="140"></a>
+
+[Hectolitre](https://hectolitre.space) is an artist-run space in the Marolles. Its Trait d'Union is a former shop of 20 m² with a window on the street, the hyphen between the artists in the building and the people who walk past. Chris-Armel Iradukunda has been an artist in residence there since August 2025. On the way into the virtual room, Hectolitre's logo is the door.
+
 _ _ _  
 
 ### Simulation #1
@@ -60,4 +64,4 @@ It was a couple of 3-dimensional exhibitions walking their first steps in the mi
 __Its archive → [exhibition.awalkaday.art/hectolitre](https://exhibition.awalkaday.art/hectolitre)__  
 
 
-> _Date of last website update: [17th of December 2026](https://github.com/awalkaday/exhibition/commits/main/README.md)_
+> _Date of last website update: [21st of December 2026](https://github.com/awalkaday/exhibition/commits/main/README.md)_

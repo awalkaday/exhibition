@@ -102,6 +102,8 @@ photographs with the 65 x 98 cm flip-chart sheets as the yardstick.
   its own address, with its full text and what search engines and link previews read.
 - **`src/gallery/interior.ts`** — ours: the room itself, its projections, stone,
   mirror and furniture.
+- **`src/components/Hectolitre.tsx`** — ours: Hectolitre's logo, which draws itself as the
+  street door while the room loads. The logo is Hectolitre's: see [rights.md](../rights.md).
 - **`src/still/`** — ours: the room in still pictures, for browsers without WebGL.
 - **`src/gallery/ViewCard.tsx`, `src/pages/ListPage.tsx`** — ours: the card in front
   of a sheet or the projection, and the list version. Both use the naming form in

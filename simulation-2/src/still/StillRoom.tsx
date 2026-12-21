@@ -14,6 +14,7 @@ import still from '../../rooms/still-room.json'
 import Hud from '../gallery/Hud'
 import ViewCard from '../gallery/ViewCard'
 import LoadError from '../components/LoadError'
+import { Threshold } from '../components/Hectolitre'
 import { BASE } from '../lib/base'
 import { loadGallery } from '../lib/data'
 import type { Gallery, Light, Painting } from '../gallery/types'
@@ -212,7 +213,7 @@ export default function StillRoom({ reason }: { reason?: string }) {
   }, [count, held, calm, gallery])
 
   if (failed) return <div className="gallery"><div className="gallery-loading"><LoadError what="the room" onRetry={() => setAttempt((a) => a + 1)} /></div></div>
-  if (!gallery || !shown) return <div className="gallery"><p className="gallery-loading">Loading the room…</p></div>
+  if (!gallery || !shown) return <div className="gallery"><Threshold /></div>
 
   /** Something in the room as a flat element: its size in metres, and where it is from here. */
   const at = (o: { x: number; y: number; z: number; w: number; h: number }, turned: string): CSSProperties => {

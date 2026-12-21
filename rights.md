@@ -8,6 +8,8 @@ The marks on the walls and the names given to them were made by visitors. The ar
 
 The soundscape, [caméléon.be #2](https://youtu.be/T24Tpv02TxY?feature=shared), is played and recorded by [interMarrakech (@abdelaaziz13030)](https://www.youtube.com/@abdelaaziz13030) and belongs to him. Please ask him before using it.
 
+The Hectolitre name and logo belong to [Hectolitre](https://hectolitre.space) and appear here with its agreement.
+
 ### You are welcome to
 
 - visit, look and take part, for free;
