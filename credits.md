@@ -35,6 +35,10 @@ Each name in the room says how it got there:
 
 The site stores nothing about its visitors. A suggestion travels by email or as a public GitHub issue, and the artist adds it by hand.
 
+## In the source
+
+Open the source of any page (Ctrl+U, or Cmd+Option+U on a Mac) to find the two logos drawn in text characters and joined by a hyphen. The walker is the one written in the [awalkaday.art contract](https://etherscan.io/address/0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1) on Ethereum. Hectolitre's door was drawn to match it, in December 2026.
+
 ## Built with
 
 - The walking engine of [fxhashArchive](https://github.com/KilledByAPixel/fxhashArchive) by KilledByAPixel, under the MIT licence

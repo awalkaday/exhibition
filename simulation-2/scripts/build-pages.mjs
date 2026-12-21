@@ -3,7 +3,7 @@
 // The last step of `npm run build`. Gives every page in exhibitions/pages.json a file
 // at its own address, with its title, description, preview card and structured data.
 // The list and the documentation also get their full text, so that they can be read
-// and found without running the app.
+// and found without running the app. All get the drawing for whoever opens the source.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
@@ -19,6 +19,9 @@ const pages = await json('exhibitions/pages.json')
 const gallery = await json('public/data/gallery.json')
 const { render } = await import(pathToFileURL(join(ROOT, 'node_modules/.prerender/prerender.js')))
 const shell = await readFile(join(OUT, 'index.html'), 'utf8')
+
+/** The two logos in text characters, shared with the rest of the site. */
+const drawing = await readFile(resolve(ROOT, '../_includes/drawing.html'), 'utf8')
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const artist = { '@type': 'Person', '@id': `${HOME}#artist`, name: 'Chris-Armel Iradukunda', alternateName: 'daqhris', url: 'https://daqhris.com' }
@@ -67,7 +70,7 @@ for (const { path, title, description, image, alt } of pages) {
     <meta name="twitter:site" content="@awalkadayart" />
     ${path ? '<meta name="app-root" content="../" />\n    ' : ''}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [artist, ...data[path]] }).replace(/</g, '\\u003c')}</script>`
   let html = shell.replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>`).replace(/<!-- page:.*?-->/, () => head)
-    .replace('<div id="root"></div>', () => `<div id="root">${path ? render(path, gallery) : welcome}</div>`)
+    .replace('<div id="root"></div>', () => `${drawing}    <div id="root">${path ? render(path, gallery) : welcome}</div>`)
   if (path) html = html.replace(/(src|href)="\.\/assets\//g, '$1="../assets/')
   if (!html.includes(description.slice(0, 20)) || !html.includes('<main')) throw new Error(`build-pages: ${path || 'index'} is incomplete`)
   await mkdir(join(OUT, path), { recursive: true })
