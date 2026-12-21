@@ -5,7 +5,7 @@
 // Two changes. Standing in front of a print shows ViewCard. And the `Viewer` overlay is gone. In the source, walking up to a
 // piece opens a full-screen runner that re-executes its generative code — there's
 // no equivalent for a photograph, so `mode === 'view'`
-// means the camera has arrived in front of it.
+// means the camera has arrived in front of it. When 3D fails, the page is told (`onFail`).
 
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -28,7 +28,8 @@ export function spawnFor(gallery: Gallery, search: string): Pose {
   return room ? room.entry : gallery.spawn
 }
 
-export default function GalleryView() {
+/** `onFail` is called when 3D cannot start, or stops for good: the page then shows the room in still pictures. */
+export default function GalleryView({ onFail }: { onFail: (why: string) => void }) {
   const [search] = useSearchParams()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engineRef = useRef<GalleryEngine | null>(null)
@@ -118,6 +119,7 @@ export default function GalleryView() {
           onLock: setLocked,
           onMode: (m) => { setMode(m); if (m !== 'view') setView(null) },
           onArrive: (painting, rect) => setView({ painting, rect }),
+          onLost: () => onFail('the 3D graphics stopped while the room was open'),
         })
         engineRef.current = engine
         engine.setLight(light)
@@ -125,11 +127,11 @@ export default function GalleryView() {
         setStatus('ready')
       } catch (err) {
         // WebGLRenderer construction, a shader compile, anything in loadAtlases —
-        // all of it can throw. Without this the page is stuck on "Loading…" forever
-        // instead of offering the retry LoadError already gives every other view.
+        // all of it can throw. Trying again would end the same way, so the room is
+        // shown without 3D instead.
         if (!cancelled) {
           console.warn('gallery: failed to start the engine', err)
-          setStatus('error')
+          onFail(err instanceof Error ? err.message : String(err))
         }
       }
     })()

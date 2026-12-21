@@ -33,13 +33,17 @@ interface Props {
   onLight: (light: Light) => void
   /** The lobby's wall text. No text, no About button — old gallery.json has none. */
   about?: AboutPanel[]
+  /** The room in still pictures: other hints. */
+  still?: boolean
 }
+
+const STILL_HINT = ['Drag or use the arrow keys to look around.', 'Click a ring on the floor to go there, or the projection or a sheet to come closer.']
 
 /**
  * The little that sits over the canvas. Everything is pointer-events: none except
  * the controls, so the canvas still gets the clicks that lock the pointer.
  */
-export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, onTeleport, onPhotographs, light, onLight, about }: Props) {
+export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, onTeleport, onPhotographs, light, onLight, about, still }: Props) {
   // Both panels hang off the same corner, so at most one is ever open.
   const [panel, setPanel] = useState<'rooms' | 'about' | null>(null)
   const open = panel === 'rooms'
@@ -108,7 +112,7 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
                   sentences they always were. On a touch screen the controls block
                   has its own wording — the wall's copy names keys this reader has
                   none of — and every other block reads the same either way. */}
-              <p>{(touch && p.touch ? p.touch : p.lines).join(' ')}</p>
+              <p>{(p.touch && still ? STILL_HINT : p.touch && touch ? p.touch : p.lines).join(' ')}</p>
             </section>
           ))}
           <p><a href={CREDITS_URL}>Credits: who made what</a></p>
@@ -133,7 +137,9 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
           moment they do anything. See `acted` for why touch cannot use `locked`. */}
       {mode === 'walk' && !panel && !acted && (
         <p className="gallery-hint gallery-hint-bottom">
-          {touch
+          {still
+            ? 'Drag to look · click a ring to go there · click the projection or a sheet'
+            : touch
             ? 'Drag to look · tap the floor to walk · tap the projection or a sheet'
             : 'WASD to walk · click the projection or a sheet to come closer'}
         </p>

@@ -5,6 +5,8 @@
 // afterwards; approach() also works from one print to the next. The laptop on the desk
 // and the projection on the ceiling (interior.ts) can be stepped up to like a print;
 // leaving them glides back to where the visitor stood, because the desk is in the way.
+// A device that turns out to be slow is taken down to 'low' once; losing the WebGL
+// context is reported.
 
 // src/gallery/engine.ts
 // The part that touches the DOM and the clock: a renderer on the canvas, a frame
@@ -45,6 +47,8 @@ export interface EngineEvents {
   onMode(mode: Mode): void
   /** Arrived at the viewing pose; `rect` is where the painting is on screen, in CSS pixels. */
   onArrive(p: Painting, rect: ScreenRect): void
+  /** The browser took the 3D graphics away (a driver crash, most often) and has not given them back. */
+  onLost(): void
 }
 
 /** `painting` is null on the way back from the laptop or the ceiling. */
@@ -88,6 +92,8 @@ export class GalleryEngine {
   private props: Props
   /** Camera height. Standing, unless a print is being looked at that hangs higher or lower. */
   private eye = EYE_Y
+  /** The first frames, timed: how many, and how long they took. */
+  private timed = { frames: 0, ms: 0 }
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -300,6 +306,7 @@ export class GalleryEngine {
   // ---- frame loop ----
 
   private frame = (now: number): void => {
+    this.time(now - this.last)
     const dt = Math.min(0.05, (now - this.last) / 1000)
     this.last = now
 
@@ -340,6 +347,20 @@ export class GalleryEngine {
     if (this.composer) this.composer.render()
     else this.renderer.render(this.built.scene, this.camera)
     this.raf = requestAnimationFrame(this.frame)
+  }
+
+  /**
+   * A big texture limit does not make a fast device. If the first seconds stay under
+   * about 18 frames a second, drop the costly passes. The first frames are left out,
+   * since they compile shaders, and so are pauses, when the tab was hidden.
+   */
+  private time(ms: number): void {
+    const t = this.timed
+    if (this.quality === 'low' || t.frames > 50 || ms > 2000) return
+    t.frames++
+    if (t.frames <= 10) return
+    t.ms += ms
+    if ((t.frames === 50 || t.ms > 4000) && t.ms / (t.frames - 10) > 55) this.setQuality('low')
   }
 
   // ---- picking ----
@@ -483,6 +504,12 @@ export class GalleryEngine {
     }
     onCanvas('pointerup', endTouch)
     onCanvas('pointercancel', endTouch)
+
+    // three.js picks up again by itself if the context comes back; give it a moment.
+    let lost = 0
+    onCanvas('webglcontextlost' as keyof HTMLElementEventMap, () => { lost = window.setTimeout(() => this.events.onLost(), 3000) })
+    onCanvas('webglcontextrestored' as keyof HTMLElementEventMap, () => window.clearTimeout(lost))
+    this.cleanup.push(() => window.clearTimeout(lost))
 
     onWin('resize', () => this.resize())
     const wake = () => this.props.play()
