@@ -85,7 +85,7 @@ Before posting on the 24th, count the marks without a name on [the list](https:/
 3. A virtual room in the evening, with the same hand projected in its shop window. Text: Time is the material. 24 December 2026. A name?
 4. A QR code that opens the virtual room, on Hectolitre's blue. Text: Come in. Name a mark.
 
-Hectolitre's logo is in the upper right corner of each.
+On the right of each: the logos of awalkaday.art and Hectolitre, joined by a hyphen, which is what “trait d'union” means.
 
 ---
 

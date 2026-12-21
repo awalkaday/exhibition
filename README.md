@@ -50,7 +50,7 @@ Trait d'Union, Rue de l'Hectolitre 3, 1000 Brussels.
 
 <a href="https://hectolitre.space"><img src="https://exhibition.awalkaday.art/assets/hectolitre/logo-blue.svg" alt="Hectolitre" width="140" height="140"></a>
 
-[Hectolitre](https://hectolitre.space) is an artist-run space in the Marolles. Its Trait d'Union is a former shop of 20 m² with a window on the street, the hyphen between the artists in the building and the people who walk past. Chris-Armel Iradukunda has been an artist in residence there since August 2025. On the way into the virtual room, Hectolitre's logo is the door.
+[Hectolitre](https://hectolitre.space) is an artist-run space in the Marolles. Its Trait d'Union is a former shop of 20 m² with a window on the street, the hyphen between the artists in the building and the people who walk past. Chris-Armel Iradukunda has been an artist in residence there since August 2025. On the way into the virtual room, the walker of [awalkaday.art](https://awalkaday.art) comes to Hectolitre's door, and a hyphen joins the two.
 
 _ _ _  
 

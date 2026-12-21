@@ -8,7 +8,7 @@
 // where there is no WebGL, or it fails later, the room is shown in still pictures.
 
 import { lazy, Suspense, useCallback, useState } from 'react'
-import { Threshold } from '../components/Hectolitre'
+import { Threshold } from '../components/Logos'
 
 // three.js lives behind this import and is only fetched once WebGL is known to exist.
 const GalleryView = lazy(() => import('../gallery/GalleryView'))

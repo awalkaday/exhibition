@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 import { loadGallery, peekGallery } from '../lib/data'
 import { CREDITS_URL, RIGHTS_URL, SITE_URL } from '../lib/links'
 import { BASE } from '../lib/base'
-import { Venue } from '../components/Hectolitre'
+import { Hosts } from '../components/Logos'
 import type { Gallery, Painting, Photo } from '../gallery/types'
 import { nameSource, Suggest } from '../gallery/Suggest'
 
@@ -125,7 +125,7 @@ export default function ListPage() {
       <p><a href={CREDITS_URL}>Credits: who made what</a></p>
       <p>Photographs © Chris-Armel Iradukunda, all rights reserved. <a href={RIGHTS_URL}>Rights and licences</a></p>
       <p><a href={SITE_URL}>About the exhibition</a></p>
-      <Venue />
+      <Hosts />
     </main>
   )
 }

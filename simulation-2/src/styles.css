@@ -129,15 +129,20 @@ img { max-width: 100%; }
 .still-note .link-button { color: #9ecbff; }
 .still-note .still-reason { color: #999; font-size: 0.75rem; overflow-wrap: anywhere; }
 
-/* Ours: Hectolitre's logo, as the door while the room loads and as a credit. */
-.hectolitre-logo { display: block; width: 4.5rem; height: auto; color: #fff; }
-.threshold { flex-direction: column; gap: 2rem; color: #aaa; line-height: 1.6; }
+/* Ours: the logos of awalkaday.art and Hectolitre, joined by a hyphen while the room loads. */
+.logo { display: block; width: 4.5rem; height: auto; color: #fff; }
+.threshold { flex-direction: column; gap: 2.5rem; color: #aaa; line-height: 1.6; }
 .threshold p { margin: 0; }
-.threshold .hectolitre-logo { width: min(11rem, 40vw); }
-.is-drawing g path { stroke-dasharray: 1; animation: door 2.4s cubic-bezier(0.6, 0, 0.3, 1) var(--since, 0s) infinite alternate; }
-@keyframes door { from { stroke-dashoffset: 1; } 70%, to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .is-drawing g path { animation: none; } }
+.threshold-logos { display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 1.75rem); }
+.threshold .logo { width: min(10rem, 31vw); }
+/* As thick as the lines of the door. */
+.threshold-hyphen { width: min(3.6rem, 11vw); height: min(0.42rem, 1.3vw); background: #fff; transform-origin: left; animation: hyphen 2.6s linear var(--since, 0s) infinite alternate; }
+.threshold g path { stroke-dasharray: 1; animation: door 2.6s linear var(--since, 0s) infinite alternate; }
+@keyframes hyphen { from { transform: scaleX(0); } 25%, to { transform: scaleX(1); } }
+@keyframes door { from, 25% { stroke-dashoffset: 1; } 80%, to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .threshold-hyphen, .threshold g path { animation: none; } }
 .venue { display: flex; align-items: center; gap: 1.25rem; }
 .venue > a { flex: none; }
+.list .venue .logo { width: 4.5rem; }
 .gallery-about .venue { margin: 1rem 0; }
 .gallery-about .venue a::before { content: none; }

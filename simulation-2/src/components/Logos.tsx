@@ -1,16 +1,17 @@
-// simulation-2/src/components/Hectolitre.tsx
+// simulation-2/src/components/Logos.tsx
 //
-// Ours; the logo is Hectolitre's, used with its agreement. An open hexagon with the
-// name in the opening: here it is also the street door. It draws itself while the
-// room loads, and the room is behind it. The files are in ../assets/hectolitre/.
+// Ours. Two logos and what joins them. awalkaday.art's is a person walking through a
+// city. Hectolitre's, used with its agreement, is an open hexagon with the name in
+// the opening: here it is also the street door. Between them a hyphen, which is what
+// "trait d'union" means: it grows from the walker to the door, the door draws itself,
+// and the room is behind it. The files are in ../assets/.
 
-import { HECTOLITRE_URL } from '../lib/links'
+import walker from '../../../assets/awalkaday/logo-white.svg?inline'
+import { AWALKADAY_URL, HECTOLITRE_URL } from '../lib/links'
 
-function Logo({ drawing = false }: { drawing?: boolean }) {
-  // The door may be put up again by the next part of the page: go on where it was.
-  const style = drawing && typeof performance !== 'undefined' ? { '--since': `${-Math.round(performance.now())}ms` } as React.CSSProperties : undefined
+function Hectolitre() {
   return (
-    <svg className={drawing ? 'hectolitre-logo is-drawing' : 'hectolitre-logo'} style={style} viewBox="0 0 1000 1046" role="img" aria-label="Hectolitre">
+    <svg className="logo" viewBox="0 0 1000 1046" role="img" aria-label="Hectolitre">
       <g fill="none" stroke="currentColor" strokeWidth="42.4" strokeLinejoin="round">
         <path pathLength="1" d="M132.1 415.2V247.7L380.9 18.4L867.9 192.0V415.2" />
         <path pathLength="1" d="M867.9 632.2V798.3L619.1 1027.6L132.1 854.0V632.2" />
@@ -20,22 +21,34 @@ function Logo({ drawing = false }: { drawing?: boolean }) {
   )
 }
 
-/** What a visitor sees while the room loads: the door. */
+/** What a visitor sees while the room loads: somebody walking up to the door. */
 export function Threshold() {
+  // It may be put up again by the next part of the page: go on where it was.
+  const since = { '--since': `${-Math.round(performance.now())}ms` } as React.CSSProperties
   return (
     <div className="gallery-loading threshold" role="status">
-      <Logo drawing />
+      <div className="threshold-logos" style={since}>
+        <img className="logo" src={walker} alt="awalkaday.art" />
+        <span className="threshold-hyphen" />
+        <Hectolitre />
+      </div>
       <p>Trait d’Union<br />The room is opening…</p>
     </div>
   )
 }
 
-/** Whose house this is. */
-export function Venue() {
+/** Whose work this is, and whose house. */
+export function Hosts() {
   return (
+    <>
     <p className="venue">
-      <a href={HECTOLITRE_URL} target="_blank" rel="noreferrer noopener"><Logo /></a>
+      <a href={AWALKADAY_URL} target="_blank" rel="noreferrer noopener"><img className="logo" src={walker} alt="awalkaday.art" /></a>
+      <span>An exhibition of <a href={AWALKADAY_URL} target="_blank" rel="noreferrer noopener">awalkaday.art</a>, the photographic work that Chris-Armel Iradukunda (daqhris) began by taking daily walks.</span>
+    </p>
+    <p className="venue">
+      <a href={HECTOLITRE_URL} target="_blank" rel="noreferrer noopener"><Hectolitre /></a>
       <span>The real Trait d’Union is a former shop at <a href={HECTOLITRE_URL} target="_blank" rel="noreferrer noopener">Hectolitre</a>, an artist-run space in the Marolles, Brussels, where Chris-Armel Iradukunda is an artist in residence.</span>
     </p>
+    </>
   )
 }

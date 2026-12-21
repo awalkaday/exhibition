@@ -13,7 +13,7 @@
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Venue } from '../components/Hectolitre'
+import { Hosts } from '../components/Logos'
 import { CREDITS_URL, RIGHTS_URL, REPO_URL, SITE_URL } from '../lib/links'
 import type { AboutPanel, Light, Room } from './types'
 import type { Mode } from './engine'
@@ -116,7 +116,7 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
               <p>{(p.touch && still ? STILL_HINT : p.touch && touch ? p.touch : p.lines).join(' ')}</p>
             </section>
           ))}
-          <Venue />
+          <Hosts />
           <p><a href={CREDITS_URL}>Credits: who made what</a></p>
           <p><a href={RIGHTS_URL}>Rights and licences</a></p>
           <p><Link to="/documentation/">Photographs of the installation</Link></p>
