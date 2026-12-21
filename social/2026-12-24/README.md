@@ -2,6 +2,8 @@
 
 The online opening of Simulation #2. From [@walk.day](https://www.instagram.com/walk.day), as a joint post with [@hectolitre.space](https://www.instagram.com/hectolitre.space). Brussels Art Week: [@rendezvousbxl](https://www.instagram.com/rendezvousbxl).
 
+**For Hectolitre's website and Instagram: [texts and pictures](hectolitre.md).**
+
 The space: **https://exhibition.awalkaday.art/simulation-2/**
 The project: **https://exhibition.awalkaday.art**
 
@@ -81,8 +83,10 @@ Before posting on the 24th, count the marks without a name on [the list](https:/
 1. The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark.
 2. Chalk words, Be patient and breath, projected in a dark room. Text: Time is the material. 2026. A light.
 3. A virtual room in the evening, with the same hand projected in its shop window. Text: Time is the material. 24 December 2026. A name?
-4. A QR code that opens the virtual room. Text: Come in. Name a mark.
+4. A QR code that opens the virtual room, on Hectolitre's blue. Text: Come in. Name a mark.
+
+On the right of each: the logos of awalkaday.art and Hectolitre, joined by a hyphen, which is what “trait d'union” means.
 
 ---
 
-Images and texts © Chris-Armel Iradukunda, all rights reserved: see [rights and licences](https://exhibition.awalkaday.art/rights).
+Hectolitre's logo belongs to Hectolitre and is used with its agreement. Images and texts © Chris-Armel Iradukunda, all rights reserved: see [rights and licences](https://exhibition.awalkaday.art/rights).

@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { loadGallery } from '../lib/data'
 import LoadError from '../components/LoadError'
+import { Threshold } from '../components/Logos'
 import type { Gallery, Light, Painting, Pose, Room } from './types'
 import { GalleryEngine, type Mode } from './engine'
 import { chooseQuality, chooseSmall, loadAtlases, probeCapabilities, type Quality } from './load'
@@ -147,7 +148,7 @@ export default function GalleryView({ onFail }: { onFail: (why: string) => void 
   return (
     <div className="gallery">
       <canvas ref={canvasRef} className="gallery-canvas" />
-      {status === 'loading' && <p className="gallery-loading">Loading the gallery…</p>}
+      {status === 'loading' && <Threshold />}
       {status === 'error' && (
         <div className="gallery-loading"><LoadError what="the gallery" onRetry={() => setAttempt((a) => a + 1)} /></div>
       )}

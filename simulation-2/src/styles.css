@@ -123,8 +123,26 @@ img { max-width: 100%; }
 .still-thing img { display: block; width: 100%; height: 100%; filter: brightness(0.92); }
 .still-view { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 1rem 1rem 8.5rem; box-sizing: border-box; background: rgba(10, 10, 10, 0.82); }
 .still-view img, .still-view video { max-width: 100%; max-height: 100%; object-fit: contain; }
-.still-note { position: absolute; z-index: 2; left: 1rem; top: 3.75rem; max-width: min(21rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 0.6rem 0.9rem; background: rgba(17, 17, 17, 0.88); border-radius: 8px; color: #ddd; font-size: 0.85rem; line-height: 1.5; }
+.still-note { position: absolute; z-index: 1; left: 1rem; top: 3.75rem; max-width: min(21rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 0.6rem 0.9rem; background: rgba(17, 17, 17, 0.88); border-radius: 8px; color: #ddd; font-size: 0.85rem; line-height: 1.5; }
 .still-note p { margin: 0.25rem 0; }
 .still-note ol { margin: 0.5rem 0; padding-left: 1.25rem; }
 .still-note .link-button { color: #9ecbff; }
 .still-note .still-reason { color: #999; font-size: 0.75rem; overflow-wrap: anywhere; }
+
+/* Ours: the logos of awalkaday.art and Hectolitre, joined by a hyphen while the room loads. */
+.logo { display: block; width: 4.5rem; height: auto; color: #fff; }
+.threshold { flex-direction: column; gap: 2.5rem; color: #aaa; line-height: 1.6; }
+.threshold p { margin: 0; }
+.threshold-logos { display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 1.75rem); }
+.threshold .logo { width: min(10rem, 31vw); }
+/* As thick as the lines of the door. */
+.threshold-hyphen { width: min(3.6rem, 11vw); height: min(0.42rem, 1.3vw); background: #fff; transform-origin: left; animation: hyphen 2.6s linear var(--since, 0s) infinite alternate; }
+.threshold g path { stroke-dasharray: 1; animation: door 2.6s linear var(--since, 0s) infinite alternate; }
+@keyframes hyphen { from { transform: scaleX(0); } 25%, to { transform: scaleX(1); } }
+@keyframes door { from, 25% { stroke-dashoffset: 1; } 80%, to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .threshold-hyphen, .threshold g path { animation: none; } }
+.venue { display: flex; align-items: center; gap: 1.25rem; }
+.venue > a { flex: none; }
+.list .venue .logo { width: 4.5rem; }
+.gallery-about .venue { margin: 1rem 0; }
+.gallery-about .venue a::before { content: none; }

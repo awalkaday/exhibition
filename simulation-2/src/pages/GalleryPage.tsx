@@ -8,6 +8,7 @@
 // where there is no WebGL, or it fails later, the room is shown in still pictures.
 
 import { lazy, Suspense, useCallback, useState } from 'react'
+import { Threshold } from '../components/Logos'
 
 // three.js lives behind this import and is only fetched once WebGL is known to exist.
 const GalleryView = lazy(() => import('../gallery/GalleryView'))
@@ -37,7 +38,7 @@ export default function GalleryPage() {
   const [reason, setReason] = useState(whyNoWebGL)
   const giveUp = useCallback((why: string) => setReason(why), [])
   return (
-    <Suspense fallback={<div className="gallery"><p className="gallery-loading">Loading the gallery…</p></div>}>
+    <Suspense fallback={<div className="gallery"><Threshold /></div>}>
       {asked ? <StillRoom /> : reason !== null ? <StillRoom reason={reason} /> : <GalleryView onFail={giveUp} />}
     </Suspense>
   )

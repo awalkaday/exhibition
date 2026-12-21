@@ -11,6 +11,8 @@ Time is the material: the work is made of the time between a mark and its name. 
 
 The virtual room was made by Chris-Armel Iradukunda with Claude, an AI by Anthropic.
 
+The real room, Trait d'Union, belongs to Hectolitre (https://hectolitre.space), an artist-run space in the Marolles, Brussels, where the artist is in residence.
+
 ## Pages
 
 - [The virtual room](https://exhibition.awalkaday.art/simulation-2/): in 3D, in a web browser
