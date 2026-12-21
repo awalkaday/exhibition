@@ -115,4 +115,4 @@ Add a **link sticker** under the words:
 
 ---
 
-Hectolitre's logo is used with its agreement. The one in these pictures was redrawn from the blue logo in the old website's archive; if you have the original vector file, please send it. Images and texts © Chris-Armel Iradukunda: Hectolitre may use them to announce the opening.
+Hectolitre's logo is used with its agreement. Images and texts © Chris-Armel Iradukunda: Hectolitre may use them to announce the opening.
