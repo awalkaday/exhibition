@@ -7,7 +7,7 @@ marks in the shop window, the three sheets on which visitors named them, the
 labels, the website on the ceiling and the furniture.
 
 Open `/simulation-2/` for the room, `/simulation-2/list/` for the same show as a
-plain page (screen readers, old phones, browsers without WebGL) and
+plain page (screen readers, old phones) and
 `/simulation-2/?project=1` to arrive in front of one of the sheets.
 
 ## Changing things
@@ -46,6 +46,14 @@ plays with it (`public/laptop/soundscape.mp3`; after changing it, `npm run build
 has to be run); visitors can turn it off.
 
 **Evening and day:** the room opens in the evening; `?light=day` starts in the day.
+
+**Without 3D:** browsers whose graphics acceleration is off or broken have no WebGL, on
+any website and any host. They get the same room in still pictures instead, which can
+be turned, moved through and named in all the same (`src/still/`); a note tells the
+visitor how to switch 3D on. `?still` shows it in any browser. The pictures are taken
+of the 3D room: **after changing anything in the room, run `npm run build:still-room`**
+(how is at the top of `scripts/build-still-room.mjs`) and commit `public/still/` and
+`rooms/still-room.json`.
 
 **Colour photographs** of the installation are in `public/documentation/`, with
 their captions under `documentation` in the show file, at `/simulation-2/documentation/`.
@@ -94,6 +102,7 @@ photographs with the 65 x 98 cm flip-chart sheets as the yardstick.
   its own address, with its full text and what search engines and link previews read.
 - **`src/gallery/interior.ts`** — ours: the room itself, its projections, stone,
   mirror and furniture.
+- **`src/still/`** — ours: the room in still pictures, for browsers without WebGL.
 - **`src/gallery/ViewCard.tsx`, `src/pages/ListPage.tsx`** — ours: the card in front
   of a sheet or the projection, and the list version. Both use the naming form in
   `src/gallery/Suggest.tsx`.
@@ -113,6 +122,7 @@ npm install
 npm run dev        # local dev server
 npm run build       # production build, output in ../simulation-2-build/
 npm run build:gallery # after editing exhibitions/ or rooms/
+npm run build:still-room # after changing the room; needs playwright
 npm run typecheck    # tsc --noEmit
 ```
 

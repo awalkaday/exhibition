@@ -2,7 +2,6 @@
 //
 // Ours. The same show without the room: all the photographs and the words on the
 // sheets, for screen readers, old phones and anybody who would rather scroll.
-// Also what a browser without WebGL gets instead of an apology.
 
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -49,7 +48,7 @@ function Mark({ gallery, photo: p, at }: { gallery: Gallery; photo: Photo; at: n
   )
 }
 
-export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
+export default function ListPage() {
   const [gallery, setGallery] = useState<Gallery | null>(peekGallery)
   const [failed, setFailed] = useState(false)
   const [unnamedOnly, setUnnamedOnly] = useState(false)
@@ -73,9 +72,7 @@ export default function ListPage({ noWebGL = false }: { noWebGL?: boolean }) {
       <p>{gallery.subtitle}</p>
       {gallery.about?.[0] && <p>{gallery.about[0].lines.join(' ')}</p>}
       {time && <><h2>{time.heading}</h2>{time.lines.slice(0, 2).map((line) => <p key={line}>{line}</p>)}</>}
-      {noWebGL
-        ? <p>This browser cannot show the 3D room, so here is what was in it.</p>
-        : <p><Link to="/">Enter the 3D room</Link></p>}
+      <p><Link to="/">Enter the room</Link></p>
 
       <h2>On the walls</h2>
       <p>Five papers hung in the room: a label for the exhibition, a biography of the artist, and three sheets for visitors to write on.</p>

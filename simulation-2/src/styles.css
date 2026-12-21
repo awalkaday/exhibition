@@ -106,3 +106,25 @@ img { max-width: 100%; }
 @media (min-width: 48rem) { .list-paper { grid-template-columns: 20rem 1fr; } }
 .list li ul.list-names { display: block; margin: 0.5rem 0 0; padding: 0; }
 .list-names li { margin: 0.35rem 0; color: #ccc; }
+
+/* Ours: the room in still pictures (src/still/). */
+.still { position: absolute; inset: 0; overflow: clip; touch-action: none; user-select: none; cursor: grab; background: #45433f; }
+/* Shows through the hairline where two sides meet: close to the walls, whatever the light. */
+.still-day { background: #a5a29c; }
+.still:active { cursor: grabbing; }
+.still-cube { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.still-cube > * { position: absolute; margin: 0; padding: 0; }
+/* Exactly the size of the cube: sides that overlap by even a pixel make Chromium drop whole walls. */
+.still-side { left: -512px; top: -512px; width: 1024px; height: 1024px; max-width: none; pointer-events: none; backface-visibility: hidden; }
+.still-spot, .still-thing { border: 0; background: none; cursor: pointer; }
+.still-spot { border-radius: 50%; border: 12px solid rgba(255, 255, 255, 0.55); }
+.still-spot:hover, .still-spot:focus-visible { border-color: #fff; background: rgba(255, 255, 255, 0.25); }
+.still-thing:hover, .still-thing:focus-visible { outline: 5px solid rgba(255, 255, 255, 0.8); }
+.still-thing img { display: block; width: 100%; height: 100%; filter: brightness(0.92); }
+.still-view { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 1rem 1rem 8.5rem; box-sizing: border-box; background: rgba(10, 10, 10, 0.82); }
+.still-view img, .still-view video { max-width: 100%; max-height: 100%; object-fit: contain; }
+.still-note { position: absolute; z-index: 2; left: 1rem; top: 3.75rem; max-width: min(21rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 0.6rem 0.9rem; background: rgba(17, 17, 17, 0.88); border-radius: 8px; color: #ddd; font-size: 0.85rem; line-height: 1.5; }
+.still-note p { margin: 0.25rem 0; }
+.still-note ol { margin: 0.5rem 0; padding-left: 1.25rem; }
+.still-note .link-button { color: #9ecbff; }
+.still-note .still-reason { color: #999; font-size: 0.75rem; overflow-wrap: anywhere; }
