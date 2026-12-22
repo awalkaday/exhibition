@@ -10,6 +10,25 @@ It is a [Cloudflare Worker](https://developers.cloudflare.com/workers/) with one
 [Durable Object](https://developers.cloudflare.com/durable-objects/) holding every name in
 its own small SQLite database. It runs on Cloudflare's free plan.
 
+## For the keeper, day to day
+
+Open **https://names.awalkaday.art/keeper** (on a phone too) and enter the keeper's token.
+It lists every name, newest first, and reloads itself every 30 seconds.
+
+| You want to… | Do this |
+|---|---|
+| Remove a published name | **Hide** beside it. It leaves the room within a minute, and the next hourly copy drops it from the repository (git history keeps what was already copied). |
+| Publish a name that is waiting | **Show** beside it. **Hide** dismisses it without publishing. |
+| Read every new name before it appears | **New names: Wait for me**. Back to **Appear at once** when you are ready. |
+| Stop naming altogether | **New names: Closed**. Visitors are told naming is closed. |
+| Answer someone who asks for their name to be removed | Find it by its words or photograph number, then **Hide**. |
+
+Why a name is waiting, on its yellow tag: *has a web address*, *has a listed word*
+(from `HOLD_WORDS`), *many names at once* (over 300 in an hour) or *you asked to read
+first*. "withdrawn" means the visitor took it back themselves; it is gone for good.
+"sender" is a short fingerprint of the connection: the same one on many names means
+the same person or the same shared wifi.
+
 ## What it does
 
 | | |

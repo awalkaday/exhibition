@@ -24,8 +24,9 @@ Then run `npm run build:gallery` and commit what it writes in `public/data/`.
 `"name"` and who gave it: `"by": "visitor"` or `"by": "claude"`. For a visitor's
 name, `"how"` says how it found its photograph: `"clue"` (they wrote down which one)
 or `"words"` (matched by what the photograph says); leave it out when they chose it
-themselves. Visitors suggest names at the projection or in the list; the form opens an email or a
-GitHub issue, and nothing is stored by the site.
+themselves. Names given online are not added here: visitors give them at the projection or in
+the list, the names service (`../names/`) publishes them at once, and the room reads them
+live (`src/lib/names.ts`). Every hour they are copied into `public/data/names.json`.
 
 **What hung on the walls** is under `hangings`: `what` says what a paper was,
 `transcript` gives a label's words as printed, and `names` what visitors wrote on a
