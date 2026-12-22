@@ -20,6 +20,12 @@ The project: **https://exhibition.awalkaday.art**
 
 Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run Network's agenda says it opens. Before posting on the 24th, count the marks without a name on [the list](https://exhibition.awalkaday.art/simulation-2/list/) and change 97 if needed.
 
+## Published
+
+| Date | Where | What |
+|---|---|---|
+| 22 December 2026 | Instagram, [@walk.day](https://www.instagram.com/walk.day) | [The teaser](teaser-story.jpg), as a story with a countdown to 24 December, 12:00. Kept in the highlight "Exhibition" on the profile ([the story](https://www.instagram.com/stories/walk.day/4057908284087277115/), while it lasts) |
+
 ## Teaser, 22 December
 
 A story, so that the four images appear together for the first time on the 24th. The words are in the picture: [teaser-story.jpg](teaser-story.jpg).
