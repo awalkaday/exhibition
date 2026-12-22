@@ -55,8 +55,16 @@ STORY = SCENE.format(w=1080, h=1920, img=room.as_uri(), at='46% center', shade='
 WEB = SCENE.format(w=1920, h=1080, img=(DOCS / '044.jpg').as_uri(), at='center 46%', shade='linear-gradient(20deg,#000d 8%,#0000 45%)', inside=f'''
 <img src="{LOGOS.as_uri()}" style="position:absolute;left:96px;bottom:90px;width:470px">''')
 
+# Teaser, 22 December: a story, so that the grid keeps its four images for the 24th. The hand alone,
+# with room in the middle for Instagram's countdown sticker.
+TEASER = SCENE.format(w=1080, h=1920, img=(HERE / 'source/hand.jpg').as_uri(), at='center', shade='linear-gradient(#000c 0,#0000 32%,#0000 55%,#000d 85%)', inside=f'''
+<img src="{LOGOS.as_uri()}" style="position:absolute;right:72px;top:230px;width:330px">
+<div style="position:absolute;left:84px;top:262px;font-size:40px;font-weight:500">Time is the material</div>
+<div style="position:absolute;left:84px;right:84px;bottom:300px"><div style="font-size:44px;color:#ddd">2025. A mark, left by a stranger.</div>
+<div style="font-size:112px;font-weight:700;letter-spacing:-.03em;line-height:1.04;margin-top:14px">In two days,<br>give it a name.</div></div>''')
+
 JOBS = [(f'time-is-the-material-{i}.jpg', 1080, 1350, html) for i, html in enumerate(CARDS, 1)]
-JOBS += [('hectolitre-story.jpg', 1080, 1920, STORY), ('hectolitre-web.jpg', 1920, 1080, WEB)]
+JOBS += [('hectolitre-story.jpg', 1080, 1920, STORY), ('hectolitre-web.jpg', 1920, 1080, WEB), ('teaser-story.jpg', 1080, 1920, TEASER)]
 with sync_playwright() as p:
     import os
     browser = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--no-sandbox'])
