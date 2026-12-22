@@ -205,7 +205,7 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
         {mode === 'review'
           ? 'The artist reads names before they appear, for now. '
           : 'Your name appears at once, for everybody. '}
-        It stays with the exhibition, signed as you choose. Please write nothing private.
+        It stays with the exhibition and its public archives, signed as you choose. Please write nothing private.
       </p>
       {trouble && (
         <div className={trouble.calm ? 'gallery-suggest-calm' : 'gallery-suggest-trouble'} role={trouble.calm ? 'status' : 'alert'} id={`suggest-trouble-${slide}`}>

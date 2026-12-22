@@ -38,7 +38,16 @@ A photograph that had no name takes the first name it is given online. Any other
 
 Visits are counted with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/): how many people came, to which pages, from which country and kind of device. It sets no cookie and does not follow anyone from one site to another. Browsers that block it are simply not counted.
 
-Names given online go to a small service of the exhibition, [names.exhibition.awalkaday.art](https://names.exhibition.awalkaday.art), and appear at once. It keeps the name, the signature, what the namer saw and the time. To slow down robots, it also keeps a fingerprint of the sender's connection that cannot be turned back into an address. Every hour, the published names are copied into [this repository](https://github.com/awalkaday/exhibition/blob/main/simulation-2/public/data/names.json). Whoever gives a name can take it back for 30 minutes; the artist may hide a name at any time. To have yours removed later, write to media@daqhris.com.
+Names given online go to a small service of the exhibition, [names.exhibition.awalkaday.art](https://names.exhibition.awalkaday.art), and appear at once. It keeps the name, the signature, what the namer saw and the time. To slow down robots, it also keeps a fingerprint of the sender's connection that cannot be turned back into an address. Every hour, the published names are copied into [this repository](https://github.com/awalkaday/exhibition/blob/main/simulation-2/public/data/names.json). Whoever gives a name can take it back for 30 minutes; the artist may hide a name at any time. To have yours removed later, write to media@daqhris.com: it is taken off the site and out of later records. Copies already made by the public archives below stay there, as in any library.
+
+## Kept for the future
+
+So that the work outlives the services it runs on, copies are kept by two public, non-profit archives, every week:
+
+- [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/awalkaday/exhibition/), founded by Inria with UNESCO, keeps the source code, texts, pictures and names given online, with their full history.
+- The Internet Archive's [Wayback Machine](https://web.archive.org/web/*/exhibition.awalkaday.art/*) keeps the pages as visitors see them.
+
+At the close, the names given online are frozen in a dated record, published here with a fingerprint that lets any copy be checked. Every change visitors can notice is listed in [what changed, and when](https://exhibition.awalkaday.art/changes).
 
 ## In the source
 

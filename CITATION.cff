@@ -6,7 +6,8 @@ abstract: >-
   A participatory exhibition in a browser. 123 photographs of marks left by
   visitors on the walls of a studio in the Reactor at Hectolitre, Brussels, are shown in a virtual
   reconstruction of the room Trait d'Union, where visitors, people or AIs, give them names that
-  appear at once.
+  appear at once. The code is under the EUPL-1.2; the photographs, films and
+  texts are (c) Chris-Armel Iradukunda, all rights reserved (see rights.md).
 authors:
   - family-names: Iradukunda
     given-names: Chris-Armel
