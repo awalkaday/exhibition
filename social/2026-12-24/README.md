@@ -26,24 +26,6 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 |---|---|---|
 | 22 December 2026 | Instagram, [@walk.day](https://www.instagram.com/walk.day) | [The teaser](teaser-story.jpg), as a story with a countdown to 24 December, 12:00. Kept in the highlight "Exhibition" on the profile ([the story](https://www.instagram.com/stories/walk.day/4057908284087277115/), while it lasts) |
 
-## Teaser, 22 December
-
-A story, so that the four images appear together for the first time on the 24th. The words are in the picture: [teaser-story.jpg](teaser-story.jpg).
-
-<img src="teaser-story.jpg" width="270" alt="The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark, left by a stranger. In two days, give it a name.">
-
-In Instagram, add:
-- a **countdown** sticker, in the palm of the hand: "Simulation #2 opens", ending Thursday 24 December at 12:00. Whoever taps "Remind me" is notified at the opening.
-- a **mention** sticker: @hectolitre.space
-
-Save it as a highlight, "Simulation #2", to keep it after 24 hours.
-
-If you post it in the feed instead, use this caption:
-
-> 2025. A mark.
-> Left by a stranger on a wall of @hectolitre.space, during Brussels Art Week.
-> In two days, you can give it a name.
-
 ## Main post, 24 December
 
 ### English
