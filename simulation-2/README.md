@@ -143,6 +143,11 @@ npm run typecheck    # tsc --noEmit
 The deploy workflow builds the app on every push to `main`, so the build itself is
 not kept in git.
 
+## Keeping it
+
+How the work is archived, and what to do at the close on 31 January 2027:
+[PRESERVATION.md](../PRESERVATION.md).
+
 ## Credits and licences
 
 By Chris-Armel Iradukunda (daqhris) and Claude, an AI system by Anthropic: see

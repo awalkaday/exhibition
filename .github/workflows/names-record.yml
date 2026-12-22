@@ -1,0 +1,76 @@
+# .github/workflows/names-record.yml
+#
+# Freezes the names given online into a dated record that never changes afterwards:
+# records/names-<date>-<label>.json, with its SHA-256 fingerprint beside it, published
+# at https://exhibition.awalkaday.art/records/ and archived with the repository.
+#
+# Run it by hand from the Actions tab ("Run workflow"): at the close of the exhibition,
+# on 31 January 2027, and whenever a moment is worth keeping. It does not close the
+# naming itself: that is done on the keeper's page. See PRESERVATION.md.
+
+name: Record of the names
+
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: 'One word for this record, e.g. closing'
+        required: true
+        default: closing
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: names
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Freeze the published names
+        env:
+          LABEL: ${{ inputs.label }}
+        run: |
+          label=$(printf '%s' "$LABEL" | tr -c 'A-Za-z0-9-' '-' | tr 'A-Z' 'a-z' | sed 's/^-*//;s/-*$//')
+          [ -n "$label" ] || label=record
+          if ! curl -fsS --retry 3 --max-time 20 https://names.exhibition.awalkaday.art/names -o /tmp/names.json \
+            && ! curl -fsS --retry 3 --max-time 20 https://names.awalkaday.art/names -o /tmp/names.json; then
+            echo "::error::The names service could not be reached; no record made."
+            exit 1
+          fi
+          jq -e '.names | type == "array"' /tmp/names.json > /dev/null
+          mkdir -p records
+          file="records/names-$(date -u +%Y-%m-%d)-${label}.json"
+          if [ -e "$file" ]; then
+            echo "::error::$file already exists. A record is never overwritten: choose another label."
+            exit 1
+          fi
+          jq --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{
+              exhibition: "Simulation #2: Born of many marks, Named by few minds",
+              artist: "Chris-Armel Iradukunda (daqhris)",
+              room: "https://exhibition.awalkaday.art/simulation-2/",
+              recorded: $at,
+              naming: .mode,
+              count: (.names | length),
+              names: (.names | sort_by(.id))
+            }' /tmp/names.json > "$file"
+          (cd records && sha256sum "$(basename "$file")" > "$(basename "$file").sha256")
+          echo "FILE=$file" >> "$GITHUB_ENV"
+          echo "Recorded $(jq .count "$file") names in $file"
+
+      - name: Keep it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add records/
+          git commit -m "Record of the names: $(basename "$FILE")"
+          git push
+          gh workflow run deploy.yml --ref main
+          gh workflow run preserve.yml --ref main
