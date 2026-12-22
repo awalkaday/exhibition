@@ -63,4 +63,4 @@ defaults:
 
 # Drafts and images for social networks, and the names service (a Cloudflare Worker,
 # see names/README.md): for GitHub, not pages of the site.
-exclude: [social, names]
+exclude: [social, names, PRESERVATION.md]

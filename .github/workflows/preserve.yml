@@ -1,0 +1,59 @@
+# .github/workflows/preserve.yml
+#
+# Keeps copies of the exhibition outside GitHub and Cloudflare, so that it outlives both.
+#
+# - Software Heritage (archive.softwareheritage.org) archives the whole repository:
+#   code, texts, pictures and the names copied into it, with its full history.
+# - The Internet Archive's Wayback Machine (web.archive.org) keeps each public page
+#   as visitors saw it, and the list of names as the service gave it.
+#
+# Every Monday, and by hand from the Actions tab ("Run workflow"). Neither archive needs
+# an account or a key. A refusal (both limit how often they are asked) only gives a
+# warning: next week tries again. See PRESERVATION.md.
+
+name: Preserve
+
+on:
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  software-heritage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Software Heritage to archive the repository
+        run: |
+          repo="https://github.com/${GITHUB_REPOSITORY}/"
+          if out=$(curl -fsS --retry 3 --max-time 60 -X POST \
+              "https://archive.softwareheritage.org/api/1/origin/save/git/url/${repo}"); then
+            echo "$out" | jq '{save_request_status, save_task_status, request_date}'
+            echo "Archive: https://archive.softwareheritage.org/browse/origin/?origin_url=${repo}"
+          else
+            echo "::warning::Software Heritage did not accept the request this time."
+          fi
+
+  wayback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ask the Wayback Machine to keep each public page
+        run: |
+          # Every page in the sitemap, then the names as the service gives them.
+          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g')
+          urls="$urls https://names.exhibition.awalkaday.art/names https://names.exhibition.awalkaday.art/"
+          kept=0; missed=0
+          for u in $urls; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 120 "https://web.archive.org/save/$u" || echo 000)
+            case "$code" in
+              2*|3*) kept=$((kept+1)); echo "kept    $u" ;;
+              *)     missed=$((missed+1)); echo "::warning::not kept this time ($code): $u" ;;
+            esac
+            sleep 20   # the Wayback Machine asks for a pause between requests
+          done
+          echo "$kept kept, $missed to try again next week."
+          echo "Copies: https://web.archive.org/web/*/exhibition.awalkaday.art/*"

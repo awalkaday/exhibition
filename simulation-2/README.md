@@ -80,9 +80,9 @@ photographs with the 65 x 98 cm flip-chart sheets as the yardstick.
   archive exists to leave to).
 - **`src/gallery/types.ts`** — the data shape the engine renders from. Matches the
   vendored engine's original shape field-for-field (so it still compiles) plus
-  what this year adds: a `Naming` record with a kiosk-stamped timestamp, credit,
-  and optional description, a `namingWindow` gate, and forward-compatible
-  `tokenId`/`contract`/`chain` fields for the white cube port later.
+  what this year adds: who gave a name and how (`by`, `how`), the names given online
+  (`OnlineName`), and forward-compatible `tokenId`/`contract`/`chain` fields, unused
+  for now. `Naming` and `namingWindow` are kept from a first plan and not used.
 - **`src/gallery/floorplan.ts`** — ours, not vendored (named to avoid colliding
   with the engine's own `geometry.ts`, which does something else — mesh
   building). Turns a room's floor polygon into wall segments, with an open,
@@ -111,6 +111,15 @@ photographs with the 65 x 98 cm flip-chart sheets as the yardstick.
 - **`src/gallery/ViewCard.tsx`, `src/pages/ListPage.tsx`** — ours: the card in front
   of a sheet or the projection, and the list version. Both use the naming form in
   `src/gallery/Suggest.tsx`.
+- **`src/lib/names.ts`** — ours: the names given online. Reads them from the names
+  service when a page opens, every minute after and when the tab comes back; falls back
+  on `public/data/names.json`; merges them with the show's own names, so that a name
+  given online never replaces another.
+- **`../names/`** — ours: the names service at names.exhibition.awalkaday.art, a
+  Cloudflare Worker that receives and publishes the names, and the keeper's page.
+  Its own [README](../names/README.md) says how to run, test and look after it.
+- **Visits** are counted by Cloudflare Web Analytics, a script in `index.html` and in the
+  site's layout. It sets no cookie; see [credits.md](../credits.md).
 
 Small changes to vendored files are described at the top of each file.
 
@@ -133,6 +142,11 @@ npm run typecheck    # tsc --noEmit
 
 The deploy workflow builds the app on every push to `main`, so the build itself is
 not kept in git.
+
+## Keeping it
+
+How the work is archived, and what to do at the close on 31 January 2027:
+[PRESERVATION.md](../PRESERVATION.md).
 
 ## Credits and licences
 
