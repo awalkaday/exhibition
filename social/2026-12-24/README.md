@@ -14,13 +14,25 @@ The project: **https://exhibition.awalkaday.art**
 
 | Day | Post |
 |---|---|
-| Tuesday 22 December | Image 1, with the teaser |
+| Tuesday 22 December | [The teaser](teaser-story.jpg), as a story with a countdown sticker, not on the grid |
 | Thursday 24 December | Images 1 to 4, with the main post; the same evening, image 3 as a story with a link sticker to the space |
 | Early January 2027 | The first names people have sent |
 
-Before posting on the 24th, count the marks without a name on [the list](https://exhibition.awalkaday.art/simulation-2/list/) and change 97 if needed.
+Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run Network's agenda says it opens. Before posting on the 24th, count the marks without a name on [the list](https://exhibition.awalkaday.art/simulation-2/list/) and change 97 if needed.
 
 ## Teaser, 22 December
+
+A story, so that the four images appear together for the first time on the 24th. The words are in the picture: [teaser-story.jpg](teaser-story.jpg).
+
+<img src="teaser-story.jpg" width="270" alt="The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark, left by a stranger. In two days, give it a name.">
+
+In Instagram, add:
+- a **countdown** sticker, in the palm of the hand: "Simulation #2 opens", ending Thursday 24 December at 12:00. Whoever taps "Remind me" is notified at the opening.
+- a **mention** sticker: @hectolitre.space
+
+Save it as a highlight, "Simulation #2", to keep it after 24 hours.
+
+If you post it in the feed instead, use this caption:
 
 > 2025. A mark.
 > Left by a stranger on a wall of @hectolitre.space, during Brussels Art Week.
@@ -79,6 +91,8 @@ Before posting on the 24th, count the marks without a name on [the list](https:/
 - **Email and messages:** the full address shows a preview card by itself.
 
 ## Descriptions of the images, for screen readers
+
+- **Teaser:** The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark, left by a stranger. In two days, give it a name.
 
 1. The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark.
 2. Chalk words, Be patient and breath, projected in a dark room. Text: Time is the material. 2026. A light.
