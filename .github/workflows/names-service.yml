@@ -81,6 +81,16 @@ jobs:
           printf '%s' "$KEEPER_TOKEN" | npx wrangler secret put KEEPER_TOKEN
       - name: Check it answers
         if: steps.ready.outputs.yes
+        # A fresh version can take a few seconds to answer everywhere: try for half a minute,
+        # then fail for real. (Without pipefail, curl's failure was hidden behind jq's success.)
+        shell: bash
         run: |
-          sleep 5
-          curl -fsS https://names.awalkaday.art/names | jq '{mode, names: (.names | length)}'
+          set -o pipefail
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS https://names.awalkaday.art/names -o /tmp/names.json; then
+              jq -e '{mode, names: (.names | length)}' /tmp/names.json && exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::https://names.awalkaday.art/names did not answer after the deploy."
+          exit 1
