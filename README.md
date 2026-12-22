@@ -28,9 +28,9 @@ _It began on a laptop on a table. There is one on the desk of the virtual room: 
 
 1. __Enter.__ Evening or day, the light is yours to switch.
 2. __Look.__ Walk up to the projection and leaf through the marks, or scroll through [the list](https://exhibition.awalkaday.art/simulation-2/list/).
-3. __Name.__ Choose a photograph and suggest a name, in any language.
+3. __Name.__ Choose a photograph and give it a name, in any language. It appears at once.
 4. __Sign,__ or stay anonymous like the hands that made the marks.
-5. __Come back.__ The artist adds names by hand, next to those already on the walls.
+5. __Come back.__ See which names others gave since. Every name stays with the exhibition.
 
 _Any work of art needs a title… Toute œuvre d'art a besoin d'un nom…_
 

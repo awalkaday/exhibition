@@ -10,7 +10,8 @@ import { CREDITS_URL, RIGHTS_URL, SITE_URL } from '../lib/links'
 import { BASE } from '../lib/base'
 import { Hosts } from '../components/Logos'
 import type { Gallery, Painting, Photo } from '../gallery/types'
-import { nameSource, Suggest } from '../gallery/Suggest'
+import { nameSource, otherNames, Suggest } from '../gallery/Suggest'
+import { useNamed } from '../lib/names'
 
 
 /** A printed label: what it was, its picture, and its words as text. */
@@ -28,37 +29,60 @@ function Paper({ paper: p }: { paper: Painting }) {
 }
 
 /** One photograph of a mark, with its name or a way to give it one. */
-function Mark({ gallery, photo: p, at }: { gallery: Gallery; photo: Photo; at: number }) {
-  const [naming, setNaming] = useState(false)
+function Mark({ gallery, photo: p, at, naming, onName, onClose, onNext }: {
+  gallery: Gallery; photo: Photo; at: number; naming: boolean
+  onName: () => void; onClose: () => void; onNext?: () => void
+}) {
   const button = useRef<HTMLButtonElement>(null)
-  const close = () => { setNaming(false); requestAnimationFrame(() => button.current?.focus()) }
+  const item = useRef<HTMLLIElement>(null)
+  const opened = useRef(false)
+  useEffect(() => {
+    if (naming) item.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    // Back to the button the form came from, so that a keyboard does not lose its place.
+    else if (opened.current) requestAnimationFrame(() => button.current?.focus())
+    opened.current = naming
+  }, [naming])
+  const others = otherNames(p)
   return (
-    <li>
+    <li ref={item} id={`photo-${at + 1}`}>
       <a href={`${BASE}${p.photo}`}>
         <img src={`${BASE}${p.thumb}`} alt={p.alt ?? `Photograph ${at + 1}: marks left by visitors on a wall`} width="640" height="640" loading="lazy" />
       </a>
       <p><strong>{p.name ?? gallery.untitled}</strong>, {at + 1}</p>
       {p.name && <p>{nameSource(p)}</p>}
+      {p.by === 'online' && p.note && <p className="list-note">“{p.note}”</p>}
+      {others && <p className="list-also">{others}</p>}
       {p.alt && <p>{p.alt}</p>}
-      {gallery.suggest && (naming
-        ? <Suggest gallery={gallery} photo={p} slide={at} onClose={close} />
-        : <button ref={button} className="link-button" onClick={() => setNaming(true)} aria-label={`Suggest ${p.name ? 'another' : 'a'} name for photograph ${at + 1}`}>
-            Suggest {p.name ? 'another' : 'a'} name
-          </button>)}
+      {naming
+        ? <Suggest gallery={gallery} photo={p} slide={at} onClose={onClose} onNext={onNext} />
+        : <button ref={button} className="link-button" onClick={onName} aria-label={`Give ${p.name ? 'another' : 'a'} name to photograph ${at + 1}`}>
+            Give {p.name ? 'another' : 'a'} name
+          </button>}
     </li>
   )
 }
 
 export default function ListPage() {
-  const [gallery, setGallery] = useState<Gallery | null>(peekGallery)
+  const [show, setShow] = useState<Gallery | null>(peekGallery)
+  const gallery = useNamed(show)
   const [failed, setFailed] = useState(false)
   const [unnamedOnly, setUnnamedOnly] = useState(false)
-  useEffect(() => { loadGallery().then(setGallery, () => setFailed(true)) }, [])
+  const [naming, setNaming] = useState<number | null>(null)
+  useEffect(() => { loadGallery().then(setShow, () => setFailed(true)) }, [])
 
   if (failed) return <main className="list"><p>The list could not be loaded. Please reload the page.</p></main>
   if (!gallery) return <main className="list"><p>Loading…</p></main>
   const photos = gallery.photos ?? []
   const named = photos.filter((p) => p.name).length
+  const online = photos.filter((p) => p.by === 'online').length
+  /** Back from the names service after a plain form, without JavaScript. */
+  const back = import.meta.env.SSR ? null : new URLSearchParams(location.search)
+  /** The next photograph without a name after this one, going round. */
+  const nextOpen = (from: number) => {
+    const after = photos.findIndex((p, i) => i > from && !p.name)
+    const found = after >= 0 ? after : photos.findIndex((p, i) => i !== from && !p.name)
+    return found >= 0 ? found : null
+  }
   const papers = gallery.paintings.filter((p) => p.transcript)
   const time = gallery.about?.find((a) => a.heading === 'Time is the material')
   const sheets = gallery.paintings.filter((p) => p.kind === 'sheet')
@@ -116,10 +140,20 @@ export default function ListPage() {
       )}
 
       <h2>The {photos.length} photographs, in slideshow order</h2>
-      <p>{named} have a name so far. The other {photos.length - named} are waiting for yours, here or at the projection in the 3D room.</p>
+      <p>{named} have a name so far{online ? `, ${online === 1 ? 'one' : online} of them given online` : ''}. The other {photos.length - named} are waiting for yours, here or at the projection in the 3D room.</p>
+      {back?.has('named') && <p role="status" className="gallery-suggest-done">Thank you: your name is there. It may take a minute to show on every page.</p>}
+      {back?.has('naming') && <p role="alert" className="gallery-suggest-trouble">The name did not arrive: {back.get('naming') === 'busy' ? 'many names came from you in a short time; please wait a little.' : back.get('naming') === 'closed' ? 'naming is closed for now.' : 'please write a name, and try again.'}</p>}
       <label className="list-filter"><input type="checkbox" checked={unnamedOnly} onChange={(e) => setUnnamedOnly(e.target.checked)} /> Show only photographs without a name</label>
       <ul>
-        {photos.map((p, i) => (unnamedOnly && p.name ? null : <Mark key={p.photo} gallery={gallery} photo={p} at={i} />))}
+        {photos.map((p, i) => {
+          // A photograph just named stays in view, with its thanks, even when only those without a name are shown.
+          if (unnamedOnly && p.name && naming !== i) return null
+          const next = nextOpen(i)
+          return (
+            <Mark key={p.photo} gallery={gallery} photo={p} at={i} naming={naming === i}
+              onName={() => setNaming(i)} onClose={() => setNaming(null)} onNext={next === null ? undefined : () => setNaming(next)} />
+          )
+        })}
       </ul>
       <p><Link to="/documentation/">Photographs of the installation</Link></p>
       <p><a href={CREDITS_URL}>Credits: who made what</a></p>

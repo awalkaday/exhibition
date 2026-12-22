@@ -61,5 +61,6 @@ defaults:
 # already replaced it with the built output, which Jekyll is meant to copy
 # through as an ordinary static folder into _site/simulation-2/.
 
-# Drafts and images for social networks: for GitHub, not pages of the site.
-exclude: [social]
+# Drafts and images for social networks, and the names service (a Cloudflare Worker,
+# see names/README.md): for GitHub, not pages of the site.
+exclude: [social, names]

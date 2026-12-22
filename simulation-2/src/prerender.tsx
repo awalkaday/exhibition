@@ -6,12 +6,17 @@
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { provideGallery } from './lib/data'
-import type { Gallery } from './gallery/types'
+import { provideNames, withNames } from './lib/names'
+import type { Gallery, OnlineName } from './gallery/types'
 import ListPage from './pages/ListPage'
 import DocumentationPage from './pages/DocumentationPage'
 
 const PAGES = { 'list/': ListPage, 'documentation/': DocumentationPage }
 
+/** The show with the names given online so far, for the structured data. */
+export const named = (gallery: Gallery, names: OnlineName[]) => { provideNames(names); return withNames(gallery, names) }
+
+/** `gallery` without the names given online: they come from provideNames, as in the browser. */
 export function render(path: keyof typeof PAGES, gallery: Gallery): string {
   provideGallery(gallery)
   const Page = PAGES[path]

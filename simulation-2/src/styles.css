@@ -73,6 +73,18 @@ img { max-width: 100%; }
 .gallery-card-text { display: flex; flex-direction: column; color: #ccc; }
 .gallery-card-text strong { color: #fff; }
 .gallery-card .link-button { color: #9ecbff; text-decoration: none; }
+/* Naming: the photograph stays in sight. Beside it on a wide screen, under it on a phone. */
+.gallery-card-naming { max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
+.gallery-card-naming .gallery-suggest { width: min(24rem, calc(100vw - 3.5rem)); }
+@media (min-width: 52rem) {
+  .gallery-card.gallery-card-naming { left: auto; right: 1.5rem; bottom: auto; top: 50%; transform: translateY(-50%); padding: 1rem 1.1rem; }
+  .still-view:has(~ .gallery-card-naming) { padding: 1rem 29rem 1rem 1.5rem; }
+}
+@media (max-width: 51.99rem) {
+  .gallery-card.gallery-card-naming { max-height: 58dvh; bottom: 0.5rem; }
+  .still-view:has(~ .gallery-card-naming) { padding: 0.75rem 0.75rem calc(58dvh + 1rem); }
+  .gallery-card-naming .gallery-suggest { gap: 0.45rem; }
+}
 :focus-visible { outline: 2px solid #9ecbff; outline-offset: 2px; }
 
 .list { max-width: 70rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; line-height: 1.5; }
@@ -90,6 +102,25 @@ img { max-width: 100%; }
 .gallery-suggest label { display: grid; gap: 0.2rem; color: #ccc; }
 .gallery-suggest input, .gallery-suggest textarea { font: inherit; font-size: 1rem; box-sizing: border-box; width: 100%; padding: 0.45rem 0.6rem; color: #fff; background: #222; border: 1px solid #555; border-radius: 4px; }
 .gallery-suggest p { margin: 0; color: #aaa; }
+.gallery-suggest label > span { display: flex; justify-content: space-between; gap: 0.5rem; }
+.gallery-suggest em { font-style: normal; color: #888; }
+.gallery-suggest-count { color: #888; font-size: 0.85em; font-variant-numeric: tabular-nums; }
+.gallery-suggest input[aria-invalid="true"], .gallery-suggest textarea[aria-invalid="true"] { border-color: #f0a35e; }
+.gallery-suggest input::placeholder { color: #777; }
+.gallery-suggest label.gallery-suggest-check { display: flex; align-items: center; gap: 0.5rem; width: fit-content; cursor: pointer; }
+.gallery-suggest-check input { width: 1.1rem; height: 1.1rem; margin: 0; }
+/* Out of sight for people; only a robot fills it in. */
+.gallery-suggest-honey { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.gallery-suggest .give, .gallery-card .gallery-suggest .give { font: inherit; padding: 0.55rem 1rem; color: #111; background: #eee; border: 1px solid #eee; border-radius: 6px; cursor: pointer; width: auto; height: auto; }
+.gallery-suggest .give:hover { background: #fff; }
+.gallery-suggest .give:disabled { opacity: 0.6; cursor: progress; }
+.gallery-suggest .give:focus-visible, .gallery-suggest .link-button:focus-visible { outline: 2px solid #9ecbff; outline-offset: 2px; }
+.gallery-suggest-trouble, .gallery-suggest .gallery-suggest-trouble p { color: #f6c08a; }
+.gallery-suggest-trouble { display: grid; gap: 0.4rem; }
+p.gallery-suggest-done, .gallery-suggest p.gallery-suggest-done { color: #fff; font-size: 1.05rem; }
+.gallery-suggest-done:focus { outline: none; }
+.list-note { color: #ccc; font-style: italic; }
+.list-also { color: #aaa; font-size: 0.92rem; }
 .gallery-suggest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .gallery-suggest-actions .load-more, .gallery-card .gallery-suggest-actions .load-more { margin: 0; width: auto; height: auto; padding: 0.5rem 0.9rem; }
 @media (max-width: 480px) { .gallery-hud-top { gap: 0.35rem; } .gallery-hud .gallery-rooms-button, .gallery-hud .gallery-room { padding: 0.4rem 0.6rem; margin-left: 0; } }
