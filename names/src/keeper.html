@@ -77,10 +77,10 @@ function draw() {
   $('#names').innerHTML = list.map((n) => `
     <li class="${n.status}">
       <div>
-        <strong>“${esc(n.name)}”</strong> on photograph <a href="https://exhibition.awalkaday.art/simulation-2/list/#photo-${n.number}" target="_blank" rel="noreferrer">${n.number}</a>
+        <strong>“<bdi>${esc(n.name)}</bdi>”</strong> on photograph <a href="https://exhibition.awalkaday.art/simulation-2/list/#photo-${n.number}" target="_blank" rel="noreferrer">${n.number}</a>
         <span class="tag">${n.status === 'shown' ? 'shown' : n.status === 'held' ? 'waiting' + (WHY[n.why] ? ': ' + WHY[n.why] : '') : n.status}</span>
-        <div class="meta">${n.credit ? 'by ' + esc(n.credit) : 'anonymous'}${n.ai ? ' · an AI' : ''} · ${new Date(n.at).toLocaleString()} · sender ${esc(n.sender)} · #${n.id}</div>
-        ${n.note ? `<div>${esc(n.note)}</div>` : ''}
+        <div class="meta">${n.credit ? 'by <bdi>' + esc(n.credit) + '</bdi>' : 'anonymous'}${n.ai ? ' · an AI' : ''} · ${new Date(n.at).toLocaleString()} · sender ${esc(n.sender)} · #${n.id}</div>
+        ${n.note ? `<div dir="auto">${esc(n.note)}</div>` : ''}
       </div>
       <div class="row">${n.status === 'shown'
         ? `<button data-id="${n.id}" data-to="hidden">Hide</button>`
