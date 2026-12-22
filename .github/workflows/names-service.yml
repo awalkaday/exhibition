@@ -1,6 +1,7 @@
 # .github/workflows/names-service.yml
 #
-# Tests the names service (names/) and puts it online at https://names.awalkaday.art,
+# Tests the names service (names/) and puts it online at https://names.exhibition.awalkaday.art
+# (and its first address, https://names.awalkaday.art),
 # each time names/ changes on main. Needs three secrets in Settings > Secrets and
 # variables > Actions: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and
 # NAMES_KEEPER_TOKEN. See names/README.md.
@@ -88,9 +89,14 @@ jobs:
           set -o pipefail
           for i in 1 2 3 4 5 6; do
             if curl -fsS https://names.awalkaday.art/names -o /tmp/names.json; then
-              jq -e '{mode, names: (.names | length)}' /tmp/names.json && exit 0
+              jq -e '{mode, names: (.names | length)}' /tmp/names.json && break
             fi
+            [ "$i" = 6 ] && { echo "::error::https://names.awalkaday.art/names did not answer after the deploy."; exit 1; }
             sleep 5
           done
-          echo "::error::https://names.awalkaday.art/names did not answer after the deploy."
-          exit 1
+          # The exhibition's own address gets its certificate a few minutes after it is first attached.
+          for i in $(seq 24); do
+            curl -fsS https://names.exhibition.awalkaday.art/names -o /dev/null && { echo "names.exhibition.awalkaday.art answers."; exit 0; }
+            sleep 10
+          done
+          echo "::warning::names.exhibition.awalkaday.art does not answer yet (its certificate may still be coming); the site falls back on names.awalkaday.art meanwhile."

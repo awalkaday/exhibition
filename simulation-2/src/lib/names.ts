@@ -11,7 +11,19 @@ import { BASE } from './base'
 import type { Gallery, OnlineName, Photo } from '../gallery/types'
 
 /** The names service. Another one for trying things out: VITE_NAMES_URL=http://localhost:8787 npm run dev */
-export const NAMES_URL = (import.meta.env.VITE_NAMES_URL as string | undefined) ?? 'https://names.awalkaday.art'
+export const NAMES_URL = (import.meta.env.VITE_NAMES_URL as string | undefined) ?? 'https://names.exhibition.awalkaday.art'
+/** Its first address, still answering: tried when the main one cannot be reached. */
+const FALLBACK = import.meta.env.VITE_NAMES_URL ? null : 'https://names.awalkaday.art'
+
+/** Asks the names service; if its address cannot be reached at all, asks the first address. */
+export async function namesFetch(path: string, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(`${NAMES_URL}${path}`, init)
+  } catch (err) {
+    if (!FALLBACK || init?.signal?.aborted) throw err
+    return fetch(`${FALLBACK}${path}`, init)
+  }
+}
 
 type Mode = 'open' | 'review' | 'closed'
 interface State { names: OnlineName[]; mode: Mode; live: boolean }
@@ -37,7 +49,7 @@ const timeout = (ms: number) => {
 let first: Promise<void> | null = null
 /** Asks for the latest names; falls back on the hourly copy when the service is out of reach. */
 export function refresh(): Promise<void> {
-  const live = fetch(`${NAMES_URL}/names`, { signal: timeout(5000), cache: 'no-cache' })
+  const live = namesFetch('/names', { signal: timeout(5000), cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`names: HTTP ${r.status}`))))
     .then((body: { names: OnlineName[]; mode: Mode }) => {
       const ids = new Set(body.names.map((n) => n.id))
@@ -98,7 +110,7 @@ export const canTakeBack = (id?: number) => !import.meta.env.SSR && id !== undef
 export async function takeBack(id: number): Promise<boolean> {
   const key = keys()[id]
   if (!key) return false
-  const res = await fetch(`${NAMES_URL}/names/${id}`, { method: 'DELETE', headers: { 'x-undo': key.undo } }).catch(() => null)
+  const res = await namesFetch(`/names/${id}`, { method: 'DELETE', headers: { 'x-undo': key.undo } }).catch(() => null)
   if (!res?.ok) return false
   const rest = keys(); delete rest[id]
   try { sessionStorage.setItem(KEYS, JSON.stringify(rest)) } catch { /* private window */ }

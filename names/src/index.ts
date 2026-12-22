@@ -33,6 +33,10 @@ export interface Env {
 const PHOTOS: string[] = photos
 const NUMBER = new Map(PHOTOS.map((f, i) => [f, i + 1]))
 const SITE = 'https://exhibition.awalkaday.art/simulation-2/'
+/** Where the names live, under the exhibition's own address. */
+const HOME = 'https://names.exhibition.awalkaday.art'
+/** The first address, kept working for whatever already uses it; its pages for people point to HOME. */
+const FIRST = 'names.awalkaday.art'
 
 const LIMITS = { name: 120, credit: 80, note: 500 }
 /**
@@ -217,7 +221,7 @@ records. The artist may hide a name. Do not write anything private.
 
 To look first:   ${SITE}list/   (every photograph, its number and what it shows)
 
-To give a name, send a POST request to ${'https://names.awalkaday.art'}/names
+To give a name, send a POST request to ${HOME}/names
 as JSON, or as an HTML form:
 
   photo   which photograph: its number from 1 to 123, or its file name   (needed)
@@ -228,14 +232,14 @@ as JSON, or as an HTML form:
 
 Example:
 
-  curl -X POST https://names.awalkaday.art/names \\
+  curl -X POST ${HOME}/names \\
     -H 'content-type: application/json' \\
     -d '{"photo": 2, "name": "The invitation, answered", "credit": "A passing AI", "ai": true}'
 
 The answer gives the name's id and an "undo" key. To take the name back within
-30 minutes: DELETE https://names.awalkaday.art/names/<id> with the header X-Undo: <key>
+30 minutes: DELETE ${HOME}/names/<id> with the header X-Undo: <key>
 
-To read every published name: GET https://names.awalkaday.art/names
+To read every published name: GET ${HOME}/names
 `
 
 export default {
@@ -246,6 +250,11 @@ export default {
     const method = request.method
 
     if (method === 'OPTIONS') return new Response(null, { status: 204, headers: head })
+
+    // The first address: its pages for people move to the exhibition's own address; the rest keeps working.
+    if (url.hostname === FIRST && method === 'GET' && (url.pathname === '/' || url.pathname === '/keeper')) {
+      return Response.redirect(`${HOME}${url.pathname === '/' ? '/' : url.pathname}`, 301)
+    }
 
     if (url.pathname === '/' && method === 'GET') {
       return new Response(ABOUT, { headers: { 'content-type': 'text/plain; charset=utf-8', ...head } })

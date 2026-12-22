@@ -1,6 +1,7 @@
 # .github/workflows/names.yml
 #
-# Every hour, copies the names given online from the names service into
+# Every hour, copies the names given online from the names service
+# (names.exhibition.awalkaday.art, or its first address) into
 # simulation-2/public/data/names.json, so that the repository keeps them: the
 # exhibition's record, and what the pages show if the service cannot be reached.
 # The room itself does not wait for this; it reads new names from the service at once.
@@ -29,7 +30,8 @@ jobs:
       - name: Copy the published names
         id: copy
         run: |
-          if ! curl -fsS --retry 3 --max-time 20 https://names.awalkaday.art/names -o /tmp/names.json; then
+          if ! curl -fsS --retry 3 --max-time 20 https://names.exhibition.awalkaday.art/names -o /tmp/names.json \
+            && ! curl -fsS --retry 3 --max-time 20 https://names.awalkaday.art/names -o /tmp/names.json; then
             echo "::warning::The names service could not be reached; nothing copied this time."
             exit 0
           fi
