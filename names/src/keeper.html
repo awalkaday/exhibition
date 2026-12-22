@@ -82,9 +82,11 @@ function draw() {
         <div class="meta">${n.credit ? 'by ' + esc(n.credit) : 'anonymous'}${n.ai ? ' · an AI' : ''} · ${new Date(n.at).toLocaleString()} · sender ${esc(n.sender)} · #${n.id}</div>
         ${n.note ? `<div>${esc(n.note)}</div>` : ''}
       </div>
-      <div>${n.status === 'shown'
+      <div class="row">${n.status === 'shown'
         ? `<button data-id="${n.id}" data-to="hidden">Hide</button>`
-        : n.status === 'withdrawn' ? '' : `<button data-id="${n.id}" data-to="shown">Show</button>`}</div>
+        : n.status === 'held'
+          ? `<button data-id="${n.id}" data-to="shown">Show</button><button data-id="${n.id}" data-to="hidden">Hide</button>`
+          : n.status === 'hidden' ? `<button data-id="${n.id}" data-to="shown">Show</button>` : ''}</div>
     </li>`).join('') || '<li>No names here yet.</li>'
   say(`${data.names.filter((n) => n.status === 'shown').length} shown · ${waiting} waiting for you`)
 }
