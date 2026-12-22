@@ -16,7 +16,7 @@
 //   /keeper/api/...          the keeper's actions, with the keeper's token
 
 import { DurableObject } from 'cloudflare:workers'
-import show from '../../simulation-2/exhibitions/simulation-2.json'
+import photos from './photos.json'
 import keeperPage from './keeper.html'
 
 export interface Env {
@@ -29,8 +29,8 @@ export interface Env {
   ORIGINS?: string
 }
 
-/** The photographs, by file name, in slideshow order: the only things that can be named. */
-const PHOTOS: string[] = show.slideshow.order
+/** The photographs, by file name, in slideshow order: the only things that can be named. See scripts/photos.mjs. */
+const PHOTOS: string[] = photos
 const NUMBER = new Map(PHOTOS.map((f, i) => [f, i + 1]))
 const SITE = 'https://exhibition.awalkaday.art/simulation-2/'
 

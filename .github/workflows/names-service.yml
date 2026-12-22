@@ -12,7 +12,7 @@ on:
     branches: [main]
     paths: ['names/**', 'simulation-2/exhibitions/simulation-2.json', '.github/workflows/names-service.yml']
   pull_request:
-    paths: ['names/**', '.github/workflows/names-service.yml']
+    paths: ['names/**', 'simulation-2/exhibitions/simulation-2.json', '.github/workflows/names-service.yml']
   workflow_dispatch:
 
 permissions:
