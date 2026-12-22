@@ -1,0 +1,14 @@
+// The names service of Simulation #2: see README.md.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "simulation-2-names",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "names.awalkaday.art", "custom_domain": true }],
+  "workers_dev": false,
+  "durable_objects": { "bindings": [{ "name": "NAMES", "class_name": "Guestbook" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Guestbook"] }],
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "vars": { "ORIGINS": "https://exhibition.awalkaday.art" },
+  "observability": { "enabled": true }
+}

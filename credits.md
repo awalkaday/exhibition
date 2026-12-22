@@ -31,9 +31,12 @@ Each name in the room says how it got there:
 - written by a visitor who noted which photograph was meant;
 - written by a visitor, and matched later by what the photograph says;
 - written by a visitor, and placed by lot until somebody knows better;
-- proposed by Claude.
+- proposed by Claude;
+- given online, from 24 December 2026, by a person or an AI, signed or anonymous.
 
-The site stores nothing about its visitors. A suggestion travels by email or as a public GitHub issue, and the artist adds it by hand.
+A photograph that had no name takes the first name it is given online. Any other name given online is listed with it, so that no name replaces another.
+
+Names given online go to a small service of the exhibition, [names.awalkaday.art](https://names.awalkaday.art), and appear at once. It keeps the name, the signature, what the namer saw and the time. To slow down robots, it also keeps a fingerprint of the sender's connection that cannot be turned back into an address. Every hour, the published names are copied into [this repository](https://github.com/awalkaday/exhibition/blob/main/simulation-2/public/data/names.json). The artist may hide a name. To have yours removed, write to media@daqhris.com.
 
 ## In the source
 

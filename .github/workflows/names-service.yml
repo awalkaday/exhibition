@@ -1,0 +1,73 @@
+# .github/workflows/names-service.yml
+#
+# Tests the names service (names/) and puts it online at https://names.awalkaday.art,
+# each time names/ changes on main. Needs three secrets in Settings > Secrets and
+# variables > Actions: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and
+# NAMES_KEEPER_TOKEN. See names/README.md.
+
+name: Names service
+
+on:
+  push:
+    branches: [main]
+    paths: ['names/**', 'simulation-2/exhibitions/simulation-2.json', '.github/workflows/names-service.yml']
+  pull_request:
+    paths: ['names/**', '.github/workflows/names-service.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: names-service
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: names
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: names/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Try it the way visitors, AIs and robots will
+        run: |
+          printf 'KEEPER_TOKEN=local-keeper-token\nORIGINS=http://localhost:8123\nHOLD_WORDS=forbiddenword\n' > .dev.vars
+          npx wrangler dev --port 8787 --local > wrangler.log 2>&1 &
+          for i in $(seq 60); do curl -fs localhost:8787/ > /dev/null && break; sleep 1; done
+          npm test || { cat wrangler.log; exit 1; }
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: names
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: names/package-lock.json
+      - run: npm ci
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KEEPER_TOKEN: ${{ secrets.NAMES_KEEPER_TOKEN }}
+        run: |
+          npx wrangler deploy
+          printf '%s' "$KEEPER_TOKEN" | npx wrangler secret put KEEPER_TOKEN
+      - name: Check it answers
+        run: |
+          sleep 5
+          curl -fsS https://names.awalkaday.art/names | jq '{mode, names: (.names | length)}'

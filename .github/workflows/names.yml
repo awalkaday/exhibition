@@ -1,0 +1,56 @@
+# .github/workflows/names.yml
+#
+# Every hour, copies the names given online from the names service into
+# simulation-2/public/data/names.json, so that the repository keeps them: the
+# exhibition's record, and what the pages show if the service cannot be reached.
+# The room itself does not wait for this; it reads new names from the service at once.
+
+name: Names given online
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: names
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the published names
+        id: copy
+        run: |
+          if ! curl -fsS --retry 3 --max-time 20 https://names.awalkaday.art/names -o /tmp/names.json; then
+            echo "::warning::The names service could not be reached; nothing copied this time."
+            exit 0
+          fi
+          # Only what the room shows, in a stable order, so an unchanged list changes nothing in git.
+          jq -e '.names | type == "array"' /tmp/names.json > /dev/null
+          jq '{names: (.names | sort_by(.id))}' /tmp/names.json > simulation-2/public/data/names.json
+          if git diff --quiet -- simulation-2/public/data/names.json; then
+            echo "No new names."
+          else
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Keep them
+        if: steps.copy.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(jq '.names | length' simulation-2/public/data/names.json)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add simulation-2/public/data/names.json
+          git commit -m "Names given online: $count, as of $(date -u '+%d %B %Y, %H:%M') UTC"
+          git push
+          gh workflow run deploy.yml --ref main

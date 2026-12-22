@@ -22,6 +22,9 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Also started by names.yml, after it copies the names given online: a push made
+  # by a workflow does not start other workflows by itself.
+  workflow_dispatch:
 
 permissions:
   contents: read

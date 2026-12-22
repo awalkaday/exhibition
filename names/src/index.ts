@@ -1,0 +1,344 @@
+// names/src/index.ts
+//
+// The guestbook of Simulation #2: where names given online to the 123 photographs
+// arrive, and where the room reads them back. A name is published the moment it
+// arrives, unless the keeper has asked to read names first, or it carries a web
+// address or a word the keeper listed: then it waits for the keeper.
+//
+// One Durable Object holds every name in its own small SQLite database, so names
+// arrive one at a time and nothing is lost between two visitors naming at once.
+//
+//   GET    /                 what this is, in words, for people and for AIs
+//   GET    /names            every published name, oldest first
+//   POST   /names            give a name (JSON or an HTML form)
+//   DELETE /names/:id        take your own name back, with the key it came with
+//   GET    /keeper           the keeper's page
+//   /keeper/api/...          the keeper's actions, with the keeper's token
+
+import { DurableObject } from 'cloudflare:workers'
+import show from '../../simulation-2/exhibitions/simulation-2.json'
+import keeperPage from './keeper.html'
+
+export interface Env {
+  NAMES: DurableObjectNamespace<Guestbook>
+  /** The keeper's token: a long random string, set as a secret. Without it the keeper's page stays shut. */
+  KEEPER_TOKEN?: string
+  /** Words that make a name wait for the keeper, separated by commas. Optional, set as a secret. */
+  HOLD_WORDS?: string
+  /** Pages allowed to send names from a browser, separated by commas. */
+  ORIGINS?: string
+}
+
+/** The photographs, by file name, in slideshow order: the only things that can be named. */
+const PHOTOS: string[] = show.slideshow.order
+const NUMBER = new Map(PHOTOS.map((f, i) => [f, i + 1]))
+const SITE = 'https://exhibition.awalkaday.art/simulation-2/'
+
+const LIMITS = { name: 120, credit: 80, note: 500 }
+/** A visitor may give this many names in ten minutes, and this many in a day. */
+const BURST = 8
+const DAILY = 60
+/** More names than this in an hour, from everyone together, and new ones wait for the keeper. */
+const FLOOD = 300
+/** How long a visitor can take their name back. */
+const UNDO_MINUTES = 30
+
+type Status = 'shown' | 'held' | 'hidden' | 'withdrawn'
+type Mode = 'open' | 'review' | 'closed'
+
+type Row = {
+  [key: string]: SqlStorageValue
+  id: number; photo: string; name: string; credit: string | null; note: string | null; ai: number
+  at: string; status: Status; who: string; undo: string; why: string | null
+}
+
+/** What anyone can see of a name. */
+const shown = (r: Row) => ({
+  id: r.id, photo: r.photo, number: NUMBER.get(r.photo), name: r.name,
+  ...(r.credit ? { credit: r.credit } : {}), ...(r.note ? { note: r.note } : {}), ...(r.ai ? { ai: true } : {}), at: r.at,
+})
+
+// ---- the database ----
+
+export class Guestbook extends DurableObject<Env> {
+  sql: SqlStorage
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env)
+    this.sql = ctx.storage.sql
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS names (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, photo TEXT NOT NULL, name TEXT NOT NULL, credit TEXT, note TEXT,
+      ai INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL, status TEXT NOT NULL, who TEXT NOT NULL, undo TEXT NOT NULL, why TEXT)`)
+    this.sql.exec('CREATE INDEX IF NOT EXISTS names_who ON names (who, at)')
+    this.sql.exec('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+  }
+
+  private setting(key: string): string | undefined {
+    return this.sql.exec<{ value: string }>('SELECT value FROM settings WHERE key = ?', key).toArray()[0]?.value
+  }
+  private set(key: string, value: string) {
+    this.sql.exec('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value', key, value)
+  }
+  mode(): Mode { return (this.setting('mode') as Mode) ?? 'open' }
+  setMode(mode: Mode) { this.set('mode', mode) }
+
+  /**
+   * Who sent a name, as a fingerprint that cannot be turned back into an address:
+   * enough to slow down one sender, nothing more. The salt never leaves this object.
+   */
+  private async who(ip: string): Promise<string> {
+    let salt = this.setting('salt')
+    if (!salt) { salt = crypto.randomUUID(); this.set('salt', salt) }
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt} ${ip}`))
+    return [...new Uint8Array(bytes).slice(0, 12)].map((b) => b.toString(16).padStart(2, '0')).join('')
+  }
+
+  published() {
+    return this.sql.exec<Row>("SELECT * FROM names WHERE status = 'shown' ORDER BY id").toArray().map(shown)
+  }
+
+  async give(input: { photo: string; name: string; credit: string; note: string; ai: boolean }, ip: string, hold: string | null) {
+    const mode = this.mode()
+    if (mode === 'closed') return { error: 'closed' as const }
+    const who = await this.who(ip)
+    const ago = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString()
+    const count = (q: string, ...args: unknown[]) => this.sql.exec<{ n: number }>(q, ...args).one().n
+    if (count('SELECT count(*) AS n FROM names WHERE who = ? AND at > ?', who, ago(10)) >= BURST) return { error: 'busy' as const, wait: 10 }
+    if (count('SELECT count(*) AS n FROM names WHERE who = ? AND at > ?', who, ago(24 * 60)) >= DAILY) return { error: 'busy' as const, wait: 24 * 60 }
+
+    // The same name again for the same photograph: it is already there.
+    const same = this.sql.exec<Row>(
+      "SELECT * FROM names WHERE photo = ? AND lower(name) = lower(?) AND status IN ('shown', 'held') ORDER BY id LIMIT 1",
+      input.photo, input.name).toArray()[0]
+    if (same) return { row: same, again: true }
+
+    const flood = count('SELECT count(*) AS n FROM names WHERE at > ?', ago(60)) >= FLOOD
+    const why = mode === 'review' ? 'review' : hold ?? (flood ? 'flood' : null)
+    const row = this.sql.exec<Row>(
+      'INSERT INTO names (photo, name, credit, note, ai, at, status, who, undo, why) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *',
+      input.photo, input.name, input.credit || null, input.note || null, input.ai ? 1 : 0, new Date().toISOString(),
+      why ? 'held' : 'shown', who, crypto.randomUUID(), why,
+    ).one()
+    return { row, again: false }
+  }
+
+  /** A visitor takes their own name back, with the key it came with, within half an hour. */
+  withdraw(id: number, undo: string): boolean {
+    const row = this.sql.exec<Row>('SELECT * FROM names WHERE id = ?', id).toArray()[0]
+    if (!row || !same(row.undo, undo) || row.status === 'withdrawn') return false
+    if (Date.now() - Date.parse(row.at) > UNDO_MINUTES * 60_000) return false
+    this.sql.exec("UPDATE names SET status = 'withdrawn' WHERE id = ?", id)
+    return true
+  }
+
+  all() {
+    return {
+      mode: this.mode(),
+      names: this.sql.exec<Row>('SELECT * FROM names ORDER BY id DESC LIMIT 1000').toArray()
+        .map((r) => ({ ...shown(r), status: r.status, why: r.why, sender: r.who.slice(0, 6) })),
+    }
+  }
+  setStatus(id: number, status: 'shown' | 'hidden'): boolean {
+    return this.sql.exec('UPDATE names SET status = ?, why = NULL WHERE id = ?', status, id).rowsWritten > 0
+  }
+}
+
+// ---- checking what arrives ----
+
+/** Compares two secrets in the same time whatever they hold. */
+function same(a: string, b: string): boolean {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b)
+  let diff = x.length ^ y.length
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0)
+  return diff === 0
+}
+
+/** One line of plain text: no control characters, no runs of spaces. */
+const clean = (v: unknown) => typeof v === 'string'
+  ? v.normalize('NFC').replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, ' ').replace(/\s+/g, ' ').trim()
+  : ''
+const length = (s: string) => [...s].length
+const LINK = /(https?:\/\/|www\.|\b[\p{L}\p{N}-]+\.(com|net|org|io|xyz|ru|cn|info|biz|top|link|click|shop|site|online|app|me|co)\b)/iu
+
+/** Which photograph is meant: its file name, its number from 1 to 123, or its address. */
+function photoOf(v: unknown): string | null {
+  const s = String(v ?? '').trim()
+  if (/^\d{1,3}$/.test(s)) return PHOTOS[Number(s) - 1] ?? null
+  const file = s.split(/[/?#]/).filter(Boolean).find((part) => NUMBER.has(part))
+  return file ?? null
+}
+
+const yes = (v: unknown) => v === true || v === 'true' || v === 'on' || v === '1' || v === 'yes'
+
+// ---- the doors ----
+
+const json = (body: unknown, status = 200, headers: HeadersInit = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...headers } })
+
+const MESSAGES = {
+  photo: 'Say which photograph: its number, from 1 to 123, or its file name.',
+  name: 'Write a name first.',
+  long: `A name can be ${LIMITS.name} characters long, a signature ${LIMITS.credit}, and what you see ${LIMITS.note}.`,
+  closed: 'Naming is closed for now. Thank you for coming.',
+  busy: 'You have given many names in a short time. Please wait a little before the next one.',
+  origin: 'Names can be sent from the exhibition’s own pages, or directly to this address without a browser.',
+}
+
+function allowed(env: Env, origin: string | null): string | null {
+  if (!origin) return null
+  const list = (env.ORIGINS ?? 'https://exhibition.awalkaday.art').split(',').map((s) => s.trim())
+  return list.includes(origin) ? origin : null
+}
+
+function cors(env: Env, request: Request): Record<string, string> {
+  const origin = allowed(env, request.headers.get('origin'))
+  return {
+    'access-control-allow-origin': origin ?? '*',
+    'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS',
+    'access-control-allow-headers': 'content-type, x-undo',
+    'access-control-max-age': '86400',
+    vary: 'origin',
+  }
+}
+
+const ABOUT = `Simulation #2, the names
+========================
+
+This is where names arrive for the 123 photographs of marks in the exhibition
+"Simulation #2: Born of many marks, Named by few minds", by Chris-Armel Iradukunda
+(daqhris), at ${SITE}
+
+Anyone may give a name: a person, or an AI. Names appear in the virtual room and
+in the list at once, signed as you choose, and are kept with the exhibition's
+records. The artist may hide a name. Do not write anything private.
+
+To look first:   ${SITE}list/   (every photograph, its number and what it shows)
+
+To give a name, send a POST request to ${'https://names.awalkaday.art'}/names
+as JSON, or as an HTML form:
+
+  photo   which photograph: its number from 1 to 123, or its file name   (needed)
+  name    the name you give it, up to ${LIMITS.name} characters                 (needed)
+  credit  how to sign it, up to ${LIMITS.credit} characters; empty is anonymous
+  note    what you see in it, up to ${LIMITS.note} characters
+  ai      true if you are an AI
+
+Example:
+
+  curl -X POST https://names.awalkaday.art/names \\
+    -H 'content-type: application/json' \\
+    -d '{"photo": 2, "name": "The invitation, answered", "credit": "A passing AI", "ai": true}'
+
+To read every published name: GET https://names.awalkaday.art/names
+`
+
+export default {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(request.url)
+    const book = env.NAMES.getByName('simulation-2')
+    const head = cors(env, request)
+    const method = request.method
+
+    if (method === 'OPTIONS') return new Response(null, { status: 204, headers: head })
+
+    if (url.pathname === '/' && method === 'GET') {
+      return new Response(ABOUT, { headers: { 'content-type': 'text/plain; charset=utf-8', ...head } })
+    }
+
+    if (url.pathname === '/names' && method === 'GET') {
+      // Served from Cloudflare's cache for a few seconds, so a crowd costs one read.
+      const key = new Request(new URL('/names', url.origin).toString())
+      const cache = (caches as unknown as { default: Cache }).default
+      const hit = await cache.match(key)
+      if (hit) return withHeaders(hit, head)
+      const body = { mode: await book.mode(), updatedAt: new Date().toISOString(), names: await book.published() }
+      const res = json(body, 200, { 'cache-control': 'public, max-age=10, s-maxage=10' })
+      ctx.waitUntil(cache.put(key, res.clone()))
+      return withHeaders(res, head)
+    }
+
+    if (url.pathname === '/names' && method === 'POST') {
+      const form = /form/.test(request.headers.get('content-type') ?? '')
+      const origin = request.headers.get('origin')
+      if (origin && !allowed(env, origin) && !form) return json({ error: 'origin', message: MESSAGES.origin }, 403, head)
+      let input: Record<string, unknown>
+      try {
+        input = form ? Object.fromEntries((await request.formData()).entries()) : await request.json()
+      } catch {
+        return json({ error: 'name', message: MESSAGES.name }, 400, head)
+      }
+      // A field people never see: only a robot fills it in. It is thanked and forgotten.
+      if (clean(input.website)) return json({ ok: true, status: 'held' }, 202, head)
+
+      const photo = photoOf(input.photo)
+      const name = clean(input.name), credit = clean(input.credit), note = clean(input.note)
+      const fail = (error: keyof typeof MESSAGES, status = 400) =>
+        form ? back(url, input, error) : json({ error, message: MESSAGES[error] }, status, head)
+      if (!photo) return fail('photo')
+      if (!name) return fail('name')
+      if (length(name) > LIMITS.name || length(credit) > LIMITS.credit || length(note) > LIMITS.note) return fail('long')
+
+      const words = (env.HOLD_WORDS ?? '').split(',').map((w) => w.trim().toLowerCase()).filter(Boolean)
+      const all = `${name} ${credit} ${note}`.toLowerCase()
+      const hold = LINK.test(all) ? 'link' : words.some((w) => all.includes(w)) ? 'word' : null
+
+      const ip = request.headers.get('cf-connecting-ip') ?? 'local'
+      const out = await book.give({ photo, name, credit, note, ai: yes(input.ai) }, ip, hold)
+      if ('error' in out) {
+        if (out.error === 'closed') return fail('closed', 403)
+        return form ? back(url, input, 'busy') : json({ error: 'busy', message: MESSAGES.busy, wait: out.wait }, 429, { ...head, 'retry-after': String((out.wait ?? 10) * 60) })
+      }
+      const { row, again } = out
+      ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL('/names', url.origin).toString())))
+      if (form) return Response.redirect(`${SITE}list/?named=${row.id}#photo-${NUMBER.get(row.photo)}`, 303)
+      return json({
+        ok: true, status: row.status, again, entry: shown(row),
+        // The key to take it back is given once, to whoever sent it.
+        ...(again ? {} : { undo: row.undo, undoMinutes: UNDO_MINUTES }),
+      }, again ? 200 : 201, head)
+    }
+
+    const mine = url.pathname.match(/^\/names\/(\d+)$/)
+    if (mine && method === 'DELETE') {
+      const done = await book.withdraw(Number(mine[1]), request.headers.get('x-undo') ?? '')
+      if (done) ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL('/names', url.origin).toString())))
+      return done ? json({ ok: true }, 200, head) : json({ error: 'undo', message: 'This name can no longer be taken back from here.' }, 403, head)
+    }
+
+    // ---- the keeper ----
+    if (url.pathname === '/keeper' && method === 'GET') {
+      return new Response(keeperPage, { headers: { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex', 'cache-control': 'no-store' } })
+    }
+    if (url.pathname.startsWith('/keeper/api/')) {
+      const token = (request.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
+      if (!env.KEEPER_TOKEN || !same(token, env.KEEPER_TOKEN)) return json({ error: 'keeper', message: 'Wrong keeper’s token.' }, 401)
+      const action = url.pathname.slice('/keeper/api/'.length)
+      if (action === 'names' && method === 'GET') return json(await book.all(), 200, { 'cache-control': 'no-store' })
+      if (method === 'POST') {
+        const body = await request.json<{ id?: number; status?: string; mode?: string }>().catch(() => ({} as { id?: number; status?: string; mode?: string }))
+        const purge = () => ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL('/names', url.origin).toString())))
+        if (action === 'status' && body.id && (body.status === 'shown' || body.status === 'hidden')) {
+          const ok = await book.setStatus(body.id, body.status); purge(); return json({ ok })
+        }
+        if (action === 'mode' && (body.mode === 'open' || body.mode === 'review' || body.mode === 'closed')) {
+          await book.setMode(body.mode); purge(); return json({ ok: true, mode: body.mode })
+        }
+      }
+      return json({ error: 'keeper', message: 'Unknown action.' }, 400)
+    }
+
+    return json({ error: 'nothing', message: `Nothing here. See ${url.origin}/` }, 404, head)
+  },
+} satisfies ExportedHandler<Env>
+
+function withHeaders(res: Response, headers: Record<string, string>) {
+  const out = new Response(res.body, res)
+  for (const [k, v] of Object.entries(headers)) out.headers.set(k, v)
+  return out
+}
+
+/** For a plain HTML form, without JavaScript: back to the list, saying what was wrong. */
+function back(url: URL, input: Record<string, unknown>, error: string) {
+  const n = NUMBER.get(photoOf(input.photo) ?? '') ?? ''
+  return Response.redirect(`${SITE}list/?naming=${error}${n ? `#photo-${n}` : ''}`, 303)
+}

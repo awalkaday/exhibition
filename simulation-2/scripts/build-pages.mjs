@@ -16,8 +16,11 @@ const APP = `${HOME}simulation-2/`
 const json = async (p) => JSON.parse(await readFile(join(ROOT, p), 'utf8'))
 
 const pages = await json('exhibitions/pages.json')
-const gallery = await json('public/data/gallery.json')
-const { render } = await import(pathToFileURL(join(ROOT, 'node_modules/.prerender/prerender.js')))
+const show = await json('public/data/gallery.json')
+/** Names given online, as last copied from the names service (see .github/workflows/names.yml). */
+const { names: online } = await json('public/data/names.json')
+const { render, named } = await import(pathToFileURL(join(ROOT, 'node_modules/.prerender/prerender.js')))
+const gallery = named(show, online)
 const shell = await readFile(join(OUT, 'index.html'), 'utf8')
 
 /** The two logos in text characters, shared with the rest of the site. */
@@ -70,7 +73,7 @@ for (const { path, title, description, image, alt } of pages) {
     <meta name="twitter:site" content="@awalkadayart" />
     ${path ? '<meta name="app-root" content="../" />\n    ' : ''}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [artist, ...data[path]] }).replace(/</g, '\\u003c')}</script>`
   let html = shell.replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>`).replace(/<!-- page:.*?-->/, () => head)
-    .replace('<div id="root"></div>', () => `${drawing}    <div id="root">${path ? render(path, gallery) : welcome}</div>`)
+    .replace('<div id="root"></div>', () => `${drawing}    <div id="root">${path ? render(path, show) : welcome}</div>`)
   if (path) html = html.replace(/(src|href)="\.\/assets\//g, '$1="../assets/')
   if (!html.includes(description.slice(0, 20)) || !html.includes('<main')) throw new Error(`build-pages: ${path || 'index'} is incomplete`)
   await mkdir(join(OUT, path), { recursive: true })

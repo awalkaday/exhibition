@@ -1,0 +1,161 @@
+// names/test.mjs
+//
+// Tries the names service the way visitors, AIs and robots will. Run it against
+// `npm run dev` (http://localhost:8787, with the .dev.vars of README.md), or against
+// another copy: BASE=https://… KEEPER=… node test.mjs. It writes names, so never
+// run it against the real service while the exhibition is open.
+
+import assert from 'node:assert/strict'
+
+const BASE = process.env.BASE ?? 'http://localhost:8787'
+const KEEPER = process.env.KEEPER ?? 'local-keeper-token'
+const SITE = 'http://localhost:8123'
+let ip = 0
+/** Each test speaks as a new visitor, so the limit on one sender does not get in the way. */
+const visitor = () => `203.0.113.${++ip}`
+
+const post = (body, { from = visitor(), origin = SITE, type = 'json' } = {}) => fetch(`${BASE}/names`, {
+  method: 'POST', redirect: 'manual',
+  headers: { 'cf-connecting-ip': from, ...(origin ? { origin } : {}), 'content-type': type === 'json' ? 'application/json' : 'application/x-www-form-urlencoded' },
+  body: type === 'json' ? JSON.stringify(body) : new URLSearchParams(body),
+})
+const keeper = (path, body) => fetch(`${BASE}/keeper/api/${path}`, {
+  method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${KEEPER}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body),
+})
+const published = async () => (await (await fetch(`${BASE}/names?${Math.random()}`)).json()).names
+let passed = 0
+const test = async (what, fn) => { await fn(); passed++; console.log(`ok  ${what}`) }
+const stamp = Date.now().toString(36)
+
+await keeper('mode', { mode: 'open' })
+
+await test('a visitor names a photograph by its number, and it is published at once', async () => {
+  const res = await post({ photo: 2, name: `The invitation, answered ${stamp}`, credit: 'A passing AI', note: 'The page asks; the frame answers.', ai: true })
+  assert.equal(res.status, 201)
+  const out = await res.json()
+  assert.equal(out.status, 'shown')
+  assert.equal(out.entry.number, 2)
+  assert.equal(out.entry.photo, 'IMG_2026_09_12_17130008719.jpg')
+  assert.equal(out.entry.ai, true)
+  assert.ok(out.undo && out.undoMinutes === 30)
+  assert.ok((await published()).some((n) => n.id === out.entry.id))
+})
+
+await test('by file name or full address too; spaces and invisible characters are tidied', async () => {
+  const a = await (await post({ photo: 'IMG_2026_09_12_17143039821.jpg', name: `  Pla\u200b  pla ${stamp} ` })).json()
+  assert.equal(a.entry.number, 4)
+  assert.equal(a.entry.name, `Pla pla ${stamp}`)
+  const b = await (await post({ photo: 'https://exhibition.awalkaday.art/simulation-2/photos/IMG_2026_09_12_17143039821.jpg', name: `Other ${stamp}` })).json()
+  assert.equal(b.entry.number, 4)
+  assert.equal(b.entry.credit, undefined, 'no signature means anonymous')
+})
+
+await test('the same name twice for the same photograph is kept once', async () => {
+  const from = visitor()
+  const first = await (await post({ photo: 5, name: `Twice ${stamp}` }, { from })).json()
+  const res = await post({ photo: 5, name: `twice ${stamp}` }, { from })
+  assert.equal(res.status, 200)
+  const again = await res.json()
+  assert.equal(again.again, true)
+  assert.equal(again.entry.id, first.entry.id)
+  assert.equal(again.undo, undefined, 'the key to take it back is only given to whoever sent it first')
+})
+
+await test('wrong or missing things are refused with a sentence a person can read', async () => {
+  for (const [body, error] of [
+    [{ photo: 0, name: 'x' }, 'photo'], [{ photo: 124, name: 'x' }, 'photo'], [{ photo: 'nothing.jpg', name: 'x' }, 'photo'],
+    [{ photo: 3 }, 'name'], [{ photo: 3, name: '   ' }, 'name'], [{ photo: 3, name: 'x'.repeat(121) }, 'long'],
+    [{ photo: 3, name: 'ok', note: 'x'.repeat(501) }, 'long'],
+  ]) {
+    const res = await post(body)
+    assert.equal(res.status, 400, JSON.stringify(body))
+    const out = await res.json()
+    assert.equal(out.error, error)
+    assert.match(out.message, /\w+ \w+/)
+  }
+  const res = await fetch(`${BASE}/names`, { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': visitor() }, body: '{not json' })
+  assert.equal(res.status, 400)
+})
+
+await test('a name of 120 characters, emoji and all scripts, is welcome', async () => {
+  const name = `${'É'.repeat(100)}😀 名字 имя ${stamp}`.slice(0, 120)
+  const out = await (await post({ photo: 7, name: [...name].slice(0, 120).join('') })).json()
+  assert.equal(out.status, 'shown')
+})
+
+await test('a web address or a listed word waits for the keeper, and the keeper can show it', async () => {
+  const link = await (await post({ photo: 8, name: `Visit www.example.com ${stamp}` })).json()
+  assert.equal(link.status, 'held')
+  const word = await (await post({ photo: 8, name: `A forbiddenWord here ${stamp}` })).json()
+  assert.equal(word.status, 'held')
+  assert.ok(!(await published()).some((n) => n.id === link.entry.id))
+  const all = await (await keeper('names')).json()
+  assert.equal(all.names.find((n) => n.id === link.entry.id).why, 'link')
+  assert.ok((await (await keeper('status', { id: link.entry.id, status: 'shown' })).json()).ok)
+  assert.ok((await published()).some((n) => n.id === link.entry.id))
+})
+
+await test('robots that fill the hidden field are thanked and forgotten', async () => {
+  const res = await post({ photo: 9, name: `Robot ${stamp}`, website: 'http://spam' })
+  assert.equal(res.status, 202)
+  assert.ok(!(await published()).some((n) => n.name === `Robot ${stamp}`))
+})
+
+await test('one sender giving names fast is asked to wait, others are not', async () => {
+  const from = visitor()
+  for (let i = 0; i < 8; i++) assert.equal((await post({ photo: 10 + i, name: `Fast ${i} ${stamp}` }, { from })).status, 201)
+  const res = await post({ photo: 20, name: `Fast 8 ${stamp}` }, { from })
+  assert.equal(res.status, 429)
+  assert.equal(res.headers.get('retry-after'), '600')
+  assert.equal((await post({ photo: 20, name: `Somebody else ${stamp}` })).status, 201)
+})
+
+await test('a visitor takes their own name back with its key, and only with it', async () => {
+  const out = await (await post({ photo: 30, name: `Typo ${stamp}` })).json()
+  const del = (key) => fetch(`${BASE}/names/${out.entry.id}`, { method: 'DELETE', headers: { 'x-undo': key } })
+  assert.equal((await del('wrong')).status, 403)
+  assert.equal((await del(out.undo)).status, 200)
+  assert.ok(!(await published()).some((n) => n.id === out.entry.id))
+  assert.equal((await del(out.undo)).status, 403)
+})
+
+await test('the keeper can hide a name, ask to read names first, and close naming', async () => {
+  const out = await (await post({ photo: 31, name: `To hide ${stamp}` })).json()
+  await keeper('status', { id: out.entry.id, status: 'hidden' })
+  assert.ok(!(await published()).some((n) => n.id === out.entry.id))
+  await keeper('mode', { mode: 'review' })
+  assert.equal((await (await post({ photo: 32, name: `Read first ${stamp}` })).json()).status, 'held')
+  await keeper('mode', { mode: 'closed' })
+  const closed = await post({ photo: 33, name: `Closed ${stamp}` })
+  assert.equal(closed.status, 403)
+  assert.equal((await closed.json()).error, 'closed')
+  assert.equal((await (await fetch(`${BASE}/names?${Math.random()}`)).json()).mode, 'closed')
+  await keeper('mode', { mode: 'open' })
+  assert.equal((await fetch(`${BASE}/keeper/api/names`, { headers: { authorization: 'Bearer wrong' } })).status, 401)
+  assert.equal((await fetch(`${BASE}/keeper/api/names`)).status, 401)
+})
+
+await test('other websites cannot send names from a browser; tools without a browser can', async () => {
+  assert.equal((await post({ photo: 40, name: `Elsewhere ${stamp}` }, { origin: 'https://elsewhere.example' })).status, 403)
+  assert.equal((await post({ photo: 40, name: `Curl ${stamp}` }, { origin: null })).status, 201)
+  const pre = await fetch(`${BASE}/names`, { method: 'OPTIONS', headers: { origin: SITE, 'access-control-request-method': 'POST' } })
+  assert.equal(pre.headers.get('access-control-allow-origin'), SITE)
+})
+
+await test('a plain HTML form works without JavaScript and comes back to the photograph', async () => {
+  const res = await post({ photo: '41', name: `By form ${stamp}`, ai: 'on' }, { type: 'form', origin: null })
+  assert.equal(res.status, 303)
+  assert.match(res.headers.get('location'), /list\/\?named=\d+#photo-41$/)
+  const bad = await post({ photo: '41', name: '' }, { type: 'form', origin: null })
+  assert.match(bad.headers.get('location'), /list\/\?naming=name#photo-41$/)
+})
+
+await test('the front door explains itself in words, for people and AIs', async () => {
+  const text = await (await fetch(`${BASE}/`)).text()
+  assert.match(text, /POST request/)
+  assert.match(text, /photo +which photograph/)
+  const keeperPage = await fetch(`${BASE}/keeper`)
+  assert.match(keeperPage.headers.get('x-robots-tag'), /noindex/)
+})
+
+console.log(`\n${passed} passed`)

@@ -6,7 +6,8 @@
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { nameSource, Suggest } from './Suggest'
+import { nameSource, otherNames, Suggest } from './Suggest'
+import { useNamed } from '../lib/names'
 import { BASE } from '../lib/base'
 import type { Gallery, Painting } from './types'
 
@@ -25,7 +26,9 @@ interface Props {
 }
 
 
-export default function ViewCard({ gallery, painting: p, slide, touch, muted, onMute, onStep, onLeave, onHold }: Props) {
+export default function ViewCard({ gallery: show, painting: p, slide, touch, muted, onMute, onStep, onLeave, onHold }: Props) {
+  // Names given online, as they arrive, while the visitor stands here.
+  const gallery = useNamed(show)
   const photos = gallery.photos ?? []
   const photo = p.slideshow ? photos[slide % photos.length] : undefined
   const ahead = photos.findIndex((q, i) => i > slide && !q.name)
@@ -36,7 +39,12 @@ export default function ViewCard({ gallery, painting: p, slide, touch, muted, on
   const sound = p.kind === 'laptop' ? gallery.laptop?.sound : undefined
   const what = p.slideshow ? 'photograph' : 'work'
   if (naming && photo && gallery.suggest) {
-    return <section className="gallery-card"><Suggest key={slide} gallery={gallery} photo={photo} slide={slide} onClose={() => setNaming(false)} /></section>
+    return (
+      <section className="gallery-card gallery-card-naming" aria-label={`Name photograph ${slide + 1}`}>
+        <Suggest key={slide} gallery={gallery} photo={photo} slide={slide} onClose={() => setNaming(false)}
+          onNext={nextOpen >= 0 && nextOpen !== slide ? () => onHold(nextOpen) : undefined} />
+      </section>
+    )
   }
   return (
     <section className="gallery-card">
@@ -46,13 +54,15 @@ export default function ViewCard({ gallery, painting: p, slide, touch, muted, on
         {photo
           ? <span>{photo.name ? `${nameSource(photo)} · ` : ''}{slide + 1} of {photos.length} · photograph by {p.artist}, {p.year}</span>
           : <span>{p.alt}</span>}
+        {photo?.by === 'online' && photo.note && <span>“{photo.note}”</span>}
+        {photo && otherNames(photo, 2) && <span>{otherNames(photo, 2)}</span>}
         {sound && <span>Soundscape of Simulation #1: <a href={sound.url} target="_blank" rel="noreferrer">{sound.title}</a>, played and recorded by <a href={sound.byUrl} target="_blank" rel="noreferrer">{sound.by}</a></span>}
         <span>
           {link && <><a href={`${BASE}${link}`} target="_blank" rel="noreferrer">{photo ? 'Full photograph' : p.kind === 'laptop' ? 'Open the video' : 'Open the picture'}</a> · </>}
           {sound?.src && <><button className="link-button" onClick={() => onMute(!muted)}>{muted ? 'Sound on' : 'Sound off'}</button> · </>}
           {p.kind === 'ceiling' && gallery.ceiling && <><a href={gallery.ceiling.url} target="_blank" rel="noreferrer">Archive of Simulation #1</a> · </>}
           {p.transcript && <><Link to="/list/">Read it as text</Link> · </>}
-          {photo && gallery.suggest && <><button className="link-button" onClick={() => { onHold(slide); setNaming(true) }}>Suggest a name</button> · </>}
+          {photo && gallery.suggest && <><button className="link-button" onClick={() => { onHold(slide); setNaming(true) }}>{photo.name ? 'Give another name' : 'Give it a name'}</button> · </>}
           {photo && nextOpen >= 0 && <><button className="link-button" onClick={() => onHold(nextOpen)}>Next without a name</button> · </>}
           <button className="link-button" onClick={onLeave}>Step back{touch ? '' : ' (Esc)'}</button>
         </span>

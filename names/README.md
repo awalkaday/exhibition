@@ -1,0 +1,74 @@
+# The names service of Simulation #2
+
+Where names given online to the 123 photographs arrive, at **https://names.awalkaday.art**.
+A name is published the moment it is given: the room and the list read it back within a
+minute, for everybody. Every hour, `.github/workflows/names.yml` copies the published names
+into [`simulation-2/public/data/names.json`](../simulation-2/public/data/names.json), the
+exhibition's record and what the pages show if this service cannot be reached.
+
+It is a [Cloudflare Worker](https://developers.cloudflare.com/workers/) with one
+[Durable Object](https://developers.cloudflare.com/durable-objects/) holding every name in
+its own small SQLite database. It runs on Cloudflare's free plan.
+
+## What it does
+
+| | |
+|---|---|
+| `GET /` | What this is, in plain text, for people and for AIs |
+| `GET /names` | Every published name, oldest first |
+| `POST /names` | Give a name: `photo` (number or file name), `name`, and optionally `credit`, `note`, `ai`. JSON or an HTML form |
+| `DELETE /names/:id` | The sender takes their name back within 30 minutes, with the `undo` key they were given |
+| `GET /keeper` | The keeper's page: see every name, hide or show one, choose how new names arrive |
+
+A name **waits for the keeper** instead of appearing when:
+
+- the keeper has chosen *Wait for me* on the keeper's page;
+- it contains a web address;
+- it contains a word from the optional `HOLD_WORDS` secret;
+- more than 300 names arrived in the last hour, from everybody together.
+
+A sender may give 8 names in 10 minutes and 60 in a day. The service keeps the name, the
+signature, what they saw, whether an AI gave it, the time, and a salted fingerprint of the
+sender's connection (never the address itself), used only for that limit.
+
+## Putting it online, once
+
+1. **A Cloudflare token.** In the Cloudflare dashboard: *My Profile → API Tokens → Create
+   Token → Edit Cloudflare Workers*. Under *Account Resources* choose your account; under
+   *Zone Resources*, the zone `awalkaday.art`. Add one permission: *Zone → DNS → Edit*, so
+   that it can make the address `names.awalkaday.art`. Create it and copy it.
+2. **Your account ID.** In the dashboard, open `awalkaday.art`: *Account ID* is on the right
+   of its overview page.
+3. **A keeper's token.** Any long random string, kept in your password manager. For example:
+   `openssl rand -base64 32`.
+4. **Three secrets in GitHub.** In the repository: *Settings → Secrets and variables →
+   Actions → New repository secret*:
+   - `CLOUDFLARE_API_TOKEN`: the token of step 1
+   - `CLOUDFLARE_ACCOUNT_ID`: the ID of step 2
+   - `NAMES_KEEPER_TOKEN`: the keeper's token of step 3
+5. **Deploy.** Merge, or run *Actions → Names service → Run workflow*. It tests the service,
+   puts it online and checks that it answers.
+6. **Open** https://names.awalkaday.art/keeper and enter the keeper's token.
+
+Until the service answers, the form tells visitors so and offers to send the same words by
+email to media@daqhris.com: nobody meets a dead end.
+
+Optional: words that should make a name wait, as the secret `HOLD_WORDS` (separated by
+commas), in the Cloudflare dashboard: *Workers & Pages → simulation-2-names → Settings →
+Variables and Secrets*.
+
+## Trying it on your computer
+
+```sh
+cd names
+npm install
+printf 'KEEPER_TOKEN=local-keeper-token\nORIGINS=http://localhost:5173,http://localhost:8123\nHOLD_WORDS=forbiddenword\n' > .dev.vars
+npm run dev        # http://localhost:8787, with its own database in .wrangler/
+npm test           # in another terminal: tries it the way visitors, AIs and robots will
+```
+
+And the room, using it: `cd simulation-2 && VITE_NAMES_URL=http://localhost:8787 npm run dev`.
+
+Never run `npm test` against the real service: it gives names.
+
+Code: EUPL-1.2, Chris-Armel Iradukunda (daqhris) with Claude, an AI by Anthropic.

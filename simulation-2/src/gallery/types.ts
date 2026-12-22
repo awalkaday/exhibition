@@ -126,11 +126,32 @@ export interface Laptop {
   sound?: { title: string; by: string; byUrl: string; url: string; src?: string }
 }
 
+/** A name given online, as the names service publishes it (see names/ and src/lib/names.ts). */
+export interface OnlineName {
+  id: number
+  /** The photograph's file name. */
+  photo: string
+  number?: number
+  name: string
+  /** How they signed it; absent: anonymous. */
+  credit?: string
+  /** What they see in it. */
+  note?: string
+  /** Given by an AI. */
+  ai?: boolean
+  /** When it was given, ISO 8601. */
+  at: string
+}
+
 /** One photograph of the series, in slideshow order. `name` is there once a visitor has given one. */
 export interface Photo { photo: string; thumb: string; alt?: string; name?: string; clue?: string
-  by?: 'visitor' | 'claude'
+  by?: 'visitor' | 'claude' | 'online'
   /** How a visitor's name found its photograph: by the clue they left, by the words in the picture, or by lot for now. */
   how?: 'clue' | 'words' | 'lot'
+  /** For a name given online: the signature, whether an AI gave it, when, and what they saw. */
+  namer?: string; ai?: boolean; at?: string; note?: string
+  /** Other names given to it online, oldest first. */
+  online?: OnlineName[]
 }
 
 /** Colour photographs of the installation itself. */
