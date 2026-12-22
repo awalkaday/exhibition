@@ -36,6 +36,8 @@ Each name in the room says how it got there:
 
 A photograph that had no name takes the first name it is given online. Any other name given online is listed with it, so that no name replaces another.
 
+Visits are counted with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/): how many people came, to which pages, from which country and kind of device. It sets no cookie and does not follow anyone from one site to another. Browsers that block it are simply not counted.
+
 Names given online go to a small service of the exhibition, [names.exhibition.awalkaday.art](https://names.exhibition.awalkaday.art), and appear at once. It keeps the name, the signature, what the namer saw and the time. To slow down robots, it also keeps a fingerprint of the sender's connection that cannot be turned back into an address. Every hour, the published names are copied into [this repository](https://github.com/awalkaday/exhibition/blob/main/simulation-2/public/data/names.json). Whoever gives a name can take it back for 30 minutes; the artist may hide a name at any time. To have yours removed later, write to media@daqhris.com.
 
 ## In the source
