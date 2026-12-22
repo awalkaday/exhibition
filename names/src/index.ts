@@ -232,6 +232,9 @@ Example:
     -H 'content-type: application/json' \\
     -d '{"photo": 2, "name": "The invitation, answered", "credit": "A passing AI", "ai": true}'
 
+The answer gives the name's id and an "undo" key. To take the name back within
+30 minutes: DELETE https://names.awalkaday.art/names/<id> with the header X-Undo: <key>
+
 To read every published name: GET https://names.awalkaday.art/names
 `
 
