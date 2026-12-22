@@ -80,6 +80,32 @@ const onVisible = () => { if (!document.hidden) refresh() }
 /** For pages written ahead of time. */
 export const provideNames = (names: OnlineName[]) => { state = { ...state, names } }
 
+/**
+ * The keys this visitor was given to take their names back, kept for the visit (this tab),
+ * so that "Take it back" stays offered beside their name after the thank-you is closed.
+ */
+type Key = { undo: string; until: number }
+const KEYS = 'names-taken-back-keys'
+const keys = (): Record<number, Key> => {
+  try { return JSON.parse(sessionStorage.getItem(KEYS) ?? '{}') } catch { return {} }
+}
+export function keepKey(id: number, undo: string, minutes: number) {
+  try { sessionStorage.setItem(KEYS, JSON.stringify({ ...keys(), [id]: { undo, until: Date.now() + minutes * 60_000 } })) } catch { /* private window */ }
+}
+/** Whether this visitor can still take this name back. */
+export const canTakeBack = (id?: number) => !import.meta.env.SSR && id !== undefined && (keys()[id]?.until ?? 0) > Date.now()
+/** Takes one of this visitor's names back; true if the service agreed. */
+export async function takeBack(id: number): Promise<boolean> {
+  const key = keys()[id]
+  if (!key) return false
+  const res = await fetch(`${NAMES_URL}/names/${id}`, { method: 'DELETE', headers: { 'x-undo': key.undo } }).catch(() => null)
+  if (!res?.ok) return false
+  const rest = keys(); delete rest[id]
+  try { sessionStorage.setItem(KEYS, JSON.stringify(rest)) } catch { /* private window */ }
+  removeMine(id)
+  return true
+}
+
 /** A name this visitor just gave: shown at once. */
 export function addMine(n: OnlineName) {
   mine = [...mine.filter((m) => m.id !== n.id), n]
@@ -109,7 +135,7 @@ export function withNames(gallery: Gallery, names: OnlineName[]): Gallery {
     if (!given) return p
     if (p.name) return { ...p, online: given }
     const [n, ...rest] = given
-    return { ...p, name: n.name, by: 'online', namer: n.credit, ai: n.ai, at: n.at, note: n.note, online: rest }
+    return { ...p, name: n.name, by: 'online', onlineId: n.id, namer: n.credit, ai: n.ai, at: n.at, note: n.note, online: rest }
   })
   return { ...gallery, photos }
 }

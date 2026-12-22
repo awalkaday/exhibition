@@ -35,9 +35,12 @@ const NUMBER = new Map(PHOTOS.map((f, i) => [f, i + 1]))
 const SITE = 'https://exhibition.awalkaday.art/simulation-2/'
 
 const LIMITS = { name: 120, credit: 80, note: 500 }
-/** A visitor may give this many names in ten minutes, and this many in a day. */
-const BURST = 8
-const DAILY = 60
+/**
+ * One connection may give this many names in ten minutes, and this many in a day.
+ * Generous on purpose: a whole venue's wifi, a school or a phone network can share one address.
+ */
+const BURST = 30
+const DAILY = 300
 /** More names than this in an hour, from everyone together, and new ones wait for the keeper. */
 const FLOOD = 300
 /** How long a visitor can take their name back. */
@@ -180,7 +183,7 @@ const MESSAGES = {
   name: 'Write a name first.',
   long: `A name can be ${LIMITS.name} characters long, a signature ${LIMITS.credit}, and what you see ${LIMITS.note}.`,
   closed: 'Naming is closed for now. Thank you for coming.',
-  busy: 'You have given many names in a short time. Please wait a little before the next one.',
+  busy: 'Many names came from this connection in a short time (a shared wifi, perhaps). Please wait a few minutes before the next one.',
   origin: 'Names can be sent from the exhibition’s own pages, or directly to this address without a browser.',
 }
 

@@ -150,6 +150,8 @@ export interface Photo { photo: string; thumb: string; alt?: string; name?: stri
   how?: 'clue' | 'words' | 'lot'
   /** For a name given online: the signature, whether an AI gave it, when, and what they saw. */
   namer?: string; ai?: boolean; at?: string; note?: string
+  /** For a name given online: its number at the names service. */
+  onlineId?: number
   /** Other names given to it online, oldest first. */
   online?: OnlineName[]
 }

@@ -101,13 +101,14 @@ await test('robots that fill the hidden field are thanked and forgotten', async 
   assert.ok(!(await published()).some((n) => n.name === `Robot ${stamp}`))
 })
 
-await test('one sender giving names fast is asked to wait, others are not', async () => {
+await test('one connection giving names fast is asked to wait, others are not', async () => {
   const from = visitor()
-  for (let i = 0; i < 8; i++) assert.equal((await post({ photo: 10 + i, name: `Fast ${i} ${stamp}` }, { from })).status, 201)
-  const res = await post({ photo: 20, name: `Fast 8 ${stamp}` }, { from })
+  // 30 in ten minutes: enough for a group sharing one wifi.
+  for (let i = 0; i < 30; i++) assert.equal((await post({ photo: 10 + i, name: `Fast ${i} ${stamp}` }, { from })).status, 201)
+  const res = await post({ photo: 60, name: `Fast 30 ${stamp}` }, { from })
   assert.equal(res.status, 429)
   assert.equal(res.headers.get('retry-after'), '600')
-  assert.equal((await post({ photo: 20, name: `Somebody else ${stamp}` })).status, 201)
+  assert.equal((await post({ photo: 60, name: `Somebody else ${stamp}` })).status, 201)
 })
 
 await test('a visitor takes their own name back with its key, and only with it', async () => {
