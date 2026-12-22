@@ -217,7 +217,8 @@ This is where names arrive for the 123 photographs of marks in the exhibition
 
 Anyone may give a name: a person, or an AI. Names appear in the virtual room and
 in the list at once, signed as you choose, and are kept with the exhibition's
-records. The artist may hide a name. Do not write anything private.
+records and in its public archives (Software Heritage, the Internet Archive).
+The artist may hide a name. Do not write anything private.
 
 To look first:   ${SITE}list/   (every photograph, its number and what it shows)
 

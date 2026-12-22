@@ -50,6 +50,11 @@ defaults:
       title: "Credits: who made what"
       description: "Who made Simulation #2: Chris-Armel Iradukunda (daqhris), the visitors who left and named the marks, and Claude, an AI. With sources and licences."
       canonical_url: https://exhibition.awalkaday.art/credits
+  - scope: { path: "changes.md" }
+    values:
+      title: "What changed, and when"
+      description: "Every change to Simulation #2 that visitors can notice, from the first room in December 2026 to the names given online, visit counting and archiving."
+      canonical_url: https://exhibition.awalkaday.art/changes
   - scope: { path: "rights.md" }
     values:
       title: "Rights and licences"
