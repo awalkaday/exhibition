@@ -29,7 +29,7 @@ To save a picture: open it, then use the download button at the upper right.
 
 ### English
 
-> In September 2025, during Brussels Art Week, visitors left chalk and spray marks on the walls of two rooms at Hectolitre. Artist in residence Chris-Armel Iradukunda (daqhris) photographed them on a single evening.
+> In September 2025, during Brussels Art Week, visitors left chalk and spray marks on the walls of two rooms in a studio of the Reactor, at Hectolitre. Artist in residence Chris-Armel Iradukunda (daqhris) photographed them on a single evening.
 >
 > A year later, 123 of these photographs were projected in the window of Le Trait d'Union, and visitors began to give them names, by hand, on large sheets of paper.
 >
@@ -43,7 +43,7 @@ To save a picture: open it, then use the download button at the upper right.
 
 ### Français
 
-> En septembre 2025, pendant la Brussels Art Week, le public a laissé des traces à la craie et à la bombe sur les murs de deux salles d'Hectolitre. L'artiste en résidence Chris-Armel Iradukunda (daqhris) les a photographiées en une seule soirée.
+> En septembre 2025, pendant la Brussels Art Week, le public a laissé des traces à la craie et à la bombe sur les murs de deux salles d'un atelier du Réacteur, à Hectolitre. L'artiste en résidence Chris-Armel Iradukunda (daqhris) les a photographiées en une seule soirée.
 >
 > Un an plus tard, 123 de ces photographies ont été projetées dans la vitrine du Trait d'Union, et le public a commencé à leur donner des noms, à la main, sur de grandes feuilles de papier.
 >
@@ -57,7 +57,7 @@ To save a picture: open it, then use the download button at the upper right.
 
 ### Nederlands
 
-> In september 2025, tijdens Brussels Art Week, lieten bezoekers sporen in krijt en spuitverf na op de muren van twee ruimtes in Hectolitre. Kunstenaar in residentie Chris-Armel Iradukunda (daqhris) fotografeerde ze op één avond.
+> In september 2025, tijdens Brussels Art Week, lieten bezoekers sporen in krijt en spuitverf na op de muren van twee ruimtes in een atelier van de Reactor, in Hectolitre. Kunstenaar in residentie Chris-Armel Iradukunda (daqhris) fotografeerde ze op één avond.
 >
 > Een jaar later werden 123 van die foto's geprojecteerd in de etalage van Le Trait d'Union, en begonnen bezoekers ze namen te geven, met de hand, op grote vellen papier.
 >
@@ -77,16 +77,16 @@ If you would rather publish your own, use images 1 to 4 in this order: [1](time-
 
 > Le Trait d'Union ouvre… en ligne.
 >
-> 2025 : des inconnus laissent des traces sur nos murs.
-> 2026 : ces traces deviennent lumière dans notre vitrine.
+> 2025 : des inconnus laissent des traces sur les murs d'un atelier du Réacteur.
+> 2026 : ces traces deviennent lumière dans la vitrine du Trait d'Union.
 > Ce soir : la salle existe une deuxième fois, dans votre navigateur. La plupart des traces n'ont pas encore de nom. Entrez, choisissez-en une, nommez-la.
 >
 > —
 >
 > Le Trait d'Union opens… online.
 >
-> 2025: strangers leave marks on our walls.
-> 2026: the marks become light in our window.
+> 2025: strangers leave marks on the walls of a studio in our Reactor.
+> 2026: the marks become light in the window of Trait d'Union.
 > Tonight: the room stands a second time, in your browser. Most marks still have no name. Walk in, choose one, name it.
 >
 > ∿ exhibition.awalkaday.art (link in bio)
