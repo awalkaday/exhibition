@@ -60,6 +60,13 @@ Written for Cloudflare's dashboard as it looked in December 2026.
    deploy, saying so.
 6. **Open** https://names.awalkaday.art/keeper and enter the keeper's token.
 
+**Changing the keeper's token** later: update the `NAMES_KEEPER_TOKEN` secret, then run
+*Actions → Names service → Run workflow*. The service keeps the old token until that run.
+
+**Testing on the real service:** give a test name, then take it back from the form within
+30 minutes, or hide it on the keeper's page, before the next hourly copy (at minute 17).
+Otherwise it stays in the repository's history.
+
 Until the service answers, the form tells visitors so and offers to send the same words by
 email to media@daqhris.com: nobody meets a dead end.
 

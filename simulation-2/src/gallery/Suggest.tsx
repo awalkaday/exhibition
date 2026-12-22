@@ -40,7 +40,7 @@ const remembered = (key: string) => { try { return localStorage.getItem(key) ?? 
 const remember = (key: string, value: string) => { try { localStorage.setItem(key, value) } catch { /* private window */ } }
 
 type Sent = { entry: OnlineName; status: 'shown' | 'held'; again: boolean; undo?: string; until?: number }
-type Trouble = { field?: 'name' | 'credit' | 'note'; message: string; offline?: boolean }
+type Trouble = { field?: 'name' | 'credit' | 'note'; message: string; offline?: boolean; calm?: boolean }
 
 interface Props {
   gallery: Gallery
@@ -102,7 +102,7 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
   const takeBack = async () => {
     if (!sent?.undo) return
     const res = await fetch(`${NAMES_URL}/names/${sent.entry.id}`, { method: 'DELETE', headers: { 'x-undo': sent.undo } }).catch(() => null)
-    if (res?.ok) { removeMine(sent.entry.id); setSent(null); setTrouble({ message: `“${sent.entry.name}” was taken back. You can write another.` }); requestAnimationFrame(() => fields.name.current?.focus()) }
+    if (res?.ok) { removeMine(sent.entry.id); setSent(null); setTrouble({ calm: true, message: `“${sent.entry.name}” was taken back. You can write another.` }); requestAnimationFrame(() => fields.name.current?.focus()) }
     else setTrouble({ message: 'It could not be taken back from here. Write to media@daqhris.com and the artist will remove it.' })
   }
 
@@ -185,7 +185,7 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
         It stays with the exhibition, signed as you choose. Please write nothing private.
       </p>
       {trouble && (
-        <div className="gallery-suggest-trouble" role="alert" id={`suggest-trouble-${slide}`}>
+        <div className={trouble.calm ? 'gallery-suggest-calm' : 'gallery-suggest-trouble'} role={trouble.calm ? 'status' : 'alert'} id={`suggest-trouble-${slide}`}>
           <p>{trouble.message}</p>
           {trouble.offline && (
             <div className="gallery-suggest-actions">

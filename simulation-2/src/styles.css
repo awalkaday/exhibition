@@ -117,6 +117,8 @@ img { max-width: 100%; }
 .gallery-suggest .give:focus-visible, .gallery-suggest .link-button:focus-visible { outline: 2px solid #9ecbff; outline-offset: 2px; }
 .gallery-suggest-trouble, .gallery-suggest .gallery-suggest-trouble p { color: #f6c08a; }
 .gallery-suggest-trouble { display: grid; gap: 0.4rem; }
+/* Not a problem: a name taken back on purpose. */
+.gallery-suggest .gallery-suggest-calm p { color: #ddd; }
 p.gallery-suggest-done, .gallery-suggest p.gallery-suggest-done { color: #fff; font-size: 1.05rem; }
 .gallery-suggest-done:focus { outline: none; }
 .list-note { color: #ccc; font-style: italic; }
