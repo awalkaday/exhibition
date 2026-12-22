@@ -4,9 +4,9 @@
 // a sheet, or, at the projection, which of the photographs is showing, the name
 // a visitor gave it, and the way to the next.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { nameSource, otherNames, Suggest } from './Suggest'
+import { nameSource, otherNames, Suggest, TakeBackMine } from './Suggest'
 import { useNamed } from '../lib/names'
 import { BASE } from '../lib/base'
 import type { Gallery, Painting } from './types'
@@ -36,6 +36,12 @@ export default function ViewCard({ gallery: show, painting: p, slide, touch, mut
   const link = photo?.photo ?? p.photo
   const [naming, setNaming] = useState(false)
   useEffect(() => setNaming(false), [p])
+  /**
+   * The projection moves on every few seconds. Once the visitor reaches for the caption
+   * (pointer or keyboard), it waits, so that "Give it a name" names the photograph they saw.
+   */
+  const heldAt = useRef(-1)
+  const wait = () => { if (photo && heldAt.current !== slide) { heldAt.current = slide; onHold(slide) } }
   const sound = p.kind === 'laptop' ? gallery.laptop?.sound : undefined
   const what = p.slideshow ? 'photograph' : 'work'
   if (naming && photo && gallery.suggest) {
@@ -47,15 +53,16 @@ export default function ViewCard({ gallery: show, painting: p, slide, touch, mut
     )
   }
   return (
-    <section className="gallery-card">
+    <section className="gallery-card" onPointerEnter={wait} onFocusCapture={wait}>
       <button className="load-more" onClick={() => onStep(-1)} aria-label={`Previous ${what}`}>←</button>
       <div className="gallery-card-text">
-        <strong>{photo ? (photo.name ?? gallery.untitled) : p.name}</strong>
+        <strong><bdi>{photo ? (photo.name ?? gallery.untitled) : p.name}</bdi></strong>
         {photo
           ? <span>{photo.name ? `${nameSource(photo)} · ` : ''}{slide + 1} of {photos.length} · photograph by {p.artist}, {p.year}</span>
           : <span>{p.alt}</span>}
-        {photo?.by === 'online' && photo.note && <span>“{photo.note}”</span>}
+        {photo?.by === 'online' && photo.note && <span dir="auto">“{photo.note}”</span>}
         {photo && otherNames(photo, 2) && <span>{otherNames(photo, 2)}</span>}
+        {photo && <span><TakeBackMine photo={photo} /></span>}
         {sound && <span>Soundscape of Simulation #1: <a href={sound.url} target="_blank" rel="noreferrer">{sound.title}</a>, played and recorded by <a href={sound.byUrl} target="_blank" rel="noreferrer">{sound.by}</a></span>}
         <span>
           {link && <><a href={`${BASE}${link}`} target="_blank" rel="noreferrer">{photo ? 'Full photograph' : p.kind === 'laptop' ? 'Open the video' : 'Open the picture'}</a> · </>}

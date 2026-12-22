@@ -10,7 +10,7 @@ import { CREDITS_URL, RIGHTS_URL, SITE_URL } from '../lib/links'
 import { BASE } from '../lib/base'
 import { Hosts } from '../components/Logos'
 import type { Gallery, Painting, Photo } from '../gallery/types'
-import { nameSource, otherNames, Suggest } from '../gallery/Suggest'
+import { nameSource, otherNames, Suggest, TakeBackMine } from '../gallery/Suggest'
 import { useNamed } from '../lib/names'
 
 
@@ -48,11 +48,12 @@ function Mark({ gallery, photo: p, at, naming, onName, onClose, onNext }: {
       <a href={`${BASE}${p.photo}`}>
         <img src={`${BASE}${p.thumb}`} alt={p.alt ?? `Photograph ${at + 1}: marks left by visitors on a wall`} width="640" height="640" loading="lazy" />
       </a>
-      <p><strong>{p.name ?? gallery.untitled}</strong>, {at + 1}</p>
+      <p><strong><bdi>{p.name ?? gallery.untitled}</bdi></strong>, {at + 1}</p>
       {p.name && <p>{nameSource(p)}</p>}
-      {p.by === 'online' && p.note && <p className="list-note">“{p.note}”</p>}
+      {p.by === 'online' && p.note && <p className="list-note" dir="auto">“{p.note}”</p>}
       {others && <p className="list-also">{others}</p>}
       {p.alt && <p>{p.alt}</p>}
+      {!naming && <p><TakeBackMine photo={p} /></p>}
       {naming
         ? <Suggest gallery={gallery} photo={p} slide={at} onClose={onClose} onNext={onNext} />
         : <button ref={button} className="link-button" onClick={onName} aria-label={`Give ${p.name ? 'another' : 'a'} name to photograph ${at + 1}`}>

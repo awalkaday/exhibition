@@ -179,3 +179,5 @@ p.gallery-suggest-done, .gallery-suggest p.gallery-suggest-done { color: #fff; f
 .list .venue .logo { width: 4.5rem; }
 .gallery-about .venue { margin: 1rem 0; }
 .gallery-about .venue a::before { content: none; }
+/* "Take back your name" leaves no gap when there is nothing of the visitor's to take back. */
+.list li p:empty, .gallery-card-text span:empty { display: none; }

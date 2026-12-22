@@ -27,7 +27,7 @@ A name **waits for the keeper** instead of appearing when:
 - it contains a word from the optional `HOLD_WORDS` secret;
 - more than 300 names arrived in the last hour, from everybody together.
 
-A sender may give 8 names in 10 minutes and 60 in a day. The service keeps the name, the
+One connection may give 30 names in 10 minutes and 300 in a day: generous, because a venue's wifi or a phone network can put many people behind one address. The service keeps the name, the
 signature, what they saw, whether an AI gave it, the time, and a salted fingerprint of the
 sender's connection (never the address itself), used only for that limit.
 

@@ -8,16 +8,22 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { Gallery, OnlineName, Photo } from './types'
-import { addMine, NAMES_URL, refresh, removeMine, useNamingMode } from '../lib/names'
+import { addMine, canTakeBack, keepKey, NAMES_URL, refresh, takeBack as giveBack, useNamingMode } from '../lib/names'
 
 const LIMITS = { name: 120, credit: 80, note: 500 }
+
+/**
+ * Words a visitor wrote, set apart from the sentence around them, so that a name in
+ * Arabic, Hebrew or Persian keeps its own direction and the punctuation stays in place.
+ */
+export const iso = (s: string) => `\u2068${s}\u2069`
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
 /** Where a photograph's name comes from, said plainly — a visitor's, a guess, the lot, or an AI's. */
 export function nameSource(p: Photo): string {
   if (p.by === 'online') {
-    const who = p.namer ? `${p.namer}${p.ai && !/\bAI\b/i.test(p.namer) ? ', an AI' : ''}` : p.ai ? 'an AI' : 'an anonymous visitor'
+    const who = p.namer ? `${iso(p.namer)}${p.ai && !/\bAI\b/i.test(p.namer) ? ', an AI' : ''}` : p.ai ? 'an AI' : 'an anonymous visitor'
     return `Named online by ${who}${p.at ? `, ${day(p.at)}` : ''}`
   }
   if (p.by === 'claude') return 'Name proposed by Claude, an AI'
@@ -30,14 +36,29 @@ export function nameSource(p: Photo): string {
 export function otherNames(p: Photo, most = 3): string | null {
   const all = p.online ?? []
   if (!all.length) return null
-  const shown = all.slice(-most).map((n) => `“${n.name}”${n.credit ? ` (${n.credit}${n.ai && !/\bAI\b/i.test(n.credit) ? ', an AI' : ''})` : n.ai ? ' (an AI)' : ''}`)
+  const shown = all.slice(-most).map((n) => `“${iso(n.name)}”${n.credit ? ` (${iso(n.credit)}${n.ai && !/\bAI\b/i.test(n.credit) ? ', an AI' : ''})` : n.ai ? ' (an AI)' : ''}`)
   const more = all.length - shown.length
   return `Also named online: ${shown.join(', ')}${more > 0 ? `, and ${more} more` : ''}`
 }
 
-/** Kept in this browser, so that a visitor signs the same way from one photograph to the next. */
-const remembered = (key: string) => { try { return localStorage.getItem(key) ?? '' } catch { return '' } }
-const remember = (key: string, value: string) => { try { localStorage.setItem(key, value) } catch { /* private window */ } }
+/** Beside a photograph: this visitor's own name, which they can still take back for half an hour. */
+export function TakeBackMine({ photo }: { photo: Photo }) {
+  const [failed, setFailed] = useState(false)
+  const mine = [photo.by === 'online' ? photo.onlineId : undefined, ...(photo.online ?? []).map((n) => n.id)].find(canTakeBack)
+  if (mine === undefined) return null
+  const name = photo.onlineId === mine ? photo.name : photo.online?.find((n) => n.id === mine)?.name
+  return failed
+    ? <span className="gallery-suggest-trouble">It could not be taken back from here. Write to media@daqhris.com.</span>
+    : <button type="button" className="link-button" onClick={async () => { if (!(await giveBack(mine))) setFailed(true) }}
+        aria-label={`Take back your name “${name}”`}>Take back your name</button>
+}
+
+/**
+ * Kept for this visit (this tab), so that a visitor signs the same way from one photograph
+ * to the next, and the next person at a shared computer does not find their name there.
+ */
+const remembered = (key: string) => { try { return sessionStorage.getItem(key) ?? '' } catch { return '' } }
+const remember = (key: string, value: string) => { try { sessionStorage.setItem(key, value) } catch { /* private window */ } }
 
 type Sent = { entry: OnlineName; status: 'shown' | 'held'; again: boolean; undo?: string; until?: number }
 type Trouble = { field?: 'name' | 'credit' | 'note'; message: string; offline?: boolean; calm?: boolean }
@@ -83,6 +104,7 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
       const out = await res.json().catch(() => ({}))
       if (res.ok && out.entry) {
         if (out.status === 'shown') { addMine(out.entry); refresh() }
+        if (out.undo) keepKey(out.entry.id, out.undo, out.undoMinutes ?? 30)
         setSent({ entry: out.entry, status: out.status, again: !!out.again, undo: out.undo, until: out.undo ? Date.now() + (out.undoMinutes ?? 30) * 60_000 : undefined })
       } else if (out.error === 'long') {
         const field = [...name].length > LIMITS.name ? 'name' : [...credit].length > LIMITS.credit ? 'credit' : 'note'
@@ -100,10 +122,11 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
   }
 
   const takeBack = async () => {
-    if (!sent?.undo) return
-    const res = await fetch(`${NAMES_URL}/names/${sent.entry.id}`, { method: 'DELETE', headers: { 'x-undo': sent.undo } }).catch(() => null)
-    if (res?.ok) { removeMine(sent.entry.id); setSent(null); setTrouble({ calm: true, message: `“${sent.entry.name}” was taken back. You can write another.` }); requestAnimationFrame(() => fields.name.current?.focus()) }
-    else setTrouble({ message: 'It could not be taken back from here. Write to media@daqhris.com and the artist will remove it.' })
+    if (!sent) return
+    if (await giveBack(sent.entry.id)) {
+      setSent(null); setTrouble({ calm: true, message: `“${iso(sent.entry.name)}” was taken back. You can write another.` })
+      requestAnimationFrame(() => fields.name.current?.focus())
+    } else setTrouble({ message: 'It could not be taken back from here. Write to media@daqhris.com and the artist will remove it.' })
   }
 
   const letter = [
@@ -129,12 +152,12 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
       <div className="gallery-suggest" onKeyDown={keys}>
         <p ref={result} tabIndex={-1} className="gallery-suggest-done" role="status">
           {sent.status === 'held'
-            ? <>Thank you. “{sent.entry.name}” will appear on photograph {number} once the artist has read it.</>
+            ? <>Thank you. “<bdi>{sent.entry.name}</bdi>” will appear on photograph {number} once the artist has read it.</>
             : sent.again
-              ? <>“{sent.entry.name}” was already given to photograph {number}. It is there.</>
+              ? <>“<bdi>{sent.entry.name}</bdi>” was already given to photograph {number}. It is there.</>
               : now
-                ? <>“{sent.entry.name}” is now the name of photograph {number}{sent.entry.credit ? `, signed ${sent.entry.credit}` : ''}.</>
-                : <>“{sent.entry.name}” now hangs with photograph {number}, beside the name it already had.</>}
+                ? <>“<bdi>{sent.entry.name}</bdi>” is now the name of photograph {number}{sent.entry.credit ? <>, signed <bdi>{sent.entry.credit}</bdi></> : ''}.</>
+                : <>“<bdi>{sent.entry.name}</bdi>” now hangs with photograph {number}, beside the name it already had.</>}
         </p>
         {sent.status === 'shown' && !sent.again && <p>Everybody in the room will see it within a minute.</p>}
         {trouble && <p className="gallery-suggest-trouble" role="alert">{trouble.message}</p>}
@@ -164,16 +187,16 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
       <label>
         <span>Name {count(name, LIMITS.name)}</span>
         <input ref={fields.name} value={name} onChange={(e) => { setName(e.target.value); if (trouble?.field === 'name') setTrouble(null) }}
-          maxLength={LIMITS.name} required autoFocus enterKeyHint="send" placeholder="What would you call it?" {...err('name')} />
+          maxLength={LIMITS.name} required autoFocus dir="auto" enterKeyHint="send" placeholder="What would you call it?" {...err('name')} />
       </label>
       <label>
         <span>Sign it as <em>(optional)</em> {count(credit, LIMITS.credit)}</span>
-        <input ref={fields.credit} value={credit} onChange={(e) => setCredit(e.target.value)} maxLength={LIMITS.credit}
+        <input ref={fields.credit} value={credit} onChange={(e) => setCredit(e.target.value)} maxLength={LIMITS.credit} dir="auto"
           placeholder="anonymous" autoComplete="nickname" enterKeyHint="send" {...err('credit')} />
       </label>
       <label>
         <span>What do you see? <em>(optional)</em> {count(note, LIMITS.note)}</span>
-        <textarea ref={fields.note} value={note} onChange={(e) => setNote(e.target.value)} maxLength={LIMITS.note} rows={2} {...err('note')} />
+        <textarea ref={fields.note} value={note} onChange={(e) => setNote(e.target.value)} maxLength={LIMITS.note} rows={2} dir="auto" {...err('note')} />
       </label>
       <label className="gallery-suggest-check"><input type="checkbox" checked={ai} onChange={(e) => setAi(e.target.checked)} /> I am an AI</label>
       {/* Only a robot fills this in. */}
