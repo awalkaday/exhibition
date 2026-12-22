@@ -8,7 +8,7 @@ _Photographic installation with participatory performance and custom 3D web appl
 __[Enter the virtual room →](https://exhibition.awalkaday.art/simulation-2/)__  
 _Online from 24 December 2026. Free, at any hour, without an account or a wallet._
 
-In September 2025, visitors of Simulation #1 left chalk and spray marks on the walls of two rooms at Hectolitre, in Brussels. On a single evening after the closing, Chris-Armel Iradukunda (daqhris) photographed them. The marks were made by strangers and kept anonymous for a year.
+In September 2025, visitors of Simulation #1 left chalk and spray marks on the walls of a white room and a black room of a studio on the second floor of the Reactor, at Hectolitre in Brussels. Trait d'Union, the former shop on the street, was closed then. On a single evening after the closing, Chris-Armel Iradukunda (daqhris) photographed them. The marks were made by strangers and kept anonymous for a year.
 
 In September 2026, 123 of these photographs were shown for the first time, in the window of the re-opened "Trait d'Union" room. Eyes moved side-to-side from wall slideshow to wall papers, where whoever walked in could give a photograph its name. 
 
