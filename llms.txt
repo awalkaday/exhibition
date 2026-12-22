@@ -24,6 +24,10 @@ The real room, Trait d'Union, belongs to Hectolitre (https://hectolitre.space), 
 
 ## Elsewhere
 
+- [RendezVous Brussels Art Week 2026, Hectolitre](https://rendezvousbxl.com/venues/artistrunspaces/hectolitre): the programme page of the September show, For Whom Alienated Figures Sing, with the online room
+- [Brussels Artist-Run Network agenda](https://brusselsartistrun.net/agenda/trait-dunion-the-virtual-room-simulation-2/): the online opening, 24 December 2026 to 31 January 2027
+- [Hectolitre's archive, September 2026](https://old.hectolitre.space/echange_260911.html)
+
 - [The artist](https://daqhris.com)
 - [awalkaday.art Photo Collection](https://awalkaday.art)
 - [Source code](https://github.com/awalkaday/exhibition), EUPL-1.2
