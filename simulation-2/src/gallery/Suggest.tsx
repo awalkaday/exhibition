@@ -8,7 +8,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { Gallery, OnlineName, Photo } from './types'
-import { addMine, canTakeBack, keepKey, NAMES_URL, refresh, takeBack as giveBack, useNamingMode } from '../lib/names'
+import { addMine, canTakeBack, keepKey, namesFetch, refresh, takeBack as giveBack, useNamingMode } from '../lib/names'
 
 const LIMITS = { name: 120, credit: 80, note: 500 }
 
@@ -97,7 +97,7 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
     setSending(true); setTrouble(null)
     remember('namer', credit.trim()); remember('namer-ai', ai ? '1' : '')
     try {
-      const res = await fetch(`${NAMES_URL}/names`, {
+      const res = await namesFetch('/names', {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ photo: file, name, credit, note, ai, website: honey.current?.value ?? '' }),
       })

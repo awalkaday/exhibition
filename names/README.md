@@ -1,6 +1,8 @@
 # The names service of Simulation #2
 
-Where names given online to the 123 photographs arrive, at **https://names.awalkaday.art**.
+Its first address, names.awalkaday.art, still answers; its pages for people move to the new one.
+
+Where names given online to the 123 photographs arrive, at **https://names.exhibition.awalkaday.art**.
 A name is published the moment it is given: the room and the list read it back within a
 minute, for everybody. Every hour, `.github/workflows/names.yml` copies the published names
 into [`simulation-2/public/data/names.json`](../simulation-2/public/data/names.json), the
@@ -12,7 +14,7 @@ its own small SQLite database. It runs on Cloudflare's free plan.
 
 ## For the keeper, day to day
 
-Open **https://names.awalkaday.art/keeper** (on a phone too) and enter the keeper's token.
+Open **https://names.exhibition.awalkaday.art/keeper** (on a phone too) and enter the keeper's token.
 It lists every name, newest first, and reloads itself every 30 seconds.
 
 | You want to… | Do this |
@@ -60,7 +62,7 @@ Written for Cloudflare's dashboard as it looked in December 2026.
    - Under **Policies**, pick the template **Edit Cloudflare Workers**. Where it asks for an
      account, choose yours; where it asks for a zone, choose `awalkaday.art`.
    - Add one permission: **DNS**, access **Write**, zone `awalkaday.art`, so that it can make
-     the address `names.awalkaday.art`.
+     the address `names.exhibition.awalkaday.art`.
    - Leave *Token expiration* and *Client IP address filtering* empty: GitHub's machines
      change address.
    - **Continue to summary** → **Create token**. Copy it at once (it starts with `cfut_`);
@@ -77,7 +79,7 @@ Written for Cloudflare's dashboard as it looked in December 2026.
 5. **Deploy.** Merge, or run *Actions → Names service → Run workflow*. It tests the service,
    puts it online and checks that it answers. Without the secrets, it tests and skips the
    deploy, saying so.
-6. **Open** https://names.awalkaday.art/keeper and enter the keeper's token.
+6. **Open** https://names.exhibition.awalkaday.art/keeper and enter the keeper's token.
 
 **Changing the keeper's token** later: update the `NAMES_KEEPER_TOKEN` secret, then run
 *Actions → Names service → Run workflow*. The service keeps the old token until that run.

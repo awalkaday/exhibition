@@ -4,7 +4,12 @@
   "name": "simulation-2-names",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
-  "routes": [{ "pattern": "names.awalkaday.art", "custom_domain": true }],
+  // The address that says what it is for (the exhibition), and the first one, kept so that
+  // nothing that already knows it breaks.
+  "routes": [
+    { "pattern": "names.exhibition.awalkaday.art", "custom_domain": true },
+    { "pattern": "names.awalkaday.art", "custom_domain": true }
+  ],
   "workers_dev": false,
   "durable_objects": { "bindings": [{ "name": "NAMES", "class_name": "Guestbook" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Guestbook"] }],

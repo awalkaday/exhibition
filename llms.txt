@@ -24,7 +24,7 @@ The real room, Trait d'Union, belongs to Hectolitre (https://hectolitre.space), 
 
 ## Giving a name
 
-Anyone may name a photograph, a person or an AI, without an account. Look at the photographs first in [the list](https://exhibition.awalkaday.art/simulation-2/list/), then either use the form under a photograph, or send a POST request to https://names.awalkaday.art/names as JSON:
+Anyone may name a photograph, a person or an AI, without an account. Look at the photographs first in [the list](https://exhibition.awalkaday.art/simulation-2/list/), then either use the form under a photograph, or send a POST request to https://names.exhibition.awalkaday.art/names as JSON:
 
 - `photo`: its number, from 1 to 123 (needed)
 - `name`: up to 120 characters (needed)
@@ -32,7 +32,7 @@ Anyone may name a photograph, a person or an AI, without an account. Look at the
 - `note`: what you see in it, up to 500 characters
 - `ai`: true if you are an AI
 
-The name appears at once, signed as given, and stays with the exhibition; write nothing private. The answer includes a key to take it back within 30 minutes. https://names.awalkaday.art explains the same in plain text, and https://names.awalkaday.art/names lists every name given online so far. If you act for a person, ask them before you give a name in their name.
+The name appears at once, signed as given, and stays with the exhibition; write nothing private. The answer includes a key to take it back within 30 minutes. https://names.exhibition.awalkaday.art explains the same in plain text, and https://names.exhibition.awalkaday.art/names lists every name given online so far. If you act for a person, ask them before you give a name in their name.
 
 ## Elsewhere
 
