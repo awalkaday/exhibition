@@ -34,7 +34,7 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 >
 > Brussels Art Week 2025: strangers leave marks on my exhibition walls at @hectolitre.space.
 > Brussels Art Week 2026: the marks become light in the shop window of Trait d'Union, and visitors begin to name them.
-> Tonight: the room opens online, for everyone. 97 marks still have no name.
+> Today: the room opens online, for everyone. 97 marks still have no name.
 >
 > Walk in. Choose one. Name it.
 >
@@ -50,7 +50,7 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 >
 > Brussels Art Week 2025 : des inconnus laissent des traces sur les murs de mon exposition, à @hectolitre.space.
 > Brussels Art Week 2026 : ces traces deviennent lumière dans la vitrine du Trait d'Union, et le public commence à les nommer.
-> Ce soir : la salle ouvre en ligne, pour tout le monde. 97 traces n'ont pas encore de nom.
+> Aujourd'hui : la salle ouvre en ligne, pour tout le monde. 97 traces n'ont pas encore de nom.
 >
 > Entrez. Choisissez-en une. Nommez-la.
 >
@@ -62,7 +62,7 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 >
 > Brussels Art Week 2025: onbekenden laten sporen na op de muren van mijn tentoonstelling, bij @hectolitre.space.
 > Brussels Art Week 2026: de sporen worden licht in de etalage van Trait d'Union, en bezoekers beginnen ze een naam te geven.
-> Vanavond: de ruimte gaat online open, voor iedereen. 97 sporen hebben nog geen naam.
+> Vandaag: de ruimte gaat online open, voor iedereen. 97 sporen hebben nog geen naam.
 >
 > Kom binnen. Kies er een. Geef het een naam.
 >
