@@ -33,12 +33,21 @@ sender's connection (never the address itself), used only for that limit.
 
 ## Putting it online, once
 
-1. **A Cloudflare token.** In the Cloudflare dashboard: *My Profile → API Tokens → Create
-   Token → Edit Cloudflare Workers*. Under *Account Resources* choose your account; under
-   *Zone Resources*, the zone `awalkaday.art`. Add one permission: *Zone → DNS → Edit*, so
-   that it can make the address `names.awalkaday.art`. Create it and copy it.
-2. **Your account ID.** In the dashboard, open `awalkaday.art`: *Account ID* is on the right
-   of its overview page.
+Written for Cloudflare's dashboard as it looked in December 2026.
+
+1. **A Cloudflare token.** Click your profile icon (top right) → **Settings** → **User
+   settings** → **API credentials** → **API tokens** → **Create token**.
+   - Name it, for example `exhibition names`.
+   - Under **Policies**, pick the template **Edit Cloudflare Workers**. Where it asks for an
+     account, choose yours; where it asks for a zone, choose `awalkaday.art`.
+   - Add one permission: **DNS**, access **Write**, zone `awalkaday.art`, so that it can make
+     the address `names.awalkaday.art`.
+   - Leave *Token expiration* and *Client IP address filtering* empty: GitHub's machines
+     change address.
+   - **Continue to summary** → **Create token**. Copy it at once (it starts with `cfut_`);
+     it is shown only once.
+2. **Your account ID.** It is the long code in the dashboard's address, right after
+   `dash.cloudflare.com/`. It is not a secret.
 3. **A keeper's token.** Any long random string, kept in your password manager. For example:
    `openssl rand -base64 32`.
 4. **Three secrets in GitHub.** In the repository: *Settings → Secrets and variables →
@@ -47,7 +56,8 @@ sender's connection (never the address itself), used only for that limit.
    - `CLOUDFLARE_ACCOUNT_ID`: the ID of step 2
    - `NAMES_KEEPER_TOKEN`: the keeper's token of step 3
 5. **Deploy.** Merge, or run *Actions → Names service → Run workflow*. It tests the service,
-   puts it online and checks that it answers.
+   puts it online and checks that it answers. Without the secrets, it tests and skips the
+   deploy, saying so.
 6. **Open** https://names.awalkaday.art/keeper and enter the keeper's token.
 
 Until the service answers, the form tells visitors so and offers to send the same words by

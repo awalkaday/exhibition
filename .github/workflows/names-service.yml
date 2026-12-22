@@ -58,8 +58,20 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: names/package-lock.json
+      - name: Are the secrets there?
+        id: ready
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::No CLOUDFLARE_API_TOKEN secret yet: tested, not deployed. See names/README.md."
+          else
+            echo "yes=1" >> "$GITHUB_OUTPUT"
+          fi
       - run: npm ci
+        if: steps.ready.outputs.yes
       - name: Deploy to Cloudflare
+        if: steps.ready.outputs.yes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -68,6 +80,7 @@ jobs:
           npx wrangler deploy
           printf '%s' "$KEEPER_TOKEN" | npx wrangler secret put KEEPER_TOKEN
       - name: Check it answers
+        if: steps.ready.outputs.yes
         run: |
           sleep 5
           curl -fsS https://names.awalkaday.art/names | jq '{mode, names: (.names | length)}'
