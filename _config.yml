@@ -53,7 +53,7 @@ defaults:
   - scope: { path: "changes.md" }
     values:
       title: "What changed, and when"
-      description: "Every change to Simulation #2 that visitors can notice, from the first room in December 2026 to the names given online, visit counting and archiving."
+      description: "Every change visitors could notice in exhibition.awalkaday.art, from its first page in August 2025 and Simulation #1 to the online room of Simulation #2."
       canonical_url: https://exhibition.awalkaday.art/changes
   - scope: { path: "rights.md" }
     values:

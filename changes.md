@@ -1,6 +1,6 @@
 # What changed, and when
 
-Simulation #2 is a work in software, and software changes. Every change a visitor can notice is listed here, newest first. Every change of any kind, with who made it, is in the [history of the source code](https://github.com/awalkaday/exhibition/commits/main).
+exhibition.awalkaday.art is one work in software that holds two exhibitions, Simulation #1 and Simulation #2, and software changes. Every change a visitor could notice is listed here, newest first, from the first page in August 2025. Every change of any kind, with who made it and when, is in the [history of the source code](https://github.com/awalkaday/exhibition/commits/main), which is public.
 
 ## 24 December 2026: the online opening
 
@@ -27,6 +27,35 @@ The virtual room opens to everyone.
 - The list of all 123 photographs, with descriptions, for screen readers and browsers without 3D, and what hung on the walls.
 - Preview cards, own addresses for every page, and the [rights and licences](https://exhibition.awalkaday.art/rights).
 
-## September 2026
+## October 2026
 
-The photographs were shown in the window of Trait d'Union, on 12 and 13 September, and visitors named them on paper. In September 2025, the marks were made, during Simulation #1: its archive is [here](https://exhibition.awalkaday.art/hectolitre).
+- The front page is rewritten for both exhibitions. Its new title, "2-in-1 awalkaday.art Exhibitions", calls them a series of pop-up installations made to host the awalkaday.art Photo Collection, "and much more".
+
+## September 2026: Simulation #2 in Trait d'Union
+
+- On 12 and 13 September, during RendezVous Brussels Art Week, the 123 photographs of the marks were projected as a slideshow in the window of Trait d'Union, and visitors named them on three paper sheets.
+- On 28 and 29 September, the front page described Simulation #2, its room, dates and hours. The 123 photographs and the slideshow, as a video, were added to the site, with a link to a 3D room marked as under construction.
+
+## August 2026
+
+- 27 August: the work on a 3D room begins, with Claude, an AI, on the walking engine of fxhashArchive. For a few hours the front page showed technical notes in place of the exhibitions, then it was put back.
+
+## January 2026
+
+- The site's title and description are rewritten: "a series of pop-up artistic installations inside of exhibition venues".
+
+## September 2025: Simulation #1 at Hectolitre
+
+- From 4 to 6 September, during RendezVous Brussels Art Week, visitors left chalk and spray marks on the walls of a white room and a black room, in a studio on the second floor of the Reactor at Hectolitre. The page [Leave your marks on my exhibition walls](https://exhibition.awalkaday.art/hectolitre) was the invitation, and changed almost every day of the show: hours, texts, links and credits.
+- After the show, it became the exhibition's record: photographs of the rooms before and during the show, with descriptions, and links to the posts on Instagram.
+- 10 September: the site says that its code is open, with a link to the source.
+- 21 September: the code's licence changes from the Mozilla Public License to the European Union Public Licence (EUPL-1.2).
+- 22 September: the video tour of the first virtual exhibition, filmed in February 2024 on OnCyber, is added in two sizes.
+
+## August 2025: the first page
+
+- 31 August: the repository and its first pages are made, to move an exhibition "from the virtual to the physical world" at Hectolitre. The next day, the site gets its own address, exhibition.awalkaday.art.
+
+## Before: February 2024
+
+The first virtual exhibition, on OnCyber, which visitors of Simulation #1 saw on a laptop in the white room. Its video tour now plays on the laptop in the virtual room of Simulation #2.
