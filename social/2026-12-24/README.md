@@ -26,6 +26,15 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 |---|---|---|
 | 22 December 2026 | Instagram, [@walk.day](https://www.instagram.com/walk.day) | [The teaser](teaser-story.jpg), as a story with a countdown to 24 December, 12:00. Kept in the highlight "Exhibition" on the profile ([the story](https://www.instagram.com/stories/walk.day/4057908284087277115/), while it lasts) |
 
+## In the street: the shutter of Trait d'Union
+
+From 24 December, a poster on the shutter of Trait d'Union, Rue de l'Hectolitre 3, tells passers-by that the room behind it is open online. It is in French, Dutch and English, French first for the street. Printed by Belgium Copy, Brussels.
+
+[![The shutter poster](shutter-poster.jpg)](shutter-poster-a3.pdf)
+
+- [shutter-poster-a3.pdf](shutter-poster-a3.pdf): the file as printed, A3, 288 dpi, also good at A2. Its QR code opens the virtual room.
+- Made on a design canvas with Claude; the hand is photograph 10, as in the teaser.
+
 ## Main post, 24 December
 
 ### English
@@ -81,6 +90,7 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 ## Descriptions of the images, for screen readers
 
 - **Teaser:** The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark, left by a stranger. In two days, give it a name.
+- **Shutter poster:** The outline of an open hand, drawn on a wall, above a black field. Text: Trait d'Union · Hectolitre. Cette salle existe aussi en ligne · Deze ruimte bestaat ook online · This room is also online. Donnez-lui un nom. Geef het een naam. Give it a name. 123 marks left by strangers are waiting for a name, in the three languages. En ligne · Online, 24.12.2026 – 31.01.2027. Gratuit · Gratis · Free. Simulation #2 — Chris-Armel Iradukunda (daqhris). The logos of awalkaday.art and Hectolitre, joined by a hyphen. A large QR code that opens the virtual room, and exhibition.awalkaday.art.
 
 1. The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark.
 2. Chalk words, Be patient and breath, projected in a dark room. Text: Time is the material. 2026. A light.
