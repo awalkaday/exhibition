@@ -30,9 +30,9 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 
 From 24 December, a poster on the shutter of Trait d'Union, Rue de l'Hectolitre 3, tells passers-by that the room behind it is open online. It is in French, Dutch and English, French first for the street. Printed by Belgium Copy, Brussels.
 
-[![The shutter poster](shutter-poster.jpg)](shutter-poster-a3.pdf)
+[![The shutter poster](shutter-poster.jpg)](shutter-poster-a2.pdf)
 
-- [shutter-poster-a3.pdf](shutter-poster-a3.pdf): the file as printed, A3, 288 dpi, also good at A2. Its QR code opens the virtual room.
+- [shutter-poster-a2.pdf](shutter-poster-a2.pdf): the file as printed, at A2. It is laid out on an A3 page at 288 dpi and enlarged by the printer, about 200 dpi at A2. Its QR code, about 17 cm wide on the shutter, opens the virtual room.
 - Made on a design canvas with Claude; the hand is photograph 10, as in the teaser.
 
 ## Main post, 24 December
