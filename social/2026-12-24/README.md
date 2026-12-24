@@ -26,14 +26,19 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 |---|---|---|
 | 22 December 2026 | Instagram, [@walk.day](https://www.instagram.com/walk.day) | [The teaser](teaser-story.jpg), as a story with a countdown to 24 December, 12:00. Kept in the highlight "Exhibition" on the profile ([the story](https://www.instagram.com/stories/walk.day/4057908284087277115/), while it lasts) |
 
-## In the street: the shutter of Trait d'Union
+## In the street: two posters at Trait d'Union
 
-From 24 December, a poster on the shutter of Trait d'Union, Rue de l'Hectolitre 3, tells passers-by that the room behind it is open online. It is in French, Dutch and English, French first for the street. Printed by Belgium Copy, Brussels.
+From 24 December, two posters at Trait d'Union, Rue de l'Hectolitre 3, tell passers-by that the room behind them is open online. Both are in French, Dutch and English, French first for the street, and both carry the curatorial keyword, *Le temps est la matière · Tijd is het materiaal · Time is the material*, with the work's timeline: a mark in 2025, a light in 2026, a name from 24 December 2026, both at RendezVous Brussels Art Week. Printed by Belgium Copy, Brussels.
 
-[![The shutter poster](shutter-poster.jpg)](shutter-poster-a2.pdf)
+| On the shutter, A2 | Beside it, A3 |
+|---|---|
+| [![The shutter poster](shutter-poster.png)](shutter-poster-a2.pdf) | [![The poster of the 123 marks](marks-poster.png)](marks-poster-a3.pdf) |
 
-- [shutter-poster-a2.pdf](shutter-poster-a2.pdf): the file as printed, at A2. It is laid out on an A3 page at 288 dpi and enlarged by the printer, about 200 dpi at A2. Its QR code, about 17 cm wide on the shutter, opens the virtual room.
-- Made on a design canvas with Claude; the hand is photograph 10, as in the teaser.
+- [shutter-poster-a2.pdf](shutter-poster-a2.pdf): the hand, "Donnez-lui un nom", on black, for the shutter. A2, ready to print at full size. Its black QR code, about 17 cm wide, scans from the pavement.
+- [marks-poster-a3.pdf](marks-poster-a3.pdf): all 123 photographs in slideshow order, "123 traces, à nommer", on white, for eye level. A3, ready to print at full size. Its QR code, in Hectolitre's blue, takes the place of nine photographs.
+- Text, logos and QR codes are vector, and the fonts are embedded. The photographs are at their full resolution: the grid at 288 dpi, the hand at about 120 dpi on the A2, which holds at a few steps' distance.
+- `shutter-poster.png` and `marks-poster.png`: previews, 2246 × 3174 pixels.
+- Designed on a design canvas with Claude. Neither poster gives a count of the marks without a name, so they stay true for the whole run.
 
 ## Main post, 24 December
 
@@ -90,7 +95,8 @@ From 24 December, a poster on the shutter of Trait d'Union, Rue de l'Hectolitre 
 ## Descriptions of the images, for screen readers
 
 - **Teaser:** The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark, left by a stranger. In two days, give it a name.
-- **Shutter poster:** The outline of an open hand, drawn on a wall, above a black field. Text: Trait d'Union · Hectolitre. Cette salle existe aussi en ligne · Deze ruimte bestaat ook online · This room is also online. Donnez-lui un nom. Geef het een naam. Give it a name. 123 marks left by strangers are waiting for a name, in the three languages. En ligne · Online, 24.12.2026 – 31.01.2027. Gratuit · Gratis · Free. Simulation #2 — Chris-Armel Iradukunda (daqhris). The logos of awalkaday.art and Hectolitre, joined by a hyphen. A large QR code that opens the virtual room, and exhibition.awalkaday.art.
+- **Shutter poster (A2):** The outline of an open hand, drawn on a wall, above a black field. Text: Trait d'Union · Hectolitre. Cette salle existe aussi en ligne · Deze ruimte bestaat ook online · This room is also online. Donnez-lui un nom. Geef het een naam. Give it a name. Le temps est la matière. Tijd is het materiaal. Time is the material. Une trace · een spoor · a mark: 2025, 123 traces d'inconnus, Simulation #1, RendezVous Brussels Art Week. Une lumière · een licht · a light: 2026, Simulation #2, Trait d'Union, RendezVous Brussels Art Week. Un nom ? · een naam? · a name?: 24.12.2026 – 31.01.2027, online, free. Simulation #2 — Chris-Armel Iradukunda (daqhris). The logos of awalkaday.art and Hectolitre, joined by a hyphen. A large QR code that opens the virtual room, and exhibition.awalkaday.art.
+- **Poster of the 123 marks (A3):** On white, a grid of the 123 photographs of marks, with a blue QR code in its lower right corner. Text: Trait d'Union · Hectolitre. Le temps est la matière, Tijd is het materiaal · Time is the material. 123 traces, à nommer. 123 sporen om te benoemen · 123 marks to name. The same timeline, in three columns. In a black band: Donnez-leur un nom. Geef ze een naam. Name them. 24.12.2026 – 31.01.2027 · Gratuit · Gratis · Free. Simulation #2 — Chris-Armel Iradukunda (daqhris). The two logos, joined by a hyphen, and exhibition.awalkaday.art.
 
 1. The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark.
 2. Chalk words, Be patient and breath, projected in a dark room. Text: Time is the material. 2026. A light.
