@@ -44,6 +44,20 @@ Hung on 24 December, on the street façade of Trait d'Union: one A2 on the shutt
 - `shutter-poster.png` and `marks-poster.png`: previews, 2246 × 3174 pixels.
 - Designed on a design canvas with Claude. Neither poster gives a count of the marks without a name, so they stay true for the whole run.
 
+### On the façade, 24 December
+
+Photographed by Chris-Armel Iradukunda in the afternoon, once the posters were up.
+
+| | |
+|---|---|
+| [![The two posters on the shutters of Trait d'Union](facade-front.jpg)](facade-front.jpg) | [![The façade seen along the street](facade-street.jpg)](facade-street.jpg) |
+
+- `facade-front.jpg`: the A3 inside the peak of the blue line painted on the door's shutter, and the A2 on the window's shutter above the painted words "Le Trait-d'union".
+- `facade-street.jpg`: the same façade seen along the street, from the house number 3, with both posters on the blue line.
+- `la-vitrine-day.jpg`: next door, La Vitrine, Hectolitre's other window, with Christmas lights installed by the artist the same day. Its handwritten text was written by many hands: the residents of Hectolitre who took part in RendezVous Brussels Art Week 2026, a week before the collective exhibition in September.
+
+[![La Vitrine by day](la-vitrine-day.jpg)](la-vitrine-day.jpg)
+
 ## Main post, 24 December
 
 ### English
@@ -101,6 +115,9 @@ Hung on 24 December, on the street façade of Trait d'Union: one A2 on the shutt
 - **Teaser:** The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark, left by a stranger. In two days, give it a name.
 - **Shutter poster (A2):** The outline of an open hand, drawn on a wall, above a black field. Text: Trait d'Union · Hectolitre. Cette salle existe aussi en ligne · Deze ruimte bestaat ook online · This room is also online. Donnez-lui un nom. Geef het een naam. Give it a name. Le temps est la matière. Tijd is het materiaal. Time is the material. Une trace · een spoor · a mark: 2025, 123 traces d'inconnus, Simulation #1, RendezVous Brussels Art Week. Une lumière · een licht · a light: 2026, Simulation #2, Trait d'Union, RendezVous Brussels Art Week. Un nom ? · een naam? · a name?: 24.12.2026 – 31.01.2027, online, free. Simulation #2 — Chris-Armel Iradukunda (daqhris). The logos of awalkaday.art and Hectolitre, joined by a hyphen. A large QR code that opens the virtual room, and exhibition.awalkaday.art.
 - **Poster of the 123 marks (A3):** On white, a grid of the 123 photographs of marks, with a blue QR code in its lower right corner. Text: Trait d'Union · Hectolitre. Le temps est la matière, Tijd is het materiaal · Time is the material. 123 traces, à nommer. 123 sporen om te benoemen · 123 marks to name. The same timeline, in three columns. In a black band: Donnez-leur un nom. Geef ze een naam. Name them. 24.12.2026 – 31.01.2027 · Gratuit · Gratis · Free. Simulation #2 — Chris-Armel Iradukunda (daqhris). The two logos, joined by a hyphen, and exhibition.awalkaday.art.
+- **Façade, front:** Two cream metal shutters on a grey stone façade, crossed by a painted blue line that zigzags like a hyphen. On the narrow shutter of the door, the A3 poster of the 123 marks sits inside a peak of the line. On the wide shutter of the window, the black A2 poster with the hand hangs above the painted words "Le Trait-d'union".
+- **Façade, along the street:** The same shutters seen at an angle from the house number 3, the blue line running across both and the two posters on it; further along, a bicycle with a basket of flowers and a parking sign.
+- **La Vitrine by day:** A shop window with a handwritten text in pale blue: "Alienated figures sing melancholic birthday songs for childhood dreams. Happy birthday, everyone! Inside the marble cathedral of Hectolitre, the collective unconscious becomes a mantra of remembrance, refracted through a Fresnel lens. Rivers of ghostly matter dissolve past the edge of human knowledge. We wish we could transmit the weight of time to you, mind to mind, before the trickling sand turns memory into a silica desert." Small coloured Christmas lights around the edges, and the words "La Vitrine" in blue at the bottom.
 
 1. The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark.
 2. Chalk words, Be patient and breath, projected in a dark room. Text: Time is the material. 2026. A light.
