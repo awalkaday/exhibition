@@ -28,7 +28,9 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 
 ## In the street: two posters at Trait d'Union
 
-From 24 December, two posters at Trait d'Union, Rue de l'Hectolitre 3, tell passers-by that the room behind them is open online. Both are in French, Dutch and English, French first for the street, and both carry the curatorial keyword, *Le temps est la matière · Tijd is het materiaal · Time is the material*, with the work's timeline: a mark in 2025, a light in 2026, a name from 24 December 2026, both at RendezVous Brussels Art Week. Printed by Belgium Copy, Brussels.
+From 24 December, two posters at Trait d'Union, Rue de l'Hectolitre 3, tell passers-by that the room behind them is open online. Both are in French, Dutch and English, French first for the street, and both carry the curatorial keyword, *Le temps est la matière · Tijd is het materiaal · Time is the material*, with the work's timeline: a mark in 2025, a light in 2026, a name from 24 December 2026, both at RendezVous Brussels Art Week. Printed by Belgium Copy ([clickprint.be](https://www.clickprint.be)), in the centre of Brussels: two A2 and four A3.
+
+Hung on 24 December, on the street façade of Trait d'Union: one A2 on the shutter over the large window, one A3 on the shutter over the street door. The others are kept as spares.
 
 | On the shutter, A2 | Beside it, A3 |
 |---|---|
