@@ -57,7 +57,11 @@ Photographed by Chris-Armel Iradukunda in the afternoon, once the posters were u
 - `facade-street.jpg`: the same façade seen along the street, from the house number 3, with both posters on the blue line.
 - `la-vitrine-day.jpg`: next door, La Vitrine, Hectolitre's other window, with Christmas lights installed by the artist the same day. Its handwritten text was written by many hands: the residents of Hectolitre who took part in RendezVous Brussels Art Week 2026, a week before the collective exhibition in September.
 
-[![La Vitrine by day](la-vitrine-day.jpg)](la-vitrine-day.jpg)
+| By day | At night |
+|---|---|
+| [![La Vitrine by day](la-vitrine-day.jpg)](la-vitrine-day.jpg) | [![La Vitrine at night](la-vitrine-night.jpg)](la-vitrine-night.jpg) |
+
+- `la-vitrine-night.jpg`: La Vitrine the same evening, its Christmas lights on. Photographed by Chris-Armel Iradukunda and edited, first by him, then with Claude: a faint glow on the bulbs, the walls around the window dimmed, and the reflection of a parked van in the glass softened. Nothing was added to the picture.
 
 ## Main post, 24 December
 
@@ -119,6 +123,7 @@ Photographed by Chris-Armel Iradukunda in the afternoon, once the posters were u
 - **Façade, front:** Two cream metal shutters on a grey stone façade, crossed by a painted blue line that zigzags like a hyphen. On the narrow shutter of the door, the A3 poster of the 123 marks sits inside a peak of the line. On the wide shutter of the window, the black A2 poster with the hand hangs above the painted words "Le Trait-d'union".
 - **Façade, along the street:** The same shutters seen at an angle from the house number 3, the blue line running across both and the two posters on it; further along, a bicycle with a basket of flowers and a parking sign.
 - **La Vitrine by day:** A shop window with a handwritten text in pale blue: "Alienated figures sing melancholic birthday songs for childhood dreams. Happy birthday, everyone! Inside the marble cathedral of Hectolitre, the collective unconscious becomes a mantra of remembrance, refracted through a Fresnel lens. Rivers of ghostly matter dissolve past the edge of human knowledge. We wish we could transmit the weight of time to you, mind to mind, before the trickling sand turns memory into a silica desert." Small coloured Christmas lights around the edges, and the words "La Vitrine" in blue at the bottom.
+- **La Vitrine at night:** The same shop window after dark. Strings of small coloured lights, red, green, pink, blue and amber, frame the handwritten text and glow softly; spotlights shine along the top. The glass behind the text is warm amber, the blue line and the words "La Vitrine" run along the bottom, and the walls around the window are in shadow.
 
 1. The outline of an open hand, drawn on a wall. Text: Time is the material. 2025. A mark.
 2. Chalk words, Be patient and breath, projected in a dark room. Text: Time is the material. 2026. A light.
