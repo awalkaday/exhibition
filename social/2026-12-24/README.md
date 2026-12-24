@@ -25,6 +25,8 @@ Post the main one at 12:00, when the countdown ends and the Brussels Artist-Run 
 | Date | Where | What |
 |---|---|---|
 | 22 December 2026 | Instagram, [@walk.day](https://www.instagram.com/walk.day) | [The teaser](teaser-story.jpg), as a story with a countdown to 24 December, 12:00. Kept in the highlight "Exhibition" on the profile ([the story](https://www.instagram.com/stories/walk.day/4057908284087277115/), while it lasts) |
+| 24 December 2026 | Instagram, [@walk.day](https://www.instagram.com/walk.day) | [The main post](https://www.instagram.com/p/DhVXEioiAB7/): the four images, with the caption in English, French and Dutch. Located at Hectolitre; @hectolitre.space and @rendezvousbxl tagged on the images, and @hectolitre.space invited as collaborator |
+| 24 December 2026 | The street façade of Trait d'Union | [The two posters](#in-the-street-two-posters-at-trait-dunion): the A2 on the shutter over the window, the A3 on the shutter over the door |
 
 ## In the street: two posters at Trait d'Union
 
@@ -32,7 +34,7 @@ From 24 December, two posters at Trait d'Union, Rue de l'Hectolitre 3, tell pass
 
 Hung on 24 December, on the street façade of Trait d'Union: one A2 on the shutter over the large window, one A3 on the shutter over the street door. The others are kept as spares.
 
-| On the shutter, A2 | Beside it, A3 |
+| On the window's shutter, A2 | On the door's shutter, A3 |
 |---|---|
 | [![The shutter poster](shutter-poster.png)](shutter-poster-a2.pdf) | [![The poster of the 123 marks](marks-poster.png)](marks-poster-a3.pdf) |
 
