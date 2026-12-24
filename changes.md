@@ -4,7 +4,8 @@ exhibition.awalkaday.art is one work in software that holds two exhibitions, Sim
 
 ## 24 December 2026: the online opening
 
-The virtual room opens to everyone.
+- The virtual room opens to everyone.
+- In the street, two posters on the shutters of Trait d'Union point passers-by to the room online: the hand on the window, the 123 marks on the door.
 
 ## 22 December 2026
 
