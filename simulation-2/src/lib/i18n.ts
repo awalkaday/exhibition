@@ -41,6 +41,10 @@ export const samePageIn = (lang: Lang): string => {
   return `${BASE}${path}${location.search}${location.hash}`
 }
 
+/** A page of the main site in the page's language: siteIn('credits') → …/fr/credits. */
+export const siteIn = (path: string, lang: Lang = pageLang()) =>
+  `https://exhibition.awalkaday.art/${lang === 'en' ? '' : `${lang}/`}${path}`
+
 /** The visitor's choice, shared with the rest of the site (same key as _layouts/default.html). */
 export const keepLang = (lang: Lang) => { try { localStorage.setItem('lang', lang) } catch { /* private window */ } }
 export const keptLang = (): Lang | null => {

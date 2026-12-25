@@ -14,8 +14,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Hosts } from '../components/Logos'
-import { CREDITS_URL, RIGHTS_URL, REPO_URL, SITE_URL } from '../lib/links'
-import { pre } from '../lib/i18n'
+import { REPO_URL, SITE_URL } from '../lib/links'
+import { pre, siteIn } from '../lib/i18n'
 import { words } from '../lib/words'
 import { LangHint, LangSwitch } from '../components/LangSwitch'
 import type { AboutPanel, Light, Room } from './types'
@@ -123,8 +123,8 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
             </section>
           ))}
           <Hosts />
-          <p><a href={CREDITS_URL}>{w.credits}</a></p>
-          <p><a href={RIGHTS_URL}>{w.rights}</a></p>
+          <p><a href={siteIn('credits')}>{w.credits}</a></p>
+          <p><a href={siteIn('rights')}>{w.rights}</a></p>
           <p><Link to={`${pre()}/documentation/`}>{w.installationPhotos}</Link></p>
           {/* The way out of the building — out to the main site, not to a second
               in-app route, since this app has only ever the one. */}

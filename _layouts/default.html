@@ -72,8 +72,8 @@
     <!-- FOOTER  -->
     <div id="footer_wrap" class="outer">
       <footer class="inner">
-        <p class="copyright">{{ t.published }} (<a href="{{ '/credits' | relative_url }}">{{ t.credits }}</a>)<br>
-        {{ t.copyright }} (<a href="{{ '/rights' | relative_url }}">{{ t.rights }}</a>)<br>
+        <p class="copyright">{{ t.published }} (<a href="{{ site.data.i18n.pages.credits[lang] | relative_url }}">{{ t.credits }}</a>)<br>
+        {{ t.copyright }} (<a href="{{ site.data.i18n.pages.rights[lang] | relative_url }}">{{ t.rights }}</a>)<br>
         {{ t.source }} <a href="https://github.com/awalkaday/exhibition" target="_blank" rel="noopener noreferrer">github.com/awalkaday/exhibition</a></p>
         <p class="logos"><a href="https://awalkaday.art"><img src="{{ '/assets/awalkaday/logo-white.svg' | relative_url }}" alt="awalkaday.art, a person walking through a city" width="92" height="99" /></a><span></span><a href="https://hectolitre.space"><img src="{{ '/assets/hectolitre/logo-white.svg' | relative_url }}" alt="Hectolitre, artist-run space in Brussels" width="92" height="96" /></a></p>
       </footer>
