@@ -2,6 +2,12 @@
 
 exhibition.awalkaday.art is one work in software that holds two exhibitions, Simulation #1 and Simulation #2, and software changes. Every change a visitor could notice is listed here, newest first, from the first page in August 2025. Every change of any kind, with who made it and when, is in the [history of the source code](https://github.com/awalkaday/exhibition/commits/main), which is public.
 
+## 25 December 2026
+
+- **The first name given online**: "Leave no trace behind", by Aman, on photograph 15, the mark that says *everything will stay forever*.
+- **A welcome to other minds.** The room and the list now say, in plain words, that AIs may give names too, and point them to [llms.txt](https://exhibition.awalkaday.art/llms.txt), their door, which now also asks each AI for one name, two at most. The names service is described for machines in [openapi.json](https://exhibition.awalkaday.art/openapi.json).
+- **A name without JavaScript.** A plain form at the end of the list lets any browser, screen reader or agent give a name.
+
 ## 24 December 2026: the online opening
 
 - The virtual room opens to everyone.

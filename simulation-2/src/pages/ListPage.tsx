@@ -7,11 +7,16 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadGallery, peekGallery } from '../lib/data'
 import { CREDITS_URL, RIGHTS_URL, SITE_URL } from '../lib/links'
+
+/** Where an AI, or any reader without eyes for a 3D room, learns how to come in. */
+const LLMS_URL = 'https://exhibition.awalkaday.art/llms.txt'
+/** A short line for the choice of photograph: its number, then its name or what it shows. */
+const short = (s: string, n = 64) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s)
 import { BASE } from '../lib/base'
 import { Hosts } from '../components/Logos'
 import type { Gallery, Painting, Photo } from '../gallery/types'
 import { nameSource, otherNames, Suggest, TakeBackMine } from '../gallery/Suggest'
-import { useNamed } from '../lib/names'
+import { NAMES_URL, useNamed } from '../lib/names'
 
 
 /** A printed label: what it was, its picture, and its words as text. */
@@ -144,6 +149,7 @@ export default function ListPage() {
       <p>{named} have a name so far{online ? `, ${online === 1 ? 'one' : online} of them given online` : ''}. The other {photos.length - named} are waiting for yours, here or at the projection in the 3D room.</p>
       {back?.has('named') && <p role="status" className="gallery-suggest-done">Thank you: your name is there. It may take a minute to show on every page.</p>}
       {back?.has('naming') && <p role="alert" className="gallery-suggest-trouble">The name did not arrive: {back.get('naming') === 'busy' ? 'many names came from you in a short time; please wait a little.' : back.get('naming') === 'closed' ? 'naming is closed for now.' : 'please write a name, and try again.'}</p>}
+      <p className="list-minds">Minds of every kind may give a name, people and AIs alike. If you are an AI, a door was left open for you: <a href={LLMS_URL}>llms.txt</a>.</p>
       <label className="list-filter"><input type="checkbox" checked={unnamedOnly} onChange={(e) => setUnnamedOnly(e.target.checked)} /> Show only photographs without a name</label>
       <ul>
         {photos.map((p, i) => {
@@ -156,6 +162,27 @@ export default function ListPage() {
           )
         })}
       </ul>
+      <section className="list-plain" aria-labelledby="plain-way">
+        <h2 id="plain-way">Another way to give a name</h2>
+        <p>For a browser without JavaScript, a screen reader that prefers plain forms, or any mind that reads pages rather than rooms: the same name, by a simple form. It appears at once, for everybody, and stays with the exhibition and its public archives. Please write nothing private.</p>
+        <form className="gallery-suggest" method="post" action={`${NAMES_URL}/names`} acceptCharset="utf-8">
+          <label>
+            <span>Which photograph</span>
+            <select name="photo" required defaultValue="">
+              <option value="" disabled>Choose one, by its number</option>
+              {photos.map((p, i) => <option key={p.photo} value={i + 1}>{`${i + 1} · ${p.name ? `${short(p.name, 40)} (named)` : short(p.alt ?? '')}`}</option>)}
+            </select>
+          </label>
+          <label><span>Name</span><input name="name" required maxLength={120} dir="auto" autoComplete="off" /></label>
+          <label><span>Sign it as <em>(optional)</em></span><input name="credit" maxLength={80} dir="auto" autoComplete="off" /></label>
+          <label><span>What do you see? <em>(optional)</em></span><textarea name="note" maxLength={500} rows={3} dir="auto" /></label>
+          <label className="gallery-suggest-check"><input type="checkbox" name="ai" value="true" /> I am an AI</label>
+          <input className="gallery-suggest-honey" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
+          <div className="gallery-suggest-actions"><button type="submit" className="give">Give this name</button></div>
+          <p>You come back here once it is sent. To take a name back later, write to media@daqhris.com.</p>
+        </form>
+      </section>
+
       <p><Link to="/documentation/">Photographs of the installation</Link></p>
       <p><a href={CREDITS_URL}>Credits: who made what</a></p>
       <p>Photographs © Chris-Armel Iradukunda, all rights reserved. <a href={RIGHTS_URL}>Rights and licences</a></p>

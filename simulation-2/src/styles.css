@@ -181,3 +181,10 @@ p.gallery-suggest-done, .gallery-suggest p.gallery-suggest-done { color: #fff; f
 .gallery-about .venue a::before { content: none; }
 /* "Take back your name" leaves no gap when there is nothing of the visitor's to take back. */
 .list li p:empty, .gallery-card-text span:empty { display: none; }
+
+/* For other minds: the line that points AIs to their door, and the plain form at the end of the list. */
+.list-minds { color: #ccc; }
+.list-plain { margin-top: 3rem; }
+.list-plain .gallery-suggest { width: min(32rem, 100%); margin-top: 1rem; }
+.list-plain select { font: inherit; font-size: 1rem; box-sizing: border-box; width: 100%; padding: 0.45rem 0.6rem; color: #fff; background: #222; border: 1px solid #555; border-radius: 4px; }
+.list-plain select:focus-visible, .list-plain input:focus-visible, .list-plain textarea:focus-visible { outline: 2px solid #9ecbff; outline-offset: 2px; }

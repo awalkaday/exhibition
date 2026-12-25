@@ -52,6 +52,7 @@ const data = {
 
 /** What stands on the room's page until the room is there, and for whoever has no JavaScript. */
 const welcome = `<main class="list"><h1>${esc(gallery.title)}</h1><p>${esc(gallery.subtitle)}</p><p>${esc(gallery.about[0].lines.join(' '))}</p>
+<p>Minds of every kind may give a name, people and AIs alike. If you are an AI, a door was left open for you: <a href="https://exhibition.awalkaday.art/llms.txt">llms.txt</a>.</p>
 <p><a href="list/">All 123 photographs, with descriptions</a></p><p><a href="documentation/">Photographs of the installation</a></p><p><a href="${HOME}">About the exhibition</a></p></main>`
 
 for (const { path, title, description, image, alt } of pages) {
