@@ -1,0 +1,23 @@
+[
+  {
+    "path": "",
+    "title": "Simulation #2 : Né de nombreuses marques, nommé par peu d'esprits",
+    "description": "Entrez dans le Trait d'Union virtuel d'Hectolitre, à Bruxelles, et donnez un nom à l'une des 123 photographies de marques laissées par des inconnus. Gratuit, sans compte.",
+    "image": "https://exhibition.awalkaday.art/assets/cards/room.jpg",
+    "alt": "La salle virtuelle Trait d'Union le soir, avec une photographie projetée dans la vitrine. Titre : Born of many marks, Named by few minds."
+  },
+  {
+    "path": "list/",
+    "title": "123 marques laissées par des inconnus : donnez un nom à l'une d'elles | Simulation #2",
+    "description": "Les 123 photographies de Simulation #2 avec leurs descriptions, les noms donnés jusqu'ici, et ce qui était accroché aux murs de Trait d'Union, à Hectolitre, Bruxelles.",
+    "image": "https://exhibition.awalkaday.art/assets/cards/list.jpg",
+    "alt": "Des photographies de marques à la craie et à la bombe, côte à côte. Titre : 123 marks left by strangers. Give one a name."
+  },
+  {
+    "path": "documentation/",
+    "title": "Simulation #2 telle qu'elle était, septembre 2026 | Trait d'Union, Hectolitre",
+    "description": "Photographies en couleur de Simulation #2 de Chris-Armel Iradukunda (daqhris) à Trait d'Union, Hectolitre, Bruxelles, pendant la RendezVous Brussels Art Week 2026.",
+    "image": "https://exhibition.awalkaday.art/assets/cards/documentation.jpg",
+    "alt": "Une marque à la craie, Be patient and breath, projetée dans la salle sombre et reflétée dans un vieux miroir."
+  }
+]

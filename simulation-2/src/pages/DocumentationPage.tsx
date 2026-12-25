@@ -7,6 +7,9 @@ import { Link } from 'react-router-dom'
 import { loadGallery, peekGallery } from '../lib/data'
 import { RIGHTS_URL } from '../lib/links'
 import { BASE } from '../lib/base'
+import { pre } from '../lib/i18n'
+import { words } from '../lib/words'
+import { LangHint, LangSwitch } from '../components/LangSwitch'
 import type { Gallery } from '../gallery/types'
 
 
@@ -14,14 +17,17 @@ export default function DocumentationPage() {
   const [gallery, setGallery] = useState<Gallery | null>(peekGallery)
   const [failed, setFailed] = useState(false)
   useEffect(() => { loadGallery().then(setGallery, () => setFailed(true)) }, [])
+  const w = words()
 
-  if (failed) return <main className="list"><p>The photographs could not be loaded. Please reload the page.</p></main>
-  if (!gallery) return <main className="list"><p>Loading…</p></main>
+  if (failed) return <main className="list"><p>{w.docsFailed}</p></main>
+  if (!gallery) return <main className="list"><p>{w.loading}</p></main>
   return (
     <main className="list documentation">
-      <h1>{gallery.title}, as it stood</h1>
-      <p>Trait d'Union, Hectolitre, Brussels. Open on 12 and 13 September 2026; photographed on 17 September by {gallery.artist}.</p>
-      <p><Link to="/">Enter the 3D room</Link></p>
+      <LangSwitch />
+      <LangHint />
+      <h1>{w.asItStood(gallery.title ?? '')}</h1>
+      <p>{w.docsIntro(gallery.artist ?? '')}</p>
+      <p><Link to={`${pre()}/`}>{w.enter3d}</Link></p>
       {gallery.documentation?.map((part) => (
         <section key={part.heading}>
           <h2>{part.heading}</h2>
@@ -36,8 +42,8 @@ export default function DocumentationPage() {
           </ul>
         </section>
       ))}
-      <p>Photographs © Chris-Armel Iradukunda, all rights reserved. <a href={RIGHTS_URL}>Rights and licences</a></p>
-      <p><Link to="/list/">All 123 photographs of the marks</Link></p>
+      <p>{w.rightsLine}<a href={RIGHTS_URL}>{w.rights}</a></p>
+      <p><Link to={`${pre()}/list/`}>{w.all123}</Link></p>
     </main>
   )
 }

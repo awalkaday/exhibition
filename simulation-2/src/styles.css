@@ -188,3 +188,23 @@ p.gallery-suggest-done, .gallery-suggest p.gallery-suggest-done { color: #fff; f
 .list-plain .gallery-suggest { width: min(32rem, 100%); margin-top: 1rem; }
 .list-plain select { font: inherit; font-size: 1rem; box-sizing: border-box; width: 100%; padding: 0.45rem 0.6rem; color: #fff; background: #222; border: 1px solid #555; border-radius: 4px; }
 .list-plain select:focus-visible, .list-plain input:focus-visible, .list-plain textarea:focus-visible { outline: 2px solid #9ecbff; outline-offset: 2px; }
+
+/* Languages: EN · FR · NL. On the list and the documentation, a quiet line at the top; over
+   the room, a pill like the buttons beside it; the one-line offer sits under the room's name. */
+.lang-switch { font-size: 0.95rem; letter-spacing: 0.04em; color: #888; }
+.lang-switch a { color: #9cc3ff; text-decoration: none; padding: 0.15rem 0.1rem; }
+.lang-switch a:hover, .lang-switch a:focus-visible { text-decoration: underline; }
+.lang-switch strong { color: #eee; }
+.list .lang-switch { margin: 0 0 1rem; }
+.gallery-hud .gallery-lang { padding: 0.4rem 0.8rem; border-radius: 6px; background: rgba(17, 17, 17, 0.8); border: 1px solid #444; white-space: nowrap; }
+.lang-hint a { color: #9cc3ff; }
+.gallery-hud .gallery-lang-hint { pointer-events: auto; display: inline-block; margin: 0 1rem; padding: 0.4rem 0.9rem; border-radius: 6px; background: rgba(17, 17, 17, 0.8); font-size: 0.9rem; }
+.list .lang-hint { margin: -0.5rem 0 1rem; }
+@media (max-width: 480px) { .gallery-hud .gallery-lang { padding: 0.4rem 0.5rem; font-size: 0.85rem; } }
+/* A phone: the buttons wrap to a second line rather than push the languages off the screen. */
+@media (max-width: 600px) {
+  .gallery-hud-top { flex-wrap: wrap; row-gap: 0.4rem; }
+  .gallery-hud .gallery-rooms-button, .gallery-hud .gallery-room { white-space: nowrap; }
+  .gallery-hud .gallery-lang { margin-left: auto; }
+  .gallery-hud .gallery-rooms { top: 6rem; max-height: calc(100% - 7rem); overflow-y: auto; }
+}

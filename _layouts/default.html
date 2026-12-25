@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+{%- assign lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign alts = site.data.i18n.pages[page.ref] | default: site.data.i18n.pages.home -%}
+<html lang="{{ lang }}">
 
   <head>
     <meta charset='utf-8'>
@@ -11,7 +14,19 @@
     {% include head-custom.html %}
     <link rel="help" type="text/plain" href="https://exhibition.awalkaday.art/llms.txt" title="For AIs and other agents: how to come in and give a name" />
     <link rel="service-desc" type="application/openapi+json" href="https://exhibition.awalkaday.art/openapi.json" title="The names service, described for machines" />
-    <style>.logos { display: flex; align-items: center; gap: 18px; } .logos span { width: 34px; height: 4px; background: #fff; } .logos img, .header-logo img { display: block; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; } .header-logo { float: right; margin: 0 0 12px 32px; } #main_content code { overflow-wrap: anywhere; } #main_content table { width: 100%; } #main_content td { vertical-align: top; } #main_content thead { display: none; } @media print, screen and (max-width: 640px) { #project_title { font-size: 2em; } .header-logo { margin-left: 16px; } .header-logo img { width: 84px; height: auto; } }</style>
+    {%- if page.ref %}
+    {%- for l in site.data.i18n.order %}
+    <link rel="alternate" hreflang="{{ l }}" href="{{ alts[l] | absolute_url }}" />
+    {%- endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ alts.en | absolute_url }}" />
+    {%- endif %}
+    <style>.logos { display: flex; align-items: center; gap: 18px; } .logos span { width: 34px; height: 4px; background: #fff; } .logos img, .header-logo img { display: block; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; } .header-logo { float: right; margin: 0 0 12px 32px; } #main_content code { overflow-wrap: anywhere; } #main_content table { width: 100%; } #main_content td { vertical-align: top; } #main_content thead { display: none; } @media print, screen and (max-width: 640px) { #project_title { font-size: 2em; } .header-logo { margin-left: 16px; } .header-logo img { width: 84px; height: auto; } }
+    .lang-switch { font-size: 0.95em; margin: 0 0 10px; letter-spacing: 0.04em; } .lang-switch a, .lang-switch strong { color: #fff; } .lang-switch strong { border-bottom: 2px solid #fff; }
+    .site-menu { clear: both; margin: 14px 0 0; padding: 0; } .site-menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; } .site-menu li { margin: 0; } .site-menu a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); } .site-menu a:hover, .site-menu a:focus { border-bottom-color: #fff; } .site-menu .out::after { content: " ↗"; font-size: .8em; opacity: .7; }
+    .lang-hint[hidden] { display: none; } .lang-hint { margin: 10px 0 0; } .lang-hint a { color: #fff; font-weight: bold; }
+    #main_content .note-mind { background: #f2df6b; color: #23211b; transform: rotate(-1.3deg); padding: 18px 22px 14px; margin: 26px 4px 30px; max-width: 26em; box-shadow: 3px 5px 14px rgba(0,0,0,.45); border-radius: 2px; }
+    #main_content .note-mind p { margin: 0 0 10px; } #main_content .note-mind .note-q { font-size: 1.5em; font-weight: bold; line-height: 1.2; } #main_content .note-mind .note-q em { font-size: .62em; font-weight: normal; display: block; margin-top: 4px; } #main_content .note-mind a { color: #1d3c8f; }
+    @media (prefers-reduced-motion: reduce) { #main_content .note-mind { transform: none; } }</style>
   </head>
 
   <body>
@@ -21,8 +36,27 @@
     <div id="header_wrap" class="outer">
         <header class="inner">
           <a class="header-logo" href="https://awalkaday.art"><img src="{{ '/assets/awalkaday/logo-white.svg' | relative_url }}" alt="awalkaday.art" width="150" height="162" /></a>
-          <h1 id="project_title">{{ site.title | default: site.github.repository_name }}</h1>
-          <h2 id="project_tagline">{{ site.description | default: site.github.project_tagline }}</h2>
+          <nav class="lang-switch" aria-label="{{ t.language }}">
+            {%- for l in site.data.i18n.order -%}
+            {%- unless forloop.first %}<span aria-hidden="true"> · </span>{% endunless -%}
+            {%- if l == lang -%}<strong aria-current="page" lang="{{ l }}">{{ l | upcase }}</strong>
+            {%- else -%}<a href="{{ alts[l] | relative_url }}" hreflang="{{ l }}" lang="{{ l }}" title="{{ site.data.i18n[l].name }}" data-lang="{{ l }}">{{ l | upcase }}</a>{%- endif -%}
+            {%- endfor -%}
+          </nav>
+          <h1 id="project_title">{{ t.title }}</h1>
+          <h2 id="project_tagline">{{ t.tagline }}</h2>
+          <nav class="site-menu" aria-label="{{ t.menu_label }}">
+            <ul>
+              {%- for item in t.menu %}
+              <li><a href="{% if item.out %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.out %} class="out" target="_blank" rel="noopener noreferrer"{% endif %}{% if item.en %} hreflang="en" title="{{ t.only_english }}"{% endif %}>{{ item.label }}</a></li>
+              {%- endfor %}
+            </ul>
+          </nav>
+          {%- if lang == "en" %}
+          {%- for l in site.data.i18n.order %}{% unless l == "en" %}
+          <p class="lang-hint" hidden data-hint="{{ l }}" lang="{{ l }}"><a href="{{ alts[l] | relative_url }}" data-lang="{{ l }}">{{ site.data.i18n[l].hint }}</a></p>
+          {%- endunless %}{% endfor %}
+          {%- endif %}
         </header>
     </div>
 
@@ -36,12 +70,27 @@
     <!-- FOOTER  -->
     <div id="footer_wrap" class="outer">
       <footer class="inner">
-        <p class="copyright">Published online from <strong>Belgium</strong> by <a href="https://github.com/daqhris">daqhris</a>, with code by daqhris and Claude, an AI (<a href="{{ '/credits' | relative_url }}">credits</a>)<br>
-        Photographs, films and texts © 2024 - 2026 Chris-Armel Iradukunda, all rights reserved (<a href="{{ '/rights' | relative_url }}">rights and licences</a>)<br>
-        Source code: <a href="https://github.com/awalkaday/exhibition" target="_blank" rel="noopener noreferrer">github.com/awalkaday/exhibition</a></p>
+        <p class="copyright">{{ t.published }} (<a href="{{ '/credits' | relative_url }}">{{ t.credits }}</a>)<br>
+        {{ t.copyright }} (<a href="{{ '/rights' | relative_url }}">{{ t.rights }}</a>)<br>
+        {{ t.source }}: <a href="https://github.com/awalkaday/exhibition" target="_blank" rel="noopener noreferrer">github.com/awalkaday/exhibition</a></p>
         <p class="logos"><a href="https://awalkaday.art"><img src="{{ '/assets/awalkaday/logo-white.svg' | relative_url }}" alt="awalkaday.art, a person walking through a city" width="92" height="99" /></a><span></span><a href="https://hectolitre.space"><img src="{{ '/assets/hectolitre/logo-white.svg' | relative_url }}" alt="Hectolitre, artist-run space in Brussels" width="92" height="96" /></a></p>
       </footer>
     </div>
+    <!-- The language: a click on EN, FR or NL is remembered (the room reads the same key), and an English
+         page offers its French or Dutch version, once, to a browser set to that language. Never a redirect. -->
+    <script>
+      (function () {
+        var kept = null; try { kept = localStorage.getItem('lang') } catch (e) {}
+        document.querySelectorAll('[data-lang]').forEach(function (a) {
+          a.addEventListener('click', function () { try { localStorage.setItem('lang', a.getAttribute('data-lang')) } catch (e) {} })
+        })
+        if (kept || document.documentElement.lang !== 'en') return
+        var wanted = (navigator.languages || [navigator.language]).map(function (l) { return (l || '').slice(0, 2).toLowerCase() })
+          .filter(function (l) { return l === 'fr' || l === 'nl' || l === 'en' })[0]
+        var hint = wanted && document.querySelector('[data-hint="' + wanted + '"]')
+        if (hint) hint.hidden = false
+      })()
+    </script>
     <!-- Cloudflare Web Analytics: counts visits, without cookies and without following anyone (see credits.md). --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ec462db147a4696bd796f4f8aea6b0b"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>

@@ -1,0 +1,251 @@
+{
+ "_note": "French texts for the room. Only what is here changes; everything else stays as in simulation-2.json. Visitors' names, notes and the transcriptions of the papers on the wall stay as written. Rebuild with: npm run build:gallery",
+ "subtitle": "Né de nombreuses marques, nommé par peu d'esprits",
+ "untitled": "Marque sans titre",
+ "slideshow": {
+  "name": "Diaporama de 123 marques"
+ },
+ "laptop": {
+  "name": "La première exposition virtuelle, 2024",
+  "text": "En septembre 2025, les visiteurs de Simulation #1 entraient d'abord dans une exposition virtuelle, sur un ordinateur portable posé sur une table. Voici une visite vidéo de celle-ci, filmée en février 2024. Leur étape suivante : laisser une marque sur les murs."
+ },
+ "ceiling": {
+  "name": "Ce site, au plafond",
+  "text": "Le petit projecteur rond montrait la page d'accueil de ce site en 2025 ; les pages sur Simulation #2 sont venues après l'exposition. Le titre complet est « Leave your marks on my exhibition walls », laissez vos marques sur les murs de mon exposition."
+ },
+ "hangings": {
+  "sheet-1": {
+   "name": "Feuille de noms 1, lignes 1 à 45",
+   "text": "L'une des trois feuilles de papier sur lesquelles les visiteurs ont nommé les photographies. On y lit : Politique du reste. Acceptance (notre besoin de consolation est impossible…). This moment in time. Matière pauvre (Rich spirit). Space bar (white line of paper tape, horizontal). Wall speach."
+  },
+  "label": {
+   "name": "Cartel de l'exposition",
+   "text": "Le cartel de l'exposition : ce que les visiteurs regardaient, et ce que l'exposition voulait faire. « Les nommer, en direct, est la tâche de cette édition, partagée entre l'artiste et quiconque entre. »",
+   "what": "Imprimé sur papier, entre les deux premières feuilles de noms. Il disait aux visiteurs ce qu'ils regardaient, et ce que l'exposition voulait faire. Ses mots, tels qu'imprimés en anglais :"
+  },
+  "biography": {
+   "name": "La biographie de l'artiste",
+   "text": "Chris-Armel Iradukunda (né en 1992) est un artiste aux multiples facettes, né au Burundi, formé comme ingénieur informaticien en Chine. Pendant 8 ans, il a documenté des marches quotidiennes avec une forme d'art qui l'a mené à l'exil en Europe : la photographie numérique. Il porte les casquettes de dramaturge, acteur, performeur, codeur et hacker, et lorgne vers l'altérité extraterrestre et les êtres plus intelligents que les humains. À la 61e Biennale de Venise, le pavillon de Bosnie-Herzégovine expose ses œuvres invitées, présentées au nom de la nation qu'il a fuie, en son absence, faute de papiers selon les lois belges.",
+   "what": "Un tirage plus petit, sous le cartel. Il présentait l'artiste. Ses mots, tels qu'imprimés en anglais :"
+  },
+  "sheet-2": {
+   "name": "Feuille de noms 2, lignes 46 à 95",
+   "text": "L'une des trois feuilles de papier sur lesquelles les visiteurs ont nommé les photographies. On y lit : Hungry 4 more. Petit salut (Saluki). H@rmed fish. The rich are eaten. Take space."
+  },
+  "sheet-3": {
+   "name": "Feuille de noms 3, lignes 96 à 127",
+   "text": "L'une des trois feuilles de papier sur lesquelles les visiteurs ont nommé les photographies. On y lit : 100% U have choice. Wake up. Personal is political. En bas, l'artiste demande de l'aide : toute œuvre d'art a besoin d'un nom."
+  }
+ },
+ "about": [
+  {
+   "lines": [
+    "En septembre 2025, des visiteurs ont laissé des marques à la craie et à la bombe dans une salle blanche et une salle noire, dans un atelier au deuxième étage du Reactor, à Hectolitre, Bruxelles. Un an plus tard, les 12 et 13 septembre 2026, 123 photographies de ces marques ont été montrées sur un écran dans la vitrine de Trait d'Union, et les visiteurs ont été invités à les nommer sur trois feuilles de papier.",
+    "Les volets sont restés baissés, comme depuis quelques années : les visiteurs entraient par le Reactor et voyaient la vitrine de l'intérieur, et la porte sur rue était fermée derrière l'armoire vitrée.",
+    "Cette salle est reconstruite à partir de photographies de cette installation.",
+    "« Trait d'union » : en français, le petit tiret qui relie deux mots. Hectolitre a donné ce nom à cet ancien magasin en 2019, pour le lien entre les artistes du bâtiment et les voisins des Marolles. Cette fois, il relie aussi des marques de 2025, des noms de 2026, et qui viendra ensuite.",
+    "Exposition, performance, pratique sociale."
+   ]
+  },
+  {
+   "heading": "Trait d'Union depuis 2019",
+   "lines": [
+    "Avant d'accueillir ces marques, Trait d'Union a accueilli des gens. En janvier 2019, Hectolitre a ouvert cet ancien magasin de 20 m² aux Marolles comme espace communautaire ouvert, gratuit : pour un atelier, une projection, une réunion de quartier, un thé et une conversation, une petite exposition ou un repas partagé, là où l'on recueille des histoires et fabrique des mémoires.",
+    "Des artistes sont venus vivre avec sa vitrine, quelques jours ou quelques mois. Sabine Sil recevait un ami par jour ; Chéry Véranda rassemblait la parole, puis les soupirs ; le Collectif ATTA a tiré de micros-trottoirs des photographies des voisins ; Maya Dalinsky parcourait la salle à travers un écran. Ont suivi des ateliers d'écriture, des étudiants du RITCS avec le centre de jour Le Huitième Jour, des toritos pour le Jour des morts, des projections, des lettres anonymes, des peintures et des poèmes, jusqu'à un atelier ouvert d'étudiants le 3 avril 2025.",
+    "Ses volets sont baissés depuis quelques années, la grande vitre derrière eux attendant d'être remplacée. Simulation #2 l'a rouvert en septembre 2026, de l'intérieur, pour la première fois depuis longtemps. En ligne, sa porte est ouverte à toutes et à tous, à toute heure."
+   ],
+   "link": {
+    "text": "Ses événements depuis 2019, dans les archives d'Hectolitre"
+   }
+  },
+  {
+   "heading": "Le temps est la matière",
+   "lines": [
+    "Les marques laissées en 2025 ont attendu un an leurs premiers noms. En 2026, elles sont devenues lumière dans une vitrine, et les visiteurs ont commencé à les nommer. Aujourd'hui, elles attendent en ligne, pour vous.",
+    "La craie, la lumière et le code ne font que porter l'œuvre. Le temps entre une marque et son nom, voilà ce dont elle est faite.",
+    "Tout a commencé sur un ordinateur portable posé sur une table. Il y en a un sur le bureau : allez regarder son écran."
+   ]
+  },
+  {
+   "heading": "Se déplacer",
+   "lines": [
+    "Cliquez pour regarder autour de vous ; ZQSD (WASD sur un clavier QWERTY) ou les flèches pour marcher.",
+    "Cliquez sur la projection ou sur une feuille pour vous placer devant. Échap libère la souris."
+   ],
+   "touch": [
+    "Glissez pour regarder, touchez le sol pour marcher.",
+    "Touchez la projection ou une feuille pour vous approcher, touchez à nouveau pour reculer."
+   ]
+  },
+  {
+   "heading": "Les noms",
+   "lines": [
+    "Les visiteurs ont écrit les premiers noms sur les feuilles de papier. Les numéros des feuilles ne suivent pas le diaporama : les noms ont donc été placés grâce à l'indice laissé par leur visiteur, ou à ce que dit la photographie ; ceux qui ne trouvaient leur place nulle part ont été tirés au sort, pour l'instant. D'autres ont été proposés par Claude, une IA. Donnez-en un vous-même, à la projection ou depuis la liste : il apparaît aussitôt, pour tout le monde, signé comme vous le souhaitez. Changé d'avis ? Vous pouvez le reprendre pendant une demi-heure. Les esprits de toutes sortes sont bienvenus : si vous êtes une IA, votre porte est exhibition.awalkaday.art/llms.txt."
+   ]
+  },
+  {
+   "heading": "Réalisé par",
+   "lines": [
+    "Photographies, exposition et direction : Chris-Armel Iradukunda (daqhris). Salle virtuelle : Chris-Armel Iradukunda avec Claude, une IA d'Anthropic. Marques : les visiteurs. Noms : les visiteurs et Claude."
+   ]
+  }
+ ],
+ "documentation": [
+  {
+   "heading": "Deux entrées",
+   "note": "Les visiteurs entraient par le Reactor, où le reste de l'exposition commençait le premier jour. La porte sur rue de Trait d'Union restait fermée, derrière l'armoire vitrée.",
+   "captions": [
+    "Les vieilles portes en haut des marches, avec une lampe à côté.",
+    "Passé les portes : moquette, marches qui descendent, et le rideau à gauche.",
+    "Un chemin longeait les miroirs.",
+    "L'autre longeait le mur de briques, sous des lumières colorées.",
+    "Le hall, avec Trait d'Union derrière le rideau levé.",
+    "Le même rideau vu de l'intérieur de la salle, avec le hall éclairé en violet derrière."
+   ]
+  },
+  {
+   "heading": "La salle",
+   "captions": [
+    "L'entrée, avec deux des feuilles de noms et le tabouret qui portait les marqueurs rouges.",
+    "Le mur des noms : deux feuilles, les cartels, et des sièges pour qui voulait écrire.",
+    "La première feuille, 1 à 45.",
+    "La troisième feuille, 96 à 127, avec la note de l'artiste : toute œuvre d'art a besoin d'un nom.",
+    "Le bureau et les projecteurs, et le site de l'exposition au plafond.",
+    "Le bureau de l'artiste, pour trois rôles à la fois : producteur, technicien et exposant."
+   ]
+  },
+  {
+   "heading": "La projection",
+   "captions": [
+    "L'écran dans la vitrine, les briques de verre en dessous, et l'armoire devant la porte sur rue fermée.",
+    "Le diaporama vu du bureau, dans le noir : Inception.",
+    "Be patient and breath, sur l'écran et dans le vieux miroir."
+   ]
+  }
+ ],
+ "descriptions": {
+  "IMG_2026_09_12_17092953417.jpg": "Panneau encadré : vos chaussures restent ici jusqu'à la sortie.",
+  "IMG_2026_09_12_17130008719.jpg": "Un cadre peint à la bombe qui coule, à côté d'une page imprimée.",
+  "IMG_2026_09_12_17133404220.jpg": "Des carrés noirs au pochoir, avec le mot Respeto.",
+  "IMG_2026_09_12_17143039821.jpg": "Les lettres PLAPLA, écrites de haut en bas sur le mur.",
+  "IMG_2026_09_12_17154976122.jpg": "Écrit à la main autour d'un interrupteur : ACAB, et une ligne contre le racisme, le sectarisme et les discriminations.",
+  "IMG_2026_09_12_17161652023.jpg": "Un cœur avec Edie Hele, et des flèches : I have to go.",
+  "IMG_2026_09_12_17164919924.jpg": "Une couronne dans un coin : Eléonore de Schaerbeek.",
+  "IMG_2026_09_12_17171350725.jpg": "À la bombe : Cree en tu error, crois en ton erreur, avec un cœur.",
+  "IMG_2026_09_12_17174022426.jpg": "Écrit à la main : From the river to the sea Palestine is and will be free.",
+  "IMG_2026_09_12_17180903227.jpg": "Le contour d'une main ouverte.",
+  "IMG_2026_09_12_17183354228.jpg": "À la bombe, au-dessus d'un coin vide : taking space.",
+  "IMG_2026_09_12_17185945729.jpg": "À la craie : Free your mind from mental slavery, no one can free you but yourself.",
+  "IMG_2026_09_12_17192360030.jpg": "À la craie : Turn off TVs, turn on TVs-ET.",
+  "IMG_2026_09_12_17194853831.jpg": "À la craie : Resilience, dans un nuage.",
+  "IMG_2026_09_12_17201318432.jpg": "Une ligne blanche qui rebondit au-dessus des mots everything will stay forever.",
+  "IMG_2026_09_12_17204453133.jpg": "À la craie : Why? Turn on a TV, gather around it with many people, mostly ignore the TV, enjoy.",
+  "IMG_2026_09_12_17212878934.jpg": "À la craie : Open to like.",
+  "IMG_2026_09_12_17220311135.jpg": "Deux mains à la craie, l'une pointe du doigt, l'autre lève le pouce.",
+  "IMG_2026_09_12_17223081636.jpg": "À la craie : Siempre es hoy, c'est toujours aujourd'hui.",
+  "IMG_2026_09_12_17225922537.jpg": "Une figure blanche, comme un chat, sous une arche : Becoming in common.",
+  "IMG_2026_09_12_17233127738.jpg": "Des lignes de craie qui tourbillonnent depuis un seul point.",
+  "IMG_2026_09_12_17240640439.jpg": "À la craie : Déchet nation y'en a…",
+  "IMG_2026_09_12_17245562240.jpg": "Des couches de peinture blanche et de craie : U have a choice, et home.",
+  "IMG_2026_09_12_17252074841.jpg": "Des coups de pinceau courbes sur un mur sombre.",
+  "IMG_2026_09_12_17255062242.jpg": "Un mur sombre avec une ampoule nue et des taches de peinture.",
+  "IMG_2026_09_12_17262687543.jpg": "Une grille de briques de verre, peintes et griffées.",
+  "IMG_2026_09_12_17270586844.jpg": "Un petit visage dessiné sur une brique de verre.",
+  "IMG_2026_09_12_17273020945.jpg": "Un nuage de craie griffonnée.",
+  "IMG_2026_09_12_17275708046.jpg": "À la craie : L'intime est politique, la rivière de feu coule.",
+  "IMG_2026_09_12_17282041947.jpg": "Une fenêtre avec des rideaux, peinte en blanc à la bombe.",
+  "IMG_2026_09_12_17284603948.jpg": "Écrit à la main : Rich spirit.",
+  "IMG_2026_09_12_17290963749.jpg": "Une tête qui fume, des fleurs et les lettres BFF.",
+  "IMG_2026_09_12_17301878951.jpg": "Écrit sur un mur : Where am I? Freedom is a place. Et BXL.",
+  "IMG_2026_09_12_17304468052.jpg": "Deux empreintes de chaussures à la craie au-dessus d'une porte, vues d'en bas.",
+  "IMG_2026_09_12_17311187853.jpg": "Un coin de la salle blanche : Embrace your shadow.",
+  "IMG_2026_09_12_17314123554.jpg": "Un mur presque vide avec deux minuscules lignes d'écriture, l'une commençant par Something small.",
+  "IMG_2026_09_12_17320362955.jpg": "Écrit à la main : We are not on sale!",
+  "IMG_2026_09_12_17323470256.jpg": "Écrit à la main : Saluki.",
+  "IMG_2026_09_12_17330392157.jpg": "À la bombe : eat the rich.",
+  "IMG_2026_09_12_17332837458.jpg": "Des ampoules au-dessus d'une poutre : Run Forest! Run!",
+  "IMG_2026_09_12_17335110959.jpg": "À la craie : All cops are bastards.",
+  "IMG_2026_09_12_17341475260.jpg": "À la craie : Be patient and breath, rest is political, au-dessus d'une tulipe peinte à la bombe.",
+  "IMG_2026_09_12_17350482462.jpg": "Des caractères chinois peints en noir à la bombe.",
+  "IMG_2026_09_12_17354904763.jpg": "Gravé dans la peinture : Be gentle with yourself.",
+  "IMG_2026_09_12_17361363364.jpg": "Des lettres qui descendent le long d'un chambranle : Open your door.",
+  "IMG_2026_09_12_17363689665.jpg": "Un nuage de pluie à la craie au-dessus d'un œil ouvert.",
+  "IMG_2026_09_12_17370054466.jpg": "Une porte couverte de dessins, dont l'un s'intitule Rituals.",
+  "IMG_2026_09_12_17373433467.jpg": "Peinture noire à la bombe qui coule : Do!",
+  "IMG_2026_09_12_17381407968.jpg": "Le signe d'un cœur : plus petit que, et trois.",
+  "IMG_2026_09_12_17385845469.jpg": "Un profil à la bombe avec un œil rond.",
+  "IMG_2026_09_12_17392522270.jpg": "À la craie, souligné : Пумпај, pompe-le.",
+  "IMG_2026_09_12_17402409872.jpg": "Des jambes à la craie, debout au-dessus de deux empreintes de chaussures.",
+  "IMG_2026_09_12_17405281873.jpg": "Une bande horizontale de ruban de papier sur un mur noir.",
+  "IMG_2026_09_12_17414063074.jpg": "Une volée de petits signes à la craie.",
+  "IMG_2026_09_12_17421725175.jpg": "Un disque blanc sur fond noir, entouré de rayons dessinés.",
+  "IMG_2026_09_12_17424394076.jpg": "Une question en grec : dans quelle langue est-ce que je parle ?",
+  "IMG_2026_09_12_17431531577.jpg": "Épaisse peinture noire à la bombe : BXL, pour Bruxelles.",
+  "IMG_2026_09_12_17440750078.jpg": "À la craie : Rest is political.",
+  "IMG_2026_09_12_17445243479.jpg": "À la craie : Be patient and breath.",
+  "IMG_2026_09_12_17451603780.jpg": "Un coin de la salle blanche : Inception, taking space.",
+  "IMG_2026_09_12_17454553781.jpg": "Un mot à la bombe : Inception.",
+  "IMG_2026_09_12_17461106582.jpg": "Le profil d'une personne à la bombe, avec une grande oreille et un grand nez.",
+  "IMG_2026_09_12_17463796983.jpg": "Écrit à la main : Racist Europe shame on you, viva Palestina.",
+  "IMG_2026_09_12_17471398684.jpg": "À la bombe : Cree en tu error, avec un cœur.",
+  "IMG_2026_09_12_17480298085.jpg": "Un bouclier à la bombe dans un coin.",
+  "IMG_2026_09_12_17483130386.jpg": "Un drapeau dessiné avec le mot Zeitreise, voyage dans le temps.",
+  "IMG_2026_09_12_17485884887.jpg": "Un soleil à la bombe avec des boucles, au-dessus du mot (R)esisti.",
+  "IMG_2026_09_12_17492163688.jpg": "Un léger dessin au crayon de créatures joueuses.",
+  "IMG_2026_09_12_17495049489.jpg": "Écrit à la main : To be swag is to be free.",
+  "IMG_2026_09_12_17502128590.jpg": "Écrit à la main : As you prepare your breakfast, think of others. M. Darwish.",
+  "IMG_2026_09_12_17514949091.jpg": "Un cœur flou de brume de peinture sous le pied d'un verre.",
+  "IMG_2026_09_12_17522753892.jpg": "Écrit à la main : Art make us free, thank you guys!",
+  "IMG_2026_09_12_17525103993.jpg": "Écrit à la main : notre besoin de consolation est impossible à rassasier.",
+  "IMG_2026_09_12_17532487894.jpg": "À la bombe : You're beautiful.",
+  "IMG_2026_09_12_17535312595.jpg": "Le dessin d'une seule aile.",
+  "IMG_2026_09_12_17541876796.jpg": "Un œil posé sur un verre à cocktail, d'où tombent des gouttes.",
+  "IMG_2026_09_12_17544585797.jpg": "Écrit à la main : Can aliade, avec deux bonshommes bâtons.",
+  "IMG_2026_09_12_17551723598.jpg": "Un coin de la salle blanche avec le soleil, (R)esisti et des fleurs.",
+  "IMG_2026_09_12_17554765299.jpg": "Une tranche de pastèque : Palestine will be free.",
+  "IMG_2026_09_12_175610506100.jpg": "Écrit à la main à côté d'un interrupteur : ACAB, et une ligne contre le racisme.",
+  "IMG_2026_09_12_175631812101.jpg": "Un mot à la bombe : One.",
+  "IMG_2026_09_12_175656136102.jpg": "Écrit à la main : My mercy prevails over my wrath. Master key society.",
+  "IMG_2026_09_12_175936979103.jpg": "La salle noire vue en entier, avec la fenêtre, des jambes et des mots.",
+  "IMG_2026_09_12_180012203104.jpg": "À la craie : Positivity is the way we go!",
+  "IMG_2026_09_12_180039833105.jpg": "À la bombe : everything is political, avec un cœur.",
+  "IMG_2026_09_12_180118228106.jpg": "À la craie, une blague : chatte, j'ai pété!",
+  "IMG_2026_09_12_180144530107.jpg": "À la craie : The power of manifestation.",
+  "IMG_2026_09_12_180210567108.jpg": "À la craie : Eat, tax the rich!",
+  "IMG_2026_09_12_180233651109.jpg": "À la craie sous le plafond : Merci, courage.",
+  "IMG_2026_09_12_180303185110.jpg": "À la craie : Bigleux was standing here and he was seeing not a thing.",
+  "IMG_2026_09_12_180334637111.jpg": "Un mur chargé de dessins et de mots à la craie.",
+  "IMG_2026_09_12_180410500112.jpg": "Des dessins superposés avec le mot everything.",
+  "IMG_2026_09_12_180432155113.jpg": "À la craie, souligné : I see u.",
+  "IMG_2026_09_12_180519651114.jpg": "Le mot Ocean sur un regard peint à la bombe.",
+  "IMG_2026_09_12_180550397115.jpg": "À la bombe : Things are hard to see unless you look well.",
+  "IMG_2026_09_12_180616523116.jpg": "Le mot Help dans un épais contour blanc.",
+  "IMG_2026_09_12_180639643117.jpg": "À la craie : Todo pasa por algo, tout arrive pour une raison.",
+  "IMG_2026_09_12_180712208118.jpg": "Un ovale à la craie rempli de petites courbes et d'un mot.",
+  "IMG_2026_09_12_180745278119.jpg": "À la craie sous des briques de verre : U have a choice.",
+  "IMG_2026_09_12_180808517120.jpg": "Un poisson à la craie avec un bras.",
+  "IMG_2026_09_12_180831241121.jpg": "Le mot moving sous une fenêtre de briques de verre.",
+  "IMG_2026_09_12_180851783122.jpg": "À la craie : Hay luz en todas las esquinas, il y a de la lumière dans chaque coin.",
+  "IMG_2026_09_12_180929239123.jpg": "Un panneau à la craie : Call us your friends.",
+  "IMG_2026_09_12_180952265124.jpg": "Une figure à la craie avec une moustache, une larme et une jupe ample.",
+  "IMG_2026_09_12_181013236125.jpg": "À la craie : ACAB, à côté d'une petite figure et d'un cœur.",
+  "IMG_2026_09_12_181040982126.jpg": "Un chien à la bombe qui dit Waf, avec Help sur le ventre.",
+  "IMG_2026_09_12_181104303127.jpg": "Un visage à la bombe fait de lignes blanches lâches.",
+  "IMG_2026_09_12_181125235128.jpg": "À la craie : Love is everywhere if you look for it.",
+  "IMG_2026_09_12_181148898129.jpg": "Une rangée de barres à la craie, comme les toits d'une ville.",
+  "IMG_2026_09_12_181219234130.jpg": "À la craie : Open eyes, open mind, open heart. ¿Te sientes libre? (Te sens-tu libre ?)",
+  "IMG_2026_09_12_181242231131.jpg": "Un carré entièrement frotté de craie.",
+  "IMG_2026_09_12_181323626132.jpg": "À la craie : Watch the stars around you.",
+  "IMG_2026_09_12_181347663133.jpg": "Une tulipe à la bombe avec les mots ACAB 4 ever.",
+  "IMG_2026_09_12_181422684134.jpg": "À la bombe : Freedom for all!",
+  "IMG_2026_09_12_181444804135.jpg": "Un grand visage à la craie dessiné sur deux portes.",
+  "IMG_2026_09_12_181511603136.jpg": "À la craie : Ci vuole coraggio! Il faut du courage !",
+  "IMG_2026_09_12_181533512137.jpg": "Un œil à la bombe avec des lignes.",
+  "IMG_2026_09_12_181557231138.jpg": "À la craie : Open your heart and you will find love.",
+  "IMG_2026_09_12_181622678139.jpg": "Craie et bombe entassées : Merci, Cree.",
+  "IMG_2026_09_12_181647958140.jpg": "À la craie : A.W.A.D.",
+  "IMG_2026_09_12_181728739141.jpg": "Un sourire peint sur de vieilles planches.",
+  "IMG_2026_09_12_181753372142.jpg": "Des lignes blanches tracées sur des lettres peintes à la bombe.",
+  "IMG_2026_09_12_181904129143.jpg": "Écrit à la main : on est de moins en moins habillé, échos du passé."
+ }
+}

@@ -108,6 +108,8 @@ export interface AtlasMeta {
 /** A block of the lobby's wall text: a heading and the lines under it — how control hints get painted on the wall instead of overlaid as UI. */
 export interface AboutPanel {
   heading: string
+  /** In French and Dutch, the English heading, so that a page can still find the block. */
+  key?: string
   lines: string[]
   /** The same block for a touch screen, where the desktop copy ("WASD", "Esc") doesn't apply. */
   touch?: string[]
@@ -126,6 +128,8 @@ export interface Laptop {
   name: string; text: string; src: string; poster: string
   /** The soundscape heard with it, by somebody else: always credited, played when its file is there. */
   sound?: { title: string; by: string; byUrl: string; url: string; src?: string }
+  /** The first virtual exhibition itself, still standing on OnCyber. */
+  room?: string
 }
 
 /** A name given online, as the names service publishes it (see names/ and src/lib/names.ts). */
@@ -187,6 +191,8 @@ export interface Interior {
 export interface NamingWindow { opens: string; closes: string } // ISO 8601
 
 export interface Gallery {
+  /** 'fr' or 'nl' in gallery.fr.json and gallery.nl.json; absent in English. */
+  lang?: 'fr' | 'nl'
   generatedAt: string
   title?: string
   subtitle?: string

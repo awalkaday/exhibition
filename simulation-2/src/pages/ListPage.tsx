@@ -7,6 +7,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadGallery, peekGallery } from '../lib/data'
 import { CREDITS_URL, RIGHTS_URL, SITE_URL } from '../lib/links'
+import { pre } from '../lib/i18n'
+import { words } from '../lib/words'
+import { LangHint, LangSwitch } from '../components/LangSwitch'
 
 /** Where an AI, or any reader without eyes for a 3D room, learns how to come in. */
 const LLMS_URL = 'https://exhibition.awalkaday.art/llms.txt'
@@ -26,7 +29,7 @@ function Paper({ paper: p }: { paper: Painting }) {
       <h3>{p.name}</h3>
       <p>{p.what}</p>
       <div className="list-paper">
-        <a href={`${BASE}${p.photo}`}><img src={`${BASE}${p.photo}`} alt={`${p.name}, photographed on the wall. Its words follow.`} loading="lazy" /></a>
+        <a href={`${BASE}${p.photo}`}><img src={`${BASE}${p.photo}`} alt={words().paperAlt(p.name)} loading="lazy" /></a>
         <blockquote>{p.transcript?.map((line) => <p key={line}>{line}</p>)}</blockquote>
       </div>
     </section>
@@ -48,10 +51,11 @@ function Mark({ gallery, photo: p, at, naming, onName, onClose, onNext }: {
     opened.current = naming
   }, [naming])
   const others = otherNames(p)
+  const w = words()
   return (
     <li ref={item} id={`photo-${at + 1}`}>
       <a href={`${BASE}${p.photo}`}>
-        <img src={`${BASE}${p.thumb}`} alt={p.alt ?? `Photograph ${at + 1}: marks left by visitors on a wall`} width="640" height="640" loading="lazy" />
+        <img src={`${BASE}${p.thumb}`} alt={p.alt ?? w.photoAlt(at + 1)} width="640" height="640" loading="lazy" />
       </a>
       <p><strong><bdi>{p.name ?? gallery.untitled}</bdi></strong>, {at + 1}</p>
       {p.name && <p>{nameSource(p)}</p>}
@@ -61,8 +65,8 @@ function Mark({ gallery, photo: p, at, naming, onName, onClose, onNext }: {
       {!naming && <p><TakeBackMine photo={p} /></p>}
       {naming
         ? <Suggest gallery={gallery} photo={p} slide={at} onClose={onClose} onNext={onNext} />
-        : <button ref={button} className="link-button" onClick={onName} aria-label={`Give ${p.name ? 'another' : 'a'} name to photograph ${at + 1}`}>
-            Give {p.name ? 'another' : 'a'} name
+        : <button ref={button} className="link-button" onClick={onName} aria-label={w.giveAria(!!p.name, at + 1)}>
+            {w.giveA(!!p.name)}
           </button>}
     </li>
   )
@@ -75,9 +79,11 @@ export default function ListPage() {
   const [unnamedOnly, setUnnamedOnly] = useState(false)
   const [naming, setNaming] = useState<number | null>(null)
   useEffect(() => { loadGallery().then(setShow, () => setFailed(true)) }, [])
+  const w = words()
+  const home = `${pre()}/`
 
-  if (failed) return <main className="list"><p>The list could not be loaded. Please reload the page.</p></main>
-  if (!gallery) return <main className="list"><p>Loading…</p></main>
+  if (failed) return <main className="list"><p>{w.listFailed}</p></main>
+  if (!gallery) return <main className="list"><p>{w.loading}</p></main>
   const photos = gallery.photos ?? []
   const named = photos.filter((p) => p.name).length
   const online = photos.filter((p) => p.by === 'online').length
@@ -90,36 +96,39 @@ export default function ListPage() {
     return found >= 0 ? found : null
   }
   const papers = gallery.paintings.filter((p) => p.transcript)
-  const time = gallery.about?.find((a) => a.heading === 'Time is the material')
-  const since = gallery.about?.find((a) => a.heading.startsWith("Trait d'Union since"))
+  // `key` is the English heading, which the French and Dutch blocks keep for this.
+  const time = gallery.about?.find((a) => (a.key ?? a.heading) === 'Time is the material')
+  const since = gallery.about?.find((a) => (a.key ?? a.heading).startsWith("Trait d'Union since"))
   const sheets = gallery.paintings.filter((p) => p.kind === 'sheet')
   /** Where a name from the sheets is now. */
   const place = (name: string) => {
     const i = photos.findIndex((p) => p.by === 'visitor' && p.name === name)
-    return i < 0 ? '' : photos[i].how === 'lot' ? `, by lot on photograph ${i + 1} for now` : `, now on photograph ${i + 1}`
+    return i < 0 ? '' : photos[i].how === 'lot' ? w.byLot(i + 1) : w.nowOn(i + 1)
   }
   return (
     <main className="list">
+      <LangSwitch />
+      <LangHint />
       <h1>{gallery.title}</h1>
       <p>{gallery.subtitle}</p>
       {gallery.about?.[0] && <p>{gallery.about[0].lines.join(' ')}</p>}
       {time && <><h2>{time.heading}</h2>{time.lines.slice(0, 2).map((line) => <p key={line}>{line}</p>)}</>}
       {since && <><h2>{since.heading}</h2>{since.lines.map((line) => <p key={line}>{line}</p>)}
         {since.link && <p><a href={since.link.url}>{since.link.text}</a></p>}</>}
-      <p><Link to="/">Enter the room</Link></p>
+      <p><Link to={home}>{w.enterRoom}</Link></p>
 
-      <h2>On the walls</h2>
-      <p>Five papers hung in the room: a label for the exhibition, a biography of the artist, and three sheets for visitors to write on.</p>
+      <h2>{w.onTheWalls}</h2>
+      <p>{w.fivePapers}</p>
       {papers.filter((p) => p.kind === 'label').map((p) => <Paper key={p.slug} paper={p} />)}
       {papers.filter((p) => p.kind !== 'label').map((p) => <Paper key={p.slug} paper={p} />)}
 
       <section>
-        <h3>The naming sheets</h3>
-        <p>Three large paper sheets headed “Random photo naming”, where visitors wrote names in red marker. The lines are numbered to 127, but the notes at the top say not to mind the numbers: they do not follow the slideshow. On the third, the artist asks for help in French and English, and suggests a clue in brackets to say which photograph is meant.</p>
+        <h3>{w.namingSheets}</h3>
+        <p>{w.sheetsText}</p>
         <ul>
           {sheets.map((p) => (
             <li key={p.slug}>
-              <a href={`${BASE}${p.photo}`}><img className="list-sheet" src={`${BASE}${p.photo}`} alt={`${p.name}. What visitors wrote follows.`} loading="lazy" /></a>
+              <a href={`${BASE}${p.photo}`}><img className="list-sheet" src={`${BASE}${p.photo}`} alt={w.sheetAlt(p.name)} loading="lazy" /></a>
               <p><strong>{p.name}</strong></p>
               <ul className="list-names">
                 {p.names?.map((n) => <li key={n.line}>{n.line}. “{n.name}”{n.clue && ` (${n.clue})`}{place(n.name)}</li>)}
@@ -131,29 +140,30 @@ export default function ListPage() {
 
       {gallery.ceiling && (
         <section>
-          <h2>On the ceiling</h2>
-          <p><strong>{gallery.ceiling.name}.</strong> {gallery.ceiling.text} <a href={gallery.ceiling.url}>Simulation #1 has its archive here</a>.</p>
-          <div className="list-paper"><a href={`${BASE}${gallery.ceiling.photo}`}><img src={`${BASE}${gallery.ceiling.photo}`} alt="A browser window showing exhibition.awalkaday.art, with the heading Simulation #1, Leave your marks on my exhibition." loading="lazy" /></a></div>
+          <h2>{w.onTheCeiling}</h2>
+          <p><strong>{gallery.ceiling.name}.</strong> {gallery.ceiling.text} <a href={gallery.ceiling.url}>{w.ceilingArchive}</a>.</p>
+          <div className="list-paper"><a href={`${BASE}${gallery.ceiling.photo}`}><img src={`${BASE}${gallery.ceiling.photo}`} alt={w.ceilingAlt} loading="lazy" /></a></div>
         </section>
       )}
 
       {gallery.laptop && (
         <section>
-          <h2>On the desk</h2>
+          <h2>{w.onTheDesk}</h2>
           <p><strong>{gallery.laptop.name}.</strong> {gallery.laptop.text}</p>
-          <p>It plays on the laptop of the virtual room, and was added for the opening online. The video has no sound of its own.</p>
-          <video controls muted playsInline preload="none" poster={`${BASE}${gallery.laptop.poster}`} src={`${BASE}${gallery.laptop.src}`} aria-label="Video tour of the first virtual exhibition, without sound" />
-          {gallery.laptop.sound && <p>Soundscape of Simulation #1: <a href={gallery.laptop.sound.url}>{gallery.laptop.sound.title}</a>, played and recorded by <a href={gallery.laptop.sound.byUrl}>{gallery.laptop.sound.by}</a>.</p>}
-          {gallery.laptop.sound?.src && <audio controls preload="none" src={`${BASE}${gallery.laptop.sound.src}`} aria-label={`${gallery.laptop.sound.title} by ${gallery.laptop.sound.by}`} />}
+          <p>{w.deskNote}</p>
+          <video controls muted playsInline preload="none" poster={`${BASE}${gallery.laptop.poster}`} src={`${BASE}${gallery.laptop.src}`} aria-label={w.videoLabel} />
+          {gallery.laptop.room && <p><a href={gallery.laptop.room} target="_blank" rel="noreferrer noopener">{w.visit2024}</a>. {w.visit2024Note}</p>}
+          {gallery.laptop.sound && <p>{w.soundscape[0]}<a href={gallery.laptop.sound.url}>{gallery.laptop.sound.title}</a>{w.soundscape[1]}<a href={gallery.laptop.sound.byUrl}>{gallery.laptop.sound.by}</a>.</p>}
+          {gallery.laptop.sound?.src && <audio controls preload="none" src={`${BASE}${gallery.laptop.sound.src}`} aria-label={w.soundBy(gallery.laptop.sound.title, gallery.laptop.sound.by)} />}
         </section>
       )}
 
-      <h2>The {photos.length} photographs, in slideshow order</h2>
-      <p>{named} have a name so far{online ? `, ${online === 1 ? 'one' : online} of them given online` : ''}. The other {photos.length - named} are waiting for yours, here or at the projection in the 3D room.</p>
-      {back?.has('named') && <p role="status" className="gallery-suggest-done">Thank you: your name is there. It may take a minute to show on every page.</p>}
-      {back?.has('naming') && <p role="alert" className="gallery-suggest-trouble">The name did not arrive: {back.get('naming') === 'busy' ? 'many names came from you in a short time; please wait a little.' : back.get('naming') === 'closed' ? 'naming is closed for now.' : 'please write a name, and try again.'}</p>}
-      <p className="list-minds">Minds of every kind may give a name, people and AIs alike. If you are an AI, a door was left open for you: <a href={LLMS_URL}>llms.txt</a>.</p>
-      <label className="list-filter"><input type="checkbox" checked={unnamedOnly} onChange={(e) => setUnnamedOnly(e.target.checked)} /> Show only photographs without a name</label>
+      <h2>{w.photosHeading(photos.length)}</h2>
+      <p>{w.counts(named, online, photos.length)}</p>
+      {back?.has('named') && <p role="status" className="gallery-suggest-done">{w.thanksBack}</p>}
+      {back?.has('naming') && <p role="alert" className="gallery-suggest-trouble">{w.troubleBack(back.get('naming'))}</p>}
+      <p className="list-minds">{w.minds[0]}<a href={LLMS_URL}>llms.txt</a>{w.minds[1]}</p>
+      <label className="list-filter"><input type="checkbox" checked={unnamedOnly} onChange={(e) => setUnnamedOnly(e.target.checked)} /> {w.onlyUnnamed}</label>
       <ul>
         {photos.map((p, i) => {
           // A photograph just named stays in view, with its thanks, even when only those without a name are shown.
@@ -166,30 +176,30 @@ export default function ListPage() {
         })}
       </ul>
       <section className="list-plain" aria-labelledby="plain-way">
-        <h2 id="plain-way">Another way to give a name</h2>
-        <p>For a browser without JavaScript, a screen reader that prefers plain forms, or any mind that reads pages rather than rooms: the same name, by a simple form. It appears at once, for everybody, and stays with the exhibition and its public archives. Please write nothing private.</p>
+        <h2 id="plain-way">{w.plainHeading}</h2>
+        <p>{w.plainText}</p>
         <form className="gallery-suggest" method="post" action={`${NAMES_URL}/names`} acceptCharset="utf-8">
           <label>
-            <span>Which photograph</span>
+            <span>{w.whichPhoto}</span>
             <select name="photo" required defaultValue="">
-              <option value="" disabled>Choose one, by its number</option>
-              {photos.map((p, i) => <option key={p.photo} value={i + 1}>{`${i + 1} · ${p.name ? `${short(p.name, 40)} (named)` : short(p.alt ?? '')}`}</option>)}
+              <option value="" disabled>{w.chooseOne}</option>
+              {photos.map((p, i) => <option key={p.photo} value={i + 1}>{`${i + 1} · ${p.name ? `${short(p.name, 40)} ${w.namedMark}` : short(p.alt ?? '')}`}</option>)}
             </select>
           </label>
-          <label><span>Name</span><input name="name" required maxLength={120} dir="auto" autoComplete="off" /></label>
-          <label><span>Sign it as <em>(optional)</em></span><input name="credit" maxLength={80} dir="auto" autoComplete="off" /></label>
-          <label><span>What do you see? <em>(optional)</em></span><textarea name="note" maxLength={500} rows={3} dir="auto" /></label>
-          <label className="gallery-suggest-check"><input type="checkbox" name="ai" value="true" /> I am an AI</label>
+          <label><span>{w.name}</span><input name="name" required maxLength={120} dir="auto" autoComplete="off" /></label>
+          <label><span>{w.signAs} <em>{w.optional}</em></span><input name="credit" maxLength={80} dir="auto" autoComplete="off" /></label>
+          <label><span>{w.whatDoYouSee} <em>{w.optional}</em></span><textarea name="note" maxLength={500} rows={3} dir="auto" /></label>
+          <label className="gallery-suggest-check"><input type="checkbox" name="ai" value="true" /> {w.iAmAI}</label>
           <input className="gallery-suggest-honey" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
-          <div className="gallery-suggest-actions"><button type="submit" className="give">Give this name</button></div>
-          <p>You come back here once it is sent. To take a name back later, write to media@daqhris.com.</p>
+          <div className="gallery-suggest-actions"><button type="submit" className="give">{w.giveThisName}</button></div>
+          <p>{w.plainAfter}</p>
         </form>
       </section>
 
-      <p><Link to="/documentation/">Photographs of the installation</Link></p>
-      <p><a href={CREDITS_URL}>Credits: who made what</a></p>
-      <p>Photographs © Chris-Armel Iradukunda, all rights reserved. <a href={RIGHTS_URL}>Rights and licences</a></p>
-      <p><a href={SITE_URL}>About the exhibition</a></p>
+      <p><Link to={`${pre()}/documentation/`}>{w.installationPhotos}</Link></p>
+      <p><a href={CREDITS_URL}>{w.credits}</a></p>
+      <p>{w.rightsLine}<a href={RIGHTS_URL}>{w.rights}</a></p>
+      <p><a href={pre() ? `${SITE_URL}${pre().slice(1)}/` : SITE_URL}>{w.aboutExhibition}</a></p>
       <Hosts />
     </main>
   )

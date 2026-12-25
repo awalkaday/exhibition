@@ -1,0 +1,81 @@
+# The words every page shares, in English, French and Dutch: title, menu, footer.
+# A page says its language with `lang:` and which page it is with `ref:`; `pages:` below
+# says where that page is in each language. A page with no translation yet sends the
+# switch to the home page in the other language.
+
+order: [en, fr, nl]
+
+pages:
+  home: { en: /, fr: /fr/, nl: /nl/ }
+
+en:
+  name: English
+  title: 2-in-1 awalkaday.art Exhibitions
+  tagline: A series of pop-up artistic installations inside of exhibition venues which are designed to host the awalkaday.art Photo Collection and much more.
+  language: Language
+  menu_label: Around the work
+  menu:
+    - { label: "The room", url: /simulation-2/ }
+    - { label: "Simulation #1", url: /hectolitre }
+    - { label: "The 2024 virtual room", url: "https://oncyber.io/awalkaday.art", out: true }
+    - { label: "Gallery", url: "https://awalkaday.art", out: true }
+    - { label: "Artist's book", url: "https://printlab.awalkaday.art", out: true }
+    - { label: "Collect", url: "https://collect.awalkaday.art", out: true }
+    - { label: "Code", url: "https://github.com/awalkaday/exhibition", out: true }
+    - { label: "Contract", url: "https://etherscan.io/address/0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1", out: true }
+    - { label: "Credits", url: /credits }
+  hint: Read in English →
+  published: Published online from <strong>Belgium</strong> by <a href="https://github.com/daqhris">daqhris</a>, with code by daqhris and Claude, an AI
+  credits: credits
+  copyright: Photographs, films and texts © 2024 - 2026 Chris-Armel Iradukunda, all rights reserved
+  rights: rights and licences
+  source: Source code
+  only_english: ""
+
+fr:
+  name: Français
+  title: Expositions awalkaday.art, deux en une
+  tagline: Une série d'installations artistiques éphémères dans des lieux d'exposition, conçues pour accueillir la collection photographique awalkaday.art, et bien plus.
+  language: Langue
+  menu_label: Autour de l'œuvre
+  menu:
+    - { label: "La salle", url: /simulation-2/fr/ }
+    - { label: "Simulation #1", url: /hectolitre, en: true }
+    - { label: "La salle virtuelle de 2024", url: "https://oncyber.io/awalkaday.art", out: true }
+    - { label: "Galerie", url: "https://awalkaday.art", out: true }
+    - { label: "Livre d'artiste", url: "https://printlab.awalkaday.art", out: true }
+    - { label: "Collectionner", url: "https://collect.awalkaday.art", out: true }
+    - { label: "Code", url: "https://github.com/awalkaday/exhibition", out: true }
+    - { label: "Contrat", url: "https://etherscan.io/address/0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1", out: true }
+    - { label: "Crédits", url: /credits, en: true }
+  hint: Lire en français →
+  published: Publié en ligne depuis la <strong>Belgique</strong> par <a href="https://github.com/daqhris">daqhris</a>, avec le code de daqhris et de Claude, une IA
+  credits: crédits
+  copyright: Photographies, films et textes © 2024 - 2026 Chris-Armel Iradukunda, tous droits réservés
+  rights: droits et licences
+  source: Code source
+  only_english: (en anglais)
+
+nl:
+  name: Nederlands
+  title: awalkaday.art-tentoonstellingen, twee in één
+  tagline: Een reeks tijdelijke kunstinstallaties in tentoonstellingsruimtes, ontworpen voor de awalkaday.art-fotocollectie en nog veel meer.
+  language: Taal
+  menu_label: Rond het werk
+  menu:
+    - { label: "De zaal", url: /simulation-2/nl/ }
+    - { label: "Simulation #1", url: /hectolitre, en: true }
+    - { label: "De virtuele zaal van 2024", url: "https://oncyber.io/awalkaday.art", out: true }
+    - { label: "Galerij", url: "https://awalkaday.art", out: true }
+    - { label: "Kunstenaarsboek", url: "https://printlab.awalkaday.art", out: true }
+    - { label: "Verzamelen", url: "https://collect.awalkaday.art", out: true }
+    - { label: "Code", url: "https://github.com/awalkaday/exhibition", out: true }
+    - { label: "Contract", url: "https://etherscan.io/address/0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1", out: true }
+    - { label: "Colofon", url: /credits, en: true }
+  hint: Lees in het Nederlands →
+  published: Online gepubliceerd vanuit <strong>België</strong> door <a href="https://github.com/daqhris">daqhris</a>, met code van daqhris en Claude, een AI
+  credits: colofon
+  copyright: Foto's, films en teksten © 2024 - 2026 Chris-Armel Iradukunda, alle rechten voorbehouden
+  rights: rechten en licenties
+  source: Broncode
+  only_english: (in het Engels)

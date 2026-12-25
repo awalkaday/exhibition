@@ -15,6 +15,9 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Hosts } from '../components/Logos'
 import { CREDITS_URL, RIGHTS_URL, REPO_URL, SITE_URL } from '../lib/links'
+import { pre } from '../lib/i18n'
+import { words } from '../lib/words'
+import { LangHint, LangSwitch } from '../components/LangSwitch'
 import type { AboutPanel, Light, Room } from './types'
 import type { Mode } from './engine'
 
@@ -38,8 +41,6 @@ interface Props {
   still?: boolean
 }
 
-const STILL_HINT = ['Drag or use the arrow keys to look around.', 'Click a ring on the floor to go there, or the projection or a sheet to come closer.']
-
 /**
  * The little that sits over the canvas. Everything is pointer-events: none except
  * the controls, so the canvas still gets the clicks that lock the pointer.
@@ -47,6 +48,8 @@ const STILL_HINT = ['Drag or use the arrow keys to look around.', 'Click a ring 
 export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, onTeleport, onPhotographs, light, onLight, about, still }: Props) {
   // Both panels hang off the same corner, so at most one is ever open.
   const [panel, setPanel] = useState<'rooms' | 'about' | null>(null)
+  const w = words()
+  const STILL_HINT = w.stillHint
   const open = panel === 'rooms'
   /**
    * Whether the visitor has done anything yet. The opening hint stands until
@@ -83,29 +86,31 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
         {/* One room needs no list of rooms. */}
         {roomList.length > 0 && (
           <button className="load-more gallery-rooms-button" onClick={() => setPanel((p) => (p === 'rooms' ? null : 'rooms'))} aria-expanded={open}>
-            Rooms
+            {w.rooms}
           </button>
         )}
-        <button className="load-more gallery-rooms-button" onClick={() => onLight(light === 'evening' ? 'day' : 'evening')} aria-label={`Switch to ${light === 'evening' ? 'day' : 'evening'} light`}>
-          {light === 'evening' ? 'Day' : 'Evening'}
+        <button className="load-more gallery-rooms-button" onClick={() => onLight(light === 'evening' ? 'day' : 'evening')} aria-label={w.lightTo(light === 'evening' ? 'day' : 'evening')}>
+          {light === 'evening' ? w.day : w.evening}
         </button>
-        {onPhotographs && <button className="load-more gallery-rooms-button" onClick={onPhotographs}>Photos</button>}
-        <Link className="load-more gallery-rooms-button" to="/list/">List</Link>
+        {onPhotographs && <button className="load-more gallery-rooms-button" onClick={onPhotographs}>{w.photos}</button>}
+        <Link className="load-more gallery-rooms-button" to={`${pre()}/list/`}>{w.list}</Link>
         {about && about.length > 0 && (
           <button className="load-more gallery-rooms-button" onClick={() => setPanel((p) => (p === 'about' ? null : 'about'))} aria-expanded={panel === 'about'}>
-            About
+            {w.about}
           </button>
         )}
+        <LangSwitch className="gallery-lang" />
       </div>
+      {!panel && !acted && <LangHint className="gallery-lang-hint" />}
 
       {open && (
-        <nav className="gallery-rooms" aria-label="Rooms">
+        <nav className="gallery-rooms" aria-label={w.rooms}>
           <ul>{roomList.map((r) => <li key={r.id}><button className="link-button" onClick={() => go(r)}>{r.title}</button></li>)}</ul>
         </nav>
       )}
 
       {panel === 'about' && about && (
-        <aside className="gallery-rooms gallery-about" aria-label="About">
+        <aside className="gallery-rooms gallery-about" aria-label={w.about}>
           {about.map((p) => (
             <section key={p.heading}>
               <h4>{p.heading}</h4>
@@ -118,13 +123,13 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
             </section>
           ))}
           <Hosts />
-          <p><a href={CREDITS_URL}>Credits: who made what</a></p>
-          <p><a href={RIGHTS_URL}>Rights and licences</a></p>
-          <p><Link to="/documentation/">Photographs of the installation</Link></p>
+          <p><a href={CREDITS_URL}>{w.credits}</a></p>
+          <p><a href={RIGHTS_URL}>{w.rights}</a></p>
+          <p><Link to={`${pre()}/documentation/`}>{w.installationPhotos}</Link></p>
           {/* The way out of the building — out to the main site, not to a second
               in-app route, since this app has only ever the one. */}
-          <p><a href={SITE_URL}>Leave the gallery for the rest of the site</a></p>
-          <p><a href={REPO_URL} target="_blank" rel="noreferrer noopener">The source</a></p>
+          <p><a href={pre() ? `${SITE_URL}${pre().slice(1)}/` : SITE_URL}>{w.leave}</a></p>
+          <p><a href={REPO_URL} target="_blank" rel="noreferrer noopener">{w.source}</a></p>
         </aside>
       )}
 
@@ -135,16 +140,16 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
           shares the middle too, and names whatever the crosshair happens to be on
           behind the menu, which is not what the reader is looking at. */}
       {mode === 'walk' && !panel && caption && <p className="gallery-caption">{caption}</p>}
-      {mode === 'walk' && !panel && !touch && !locked && <p className="gallery-hint">Click to look around</p>}
+      {mode === 'walk' && !panel && !touch && !locked && <p className="gallery-hint">{w.clickToLook}</p>}
       {/* One opening hint each, in the reader's own controls, and both gone the
           moment they do anything. See `acted` for why touch cannot use `locked`. */}
       {mode === 'walk' && !panel && !acted && (
         <p className="gallery-hint gallery-hint-bottom">
           {still
-            ? 'Drag to look · click a ring to go there · click the projection or a sheet'
+            ? w.hintStill
             : touch
-            ? 'Drag to look · tap the floor to walk · tap the projection or a sheet'
-            : 'WASD to walk · click the projection or a sheet to come closer'}
+            ? w.hintTouch
+            : w.hintKeys}
         </p>
       )}
     </div>
