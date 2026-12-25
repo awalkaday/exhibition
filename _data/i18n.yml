@@ -29,7 +29,7 @@ en:
   credits: credits
   copyright: Photographs, films and texts © 2024 - 2026 Chris-Armel Iradukunda, all rights reserved
   rights: rights and licences
-  source: Source code
+  source: "Source code:"
   only_english: ""
 
 fr:
@@ -53,7 +53,7 @@ fr:
   credits: crédits
   copyright: Photographies, films et textes © 2024 - 2026 Chris-Armel Iradukunda, tous droits réservés
   rights: droits et licences
-  source: Code source
+  source: "Code source :"
   only_english: (en anglais)
 
 nl:
@@ -77,5 +77,5 @@ nl:
   credits: colofon
   copyright: Foto's, films en teksten © 2024 - 2026 Chris-Armel Iradukunda, alle rechten voorbehouden
   rights: rechten en licenties
-  source: Broncode
+  source: "Broncode:"
   only_english: (in het Engels)

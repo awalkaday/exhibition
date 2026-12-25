@@ -90,6 +90,8 @@ const en = {
   hintKeys: 'WASD to walk · click the projection or a sheet to come closer',
   stillHint: ['Drag or use the arrow keys to look around.', 'Click a ring on the floor to go there, or the projection or a sheet to come closer.'],
   goTo: (place: string) => `Go: ${place}`,
+  /** The places of the room in still pictures, by their id in rooms/still-room.json. */
+  places: { door: 'By the doorway', middle: 'In the middle of the room', window: 'At the window', desk: 'Behind the desk' } as Record<string, string>,
 
   // In front of something
   prev: (photo: boolean): string => (photo ? 'Previous photograph' : 'Previous work'),
@@ -241,7 +243,8 @@ const fr: Words = {
   hintTouch: 'Glissez pour regarder · touchez le sol pour marcher · touchez la projection ou une feuille',
   hintKeys: 'ZQSD (ou WASD) pour marcher · cliquez sur la projection ou une feuille pour vous approcher',
   stillHint: ['Glissez ou utilisez les flèches pour regarder autour de vous.', 'Cliquez sur un anneau au sol pour y aller, ou sur la projection ou une feuille pour vous approcher.'],
-  goTo: (place) => `Aller : ${place}`,
+  goTo: (place) => `Se placer ${place}`,
+  places: { door: 'Près de l’entrée', middle: 'Au milieu de la salle', window: 'À la fenêtre', desk: 'Derrière le bureau' },
 
   prev: (photo) => (photo ? 'Photographie précédente' : 'Œuvre précédente'),
   next: (photo) => (photo ? 'Photographie suivante' : 'Œuvre suivante'),
@@ -388,7 +391,8 @@ const nl: Words = {
   hintTouch: 'Sleep om te kijken · tik op de vloer om te lopen · tik op de projectie of een vel',
   hintKeys: 'ZQSD (of WASD) om te lopen · klik op de projectie of een vel om dichterbij te komen',
   stillHint: ['Sleep of gebruik de pijltjestoetsen om rond te kijken.', 'Klik op een ring op de vloer om erheen te gaan, of op de projectie of een vel om dichterbij te komen.'],
-  goTo: (place) => `Ga naar: ${place}`,
+  goTo: (place) => `Ga ${place} staan`,
+  places: { door: 'Bij de deuropening', middle: 'In het midden van de zaal', window: 'Bij het raam', desk: 'Achter het bureau' },
 
   prev: (photo) => (photo ? 'Vorige foto' : 'Vorig werk'),
   next: (photo) => (photo ? 'Volgende foto' : 'Volgend werk'),

@@ -86,4 +86,4 @@ It was a couple of 3-dimensional exhibitions walking their first steps in the mi
 __Its archive → [exhibition.awalkaday.art/hectolitre](https://exhibition.awalkaday.art/hectolitre)__  
 
 
-> _Date of last website update: [22nd of December 2026](https://github.com/awalkaday/exhibition/commits/main/README.md)_
+> _Date of last website update: [25th of December 2026](https://github.com/awalkaday/exhibition/commits/main/README.md)_
