@@ -4,28 +4,28 @@
 // how to get the one that can be walked through.
 
 import { useState } from 'react'
+import { words } from '../lib/words'
 
 export default function SwitchOn({ reason }: { reason: string }) {
   const [open, setOpen] = useState(false)
   const [gone, setGone] = useState(false)
   if (gone) return null
+  const w = words()
   return (
-    <aside className="still-note" aria-label="About this version of the room">
+    <aside className="still-note" aria-label={w.stillAbout}>
       <p>
-        3D graphics are not working in this browser, so this is the room in still pictures.{' '}
-        <button className="link-button" onClick={() => setOpen(!open)} aria-expanded={open}>Turn 3D on</button>{' · '}
-        <button className="link-button" onClick={() => setGone(true)}>Stay here</button>
+        {w.stillWhy}{' '}
+        <button className="link-button" onClick={() => setOpen(!open)} aria-expanded={open}>{w.turn3dOn}</button>{' · '}
+        <button className="link-button" onClick={() => setGone(true)}>{w.stayHere}</button>
       </p>
       {open && (
         <>
           <ol>
-            <li>In Chrome, Brave or Edge, open Settings, then System.</li>
-            <li>Switch on “Use graphics acceleration when available”.</li>
-            <li>Relaunch the browser and come back.</li>
+            {w.stillSteps.map((step) => <li key={step}>{step}</li>)}
           </ol>
-          <p>If it is on already, restart the computer or try another browser: the graphics driver may have stopped.</p>
-          <p><button className="link-button" onClick={() => location.reload()}>Try 3D again</button></p>
-          {reason && <p className="still-reason">The browser said: {reason}</p>}
+          <p>{w.stillAlready}</p>
+          <p><button className="link-button" onClick={() => location.reload()}>{w.try3dAgain}</button></p>
+          {reason && <p className="still-reason">{w.browserSaid(reason)}</p>}
         </>
       )}
     </aside>

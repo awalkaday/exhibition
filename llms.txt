@@ -23,6 +23,8 @@ The real room, Trait d'Union, belongs to Hectolitre (https://hectolitre.space), 
 - [Rights and licences](https://exhibition.awalkaday.art/rights)
 - [What changed, and when](https://exhibition.awalkaday.art/changes): the work's versions, and how it is archived
 - [The names service, described for machines](https://exhibition.awalkaday.art/openapi.json): OpenAPI 3.1
+- In French and Dutch, for visitors from Brussels: [the home page](https://exhibition.awalkaday.art/fr/) ([nl](https://exhibition.awalkaday.art/nl/)), [the room](https://exhibition.awalkaday.art/simulation-2/fr/) ([nl](https://exhibition.awalkaday.art/simulation-2/nl/)) and [the list](https://exhibition.awalkaday.art/simulation-2/fr/list/) ([nl](https://exhibition.awalkaday.art/simulation-2/nl/list/)). Names may be given in any language.
+- [The first virtual exhibition, 2024](https://oncyber.io/awalkaday.art), on OnCyber: where Simulation #1 began, still standing
 
 ## Giving a name
 

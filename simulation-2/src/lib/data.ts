@@ -6,6 +6,7 @@
 // gallery. This is that file's `loadGallery`, on its own.
 
 import { BASE } from './base'
+import { pageLang } from './i18n'
 import type { Gallery } from '../gallery/types'
 
 let cache: Promise<Gallery> | null = null
@@ -23,7 +24,9 @@ export const provideGallery = (g: Gallery) => { loaded = g }
  */
 export const loadGallery = (): Promise<Gallery> => {
   if (!cache) {
-    cache = fetch(`${BASE}data/gallery.json`, { cache: 'no-cache' })
+    // The page's language decides the file: gallery.json, gallery.fr.json or gallery.nl.json.
+    const lang = pageLang()
+    cache = fetch(`${BASE}data/gallery${lang === 'en' ? '' : `.${lang}`}.json`, { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error(`gallery.json: HTTP ${res.status}`)
         return res.json() as Promise<Gallery>

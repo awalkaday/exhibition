@@ -15,6 +15,7 @@ import Hud from '../gallery/Hud'
 import ViewCard from '../gallery/ViewCard'
 import LoadError from '../components/LoadError'
 import { Threshold } from '../components/Logos'
+import { words } from '../lib/words'
 import { BASE } from '../lib/base'
 import { loadGallery } from '../lib/data'
 import type { Gallery, Light, Painting } from '../gallery/types'
@@ -212,7 +213,7 @@ export default function StillRoom({ reason }: { reason?: string }) {
     return () => window.clearInterval(timer)
   }, [count, held, calm, gallery])
 
-  if (failed) return <div className="gallery"><div className="gallery-loading"><LoadError what="the room" onRetry={() => setAttempt((a) => a + 1)} /></div></div>
+  if (failed) return <div className="gallery"><div className="gallery-loading"><LoadError what={words().theRoom} onRetry={() => setAttempt((a) => a + 1)} /></div></div>
   if (!gallery || !shown) return <div className="gallery"><Threshold /></div>
 
   /** Something in the room as a flat element: its size in metres, and where it is from here. */
@@ -242,7 +243,7 @@ export default function StillRoom({ reason }: { reason?: string }) {
           ))}
           {still.places.filter((p) => p !== shown.place).map((p) => (
             <button
-              key={p.id} className="still-spot" aria-label={`Go: ${p.name.toLowerCase()}`} style={at({ x: p.x, y: 0.02, z: p.z, w: 0.5, h: 0.5 }, 'rotateX(90deg)')}
+              key={p.id} className="still-spot" aria-label={words().goTo(p.name.toLowerCase())} style={at({ x: p.x, y: 0.02, z: p.z, w: 0.5, h: 0.5 }, 'rotateX(90deg)')}
               onClick={press(() => go(p))} onFocus={(e) => { if (e.target.matches(':focus-visible')) turnTo(towards(shown.place, { ...p, y: 0 })) }}
               onPointerEnter={() => setCaption(p.name)} onPointerLeave={() => setCaption(null)}
             />

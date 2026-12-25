@@ -8,6 +8,7 @@
 
 import walker from '../../../assets/awalkaday/logo-white.svg?inline'
 import { AWALKADAY_URL, HECTOLITRE_URL } from '../lib/links'
+import { words } from '../lib/words'
 
 function Hectolitre() {
   return (
@@ -32,22 +33,23 @@ export function Threshold() {
         <span className="threshold-hyphen" />
         <Hectolitre />
       </div>
-      <p>Trait d’Union<br />The room is opening…</p>
+      <p>Trait d’Union<br />{words().roomOpening}</p>
     </div>
   )
 }
 
 /** Whose work this is, and whose house. */
 export function Hosts() {
+  const w = words()
   return (
     <>
     <p className="venue">
       <a href={AWALKADAY_URL} target="_blank" rel="noreferrer noopener"><img className="logo" src={walker} alt="awalkaday.art" /></a>
-      <span>An exhibition of <a href={AWALKADAY_URL} target="_blank" rel="noreferrer noopener">awalkaday.art</a>, the photographic work that Chris-Armel Iradukunda (daqhris) began by taking daily walks.</span>
+      <span>{w.hostAwalkaday[0]}<a href={AWALKADAY_URL} target="_blank" rel="noreferrer noopener">awalkaday.art</a>{w.hostAwalkaday[1]}</span>
     </p>
     <p className="venue">
       <a href={HECTOLITRE_URL} target="_blank" rel="noreferrer noopener"><Hectolitre /></a>
-      <span>The real Trait d’Union is a former shop at <a href={HECTOLITRE_URL} target="_blank" rel="noreferrer noopener">Hectolitre</a>, an artist-run space in the Marolles, Brussels, where Chris-Armel Iradukunda is an artist in residence. Since 2019 it has been a meeting place between the artists and the neighbourhood.</span>
+      <span>{w.hostHectolitre[0]}<a href={HECTOLITRE_URL} target="_blank" rel="noreferrer noopener">Hectolitre</a>{w.hostHectolitre[1]}</span>
     </p>
     </>
   )

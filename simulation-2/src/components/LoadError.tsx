@@ -1,3 +1,5 @@
+import { words } from '../lib/words'
+
 interface Props {
   /** What could not be loaded, e.g. "this project". */
   what: string
@@ -12,10 +14,11 @@ interface Props {
  * is worse than admitting the site could not reach its own data.
  */
 export default function LoadError({ what, onRetry }: Props) {
+  const w = words()
   return (
     <div>
-      <p>Could not load {what}. The data was unreachable — this is a loading failure, not a missing page.</p>
-      <button className="load-more" onClick={onRetry}>Retry</button>
+      <p>{w.loadFailed(what)}</p>
+      <button className="load-more" onClick={onRetry}>{w.retry}</button>
     </div>
   )
 }

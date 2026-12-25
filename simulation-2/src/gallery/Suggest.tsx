@@ -9,6 +9,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Gallery, OnlineName, Photo } from './types'
 import { addMine, canTakeBack, keepKey, namesFetch, refresh, takeBack as giveBack, useNamingMode } from '../lib/names'
+import { locale } from '../lib/i18n'
+import { words } from '../lib/words'
 
 const LIMITS = { name: 120, credit: 80, note: 500 }
 
@@ -18,27 +20,28 @@ const LIMITS = { name: 120, credit: 80, note: 500 }
  */
 export const iso = (s: string) => `\u2068${s}\u2069`
 
-const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+const day = (iso: string) => new Date(iso).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })
 
 /** Where a photograph's name comes from, said plainly — a visitor's, a guess, the lot, or an AI's. */
 export function nameSource(p: Photo): string {
+  const w = words()
   if (p.by === 'online') {
-    const who = p.namer ? `${iso(p.namer)}${p.ai && !/\bAI\b/i.test(p.namer) ? ', an AI' : ''}` : p.ai ? 'an AI' : 'an anonymous visitor'
-    return `Named online by ${who}${p.at ? `, ${day(p.at)}` : ''}`
+    const who = p.namer ? `${iso(p.namer)}${p.ai && !w.isAI.test(p.namer) ? `, ${w.anAI}` : ''}` : p.ai ? w.anAI : w.anonymousVisitor
+    return w.namedOnline(who, p.at ? day(p.at) : '')
   }
-  if (p.by === 'claude') return 'Name proposed by Claude, an AI'
-  if (p.how === 'lot') return 'A visitor’s name, placed here by lot for now'
-  if (p.how === 'words') return 'Named by a visitor, matched by its words'
-  return 'Named by a visitor, September 2026'
+  if (p.by === 'claude') return w.byClaude
+  if (p.how === 'lot') return w.byLotSource
+  if (p.how === 'words') return w.byWords
+  return w.byVisitor
 }
 
 /** The other names a photograph was given online, in one line. */
 export function otherNames(p: Photo, most = 3): string | null {
   const all = p.online ?? []
   if (!all.length) return null
-  const shown = all.slice(-most).map((n) => `“${iso(n.name)}”${n.credit ? ` (${iso(n.credit)}${n.ai && !/\bAI\b/i.test(n.credit) ? ', an AI' : ''})` : n.ai ? ' (an AI)' : ''}`)
-  const more = all.length - shown.length
-  return `Also named online: ${shown.join(', ')}${more > 0 ? `, and ${more} more` : ''}`
+  const w = words()
+  const shown = all.slice(-most).map((n) => `“${iso(n.name)}”${n.credit ? ` (${iso(n.credit)}${n.ai && !w.isAI.test(n.credit) ? `, ${w.anAI}` : ''})` : n.ai ? ` (${w.anAI})` : ''}`)
+  return w.alsoNamed(shown.join(', '), all.length - shown.length)
 }
 
 /** Beside a photograph: this visitor's own name, which they can still take back for half an hour. */
@@ -47,10 +50,11 @@ export function TakeBackMine({ photo }: { photo: Photo }) {
   const mine = [photo.by === 'online' ? photo.onlineId : undefined, ...(photo.online ?? []).map((n) => n.id)].find(canTakeBack)
   if (mine === undefined) return null
   const name = photo.onlineId === mine ? photo.name : photo.online?.find((n) => n.id === mine)?.name
+  const w = words()
   return failed
-    ? <span className="gallery-suggest-trouble">It could not be taken back from here. Write to media@daqhris.com.</span>
+    ? <span className="gallery-suggest-trouble">{w.takeBackFailed}</span>
     : <button type="button" className="link-button" onClick={async () => { if (!(await giveBack(mine))) setFailed(true) }}
-        aria-label={`Take back your name “${name}”`}>Take back your name</button>
+        aria-label={w.takeBackAria(name ?? '')}>{w.takeBackYours}</button>
 }
 
 /**
@@ -89,11 +93,12 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
   const number = slide + 1
   const file = photo.photo.replace('photos/', '')
   const ready = name.trim().length > 0
+  const w = words()
 
   useEffect(() => { if (sent) result.current?.focus() }, [sent])
 
   const send = async () => {
-    if (!ready || sending) { if (!ready) { setTrouble({ field: 'name', message: 'Write a name first.' }); fields.name.current?.focus() } return }
+    if (!ready || sending) { if (!ready) { setTrouble({ field: 'name', message: w.writeFirst }); fields.name.current?.focus() } return }
     setSending(true); setTrouble(null)
     remember('namer', credit.trim()); remember('namer-ai', ai ? '1' : '')
     try {
@@ -115,7 +120,7 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
         throw new Error(`HTTP ${res.status}`)
       }
     } catch {
-      setTrouble({ offline: true, message: 'The names could not be reached just now. Try again in a moment, or send the same words by email.' })
+      setTrouble({ offline: true, message: w.unreachable })
     } finally {
       setSending(false)
     }
@@ -124,9 +129,9 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
   const takeBack = async () => {
     if (!sent) return
     if (await giveBack(sent.entry.id)) {
-      setSent(null); setTrouble({ calm: true, message: `“${iso(sent.entry.name)}” was taken back. You can write another.` })
+      setSent(null); setTrouble({ calm: true, message: w.takenBack(iso(sent.entry.name)) })
       requestAnimationFrame(() => fields.name.current?.focus())
-    } else setTrouble({ message: 'It could not be taken back from here. Write to media@daqhris.com and the artist will remove it.' })
+    } else setTrouble({ message: w.takeBackFailedLong })
   }
 
   const letter = [
@@ -152,19 +157,19 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
       <div className="gallery-suggest" onKeyDown={keys}>
         <p ref={result} tabIndex={-1} className="gallery-suggest-done" role="status">
           {sent.status === 'held'
-            ? <>Thank you. “<bdi>{sent.entry.name}</bdi>” will appear on photograph {number} once the artist has read it.</>
+            ? w.held(<bdi>{sent.entry.name}</bdi>, number)
             : sent.again
-              ? <>“<bdi>{sent.entry.name}</bdi>” was already given to photograph {number}. It is there.</>
+              ? w.already(<bdi>{sent.entry.name}</bdi>, number)
               : now
-                ? <>“<bdi>{sent.entry.name}</bdi>” is now the name of photograph {number}{sent.entry.credit ? <>, signed <bdi>{sent.entry.credit}</bdi></> : ''}.</>
-                : <>“<bdi>{sent.entry.name}</bdi>” now hangs with photograph {number}, beside the name it already had.</>}
+                ? w.nowName(<bdi>{sent.entry.name}</bdi>, number, sent.entry.credit ? <bdi>{sent.entry.credit}</bdi> : undefined)
+                : w.beside(<bdi>{sent.entry.name}</bdi>, number)}
         </p>
-        {sent.status === 'shown' && !sent.again && <p>Everybody in the room will see it within a minute.</p>}
+        {sent.status === 'shown' && !sent.again && <p>{w.everybody}</p>}
         {trouble && <p className="gallery-suggest-trouble" role="alert">{trouble.message}</p>}
         <div className="gallery-suggest-actions">
-          {onNext && <button type="button" className="give" onClick={onNext}>Name the next without a name</button>}
-          {sent.undo && sent.until && Date.now() < sent.until && <button type="button" className="link-button" onClick={takeBack}>Take it back</button>}
-          <button type="button" className="link-button" onClick={onClose}>Close</button>
+          {onNext && <button type="button" className="give" onClick={onNext}>{w.nameNext}</button>}
+          {sent.undo && sent.until && Date.now() < sent.until && <button type="button" className="link-button" onClick={takeBack}>{w.takeItBack}</button>}
+          <button type="button" className="link-button" onClick={onClose}>{w.close}</button>
         </div>
       </div>
     )
@@ -173,8 +178,8 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
   if (mode === 'closed') {
     return (
       <div className="gallery-suggest" onKeyDown={keys}>
-        <p role="status">Naming is closed for now. Thank you for coming.</p>
-        <div className="gallery-suggest-actions"><button type="button" className="link-button" onClick={onClose} autoFocus>Close</button></div>
+        <p role="status">{w.namingClosed}</p>
+        <div className="gallery-suggest-actions"><button type="button" className="link-button" onClick={onClose} autoFocus>{w.close}</button></div>
       </div>
     )
   }
@@ -183,44 +188,42 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
   const err = (field: Trouble['field']) => trouble?.field === field ? { 'aria-invalid': true, 'aria-describedby': `suggest-trouble-${slide}` } : {}
   return (
     <form className="gallery-suggest" onSubmit={(e) => { e.preventDefault(); send() }} onKeyDown={keys} noValidate aria-busy={sending}>
-      <strong>Name photograph {number}</strong>
+      <strong>{w.namePhoto(number)}</strong>
       <label>
-        <span>Name {count(name, LIMITS.name)}</span>
+        <span>{w.name} {count(name, LIMITS.name)}</span>
         <input ref={fields.name} value={name} onChange={(e) => { setName(e.target.value); if (trouble?.field === 'name') setTrouble(null) }}
-          maxLength={LIMITS.name} required autoFocus dir="auto" enterKeyHint="send" placeholder="What would you call it?" {...err('name')} />
+          maxLength={LIMITS.name} required autoFocus dir="auto" enterKeyHint="send" placeholder={w.whatWouldYouCallIt} {...err('name')} />
       </label>
       <label>
-        <span>Sign it as <em>(optional)</em> {count(credit, LIMITS.credit)}</span>
+        <span>{w.signAs} <em>{w.optional}</em> {count(credit, LIMITS.credit)}</span>
         <input ref={fields.credit} value={credit} onChange={(e) => setCredit(e.target.value)} maxLength={LIMITS.credit} dir="auto"
-          placeholder="anonymous" autoComplete="nickname" enterKeyHint="send" {...err('credit')} />
+          placeholder={w.anonymous} autoComplete="nickname" enterKeyHint="send" {...err('credit')} />
       </label>
       <label>
-        <span>What do you see? <em>(optional)</em> {count(note, LIMITS.note)}</span>
+        <span>{w.whatDoYouSee} <em>{w.optional}</em> {count(note, LIMITS.note)}</span>
         <textarea ref={fields.note} value={note} onChange={(e) => setNote(e.target.value)} maxLength={LIMITS.note} rows={2} dir="auto" {...err('note')} />
       </label>
-      <label className="gallery-suggest-check"><input type="checkbox" checked={ai} onChange={(e) => setAi(e.target.checked)} /> I am an AI</label>
+      <label className="gallery-suggest-check"><input type="checkbox" checked={ai} onChange={(e) => setAi(e.target.checked)} /> {w.iAmAI}</label>
       {/* Only a robot fills this in. */}
       <input ref={honey} className="gallery-suggest-honey" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
       <p>
-        {mode === 'review'
-          ? 'The artist reads names before they appear, for now. '
-          : 'Your name appears at once, for everybody. '}
-        It stays with the exhibition and its public archives, signed as you choose. Please write nothing private.
+        {mode === 'review' ? w.reviewFirst : w.atOnce}
+        {w.staysPublic}
       </p>
       {trouble && (
         <div className={trouble.calm ? 'gallery-suggest-calm' : 'gallery-suggest-trouble'} role={trouble.calm ? 'status' : 'alert'} id={`suggest-trouble-${slide}`}>
           <p>{trouble.message}</p>
           {trouble.offline && (
             <div className="gallery-suggest-actions">
-              <a className="link-button" href={`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`}>Email it to {email}</a>
-              <button type="button" className="link-button" onClick={copy}>{copied ? 'Copied' : 'Copy the message'}</button>
+              <a className="link-button" href={`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`}>{w.emailIt(email)}</a>
+              <button type="button" className="link-button" onClick={copy}>{copied ? w.copied : w.copyMessage}</button>
             </div>
           )}
         </div>
       )}
       <div className="gallery-suggest-actions">
-        <button className="give" disabled={sending}>{sending ? 'Sending…' : trouble?.offline ? 'Try again' : 'Give this name'}</button>
-        <button type="button" className="link-button" onClick={onClose}>Cancel</button>
+        <button className="give" disabled={sending}>{sending ? w.sending : trouble?.offline ? w.tryAgain : w.giveThisName}</button>
+        <button type="button" className="link-button" onClick={onClose}>{w.cancel}</button>
       </div>
     </form>
   )

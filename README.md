@@ -9,6 +9,12 @@ Exhibition · Performance · Social practice
 __[Enter the virtual room →](https://exhibition.awalkaday.art/simulation-2/)__  
 _Online from 24 December 2026. Free, at any hour, without an account or a wallet._
 
+<aside class="note-mind" aria-label="Where it began">
+<p class="note-q">What's on your mind?</p>
+<p>Simulation #1 began with two gestures. A laptop on a table opened the first virtual room, made on OnCyber in 2024: <a href="https://oncyber.io/awalkaday.art">it still stands, and you can walk into it</a>. And this question waited for visitors before they marked the walls.</p>
+<p>Everything since answers it: the marks, their names, and this room.</p>
+</aside>
+
 In September 2025, visitors of Simulation #1 left chalk and spray marks on the walls of a white room and a black room of a studio on the second floor of the Reactor, at Hectolitre in Brussels. Trait d'Union, the former shop on the street, was not in use then. On a single evening after the closing, Chris-Armel Iradukunda (daqhris) photographed them. The marks were made by strangers and kept anonymous for a year.
 
 In September 2026, 123 of these photographs were shown for the first time, on a screen in the window of "Trait d'Union", opened again for the show after some years. Its shutters stayed down: visitors came in through the Reactor and looked at the window from inside. Eyes moved side-to-side from wall slideshow to wall papers, where whoever walked in could give a photograph its name.

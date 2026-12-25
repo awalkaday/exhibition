@@ -1,0 +1,1274 @@
+{
+ "generatedAt": "1970-01-01T00:00:00.000Z",
+ "title": "Simulation #2",
+ "subtitle": "Geboren uit vele sporen, benoemd door weinig geesten",
+ "artist": "Chris-Armel Iradukunda (daqhris)",
+ "untitled": "Spoor zonder titel",
+ "suggest": {
+  "email": "media@daqhris.com",
+  "issues": "https://github.com/awalkaday/exhibition/issues/new"
+ },
+ "documentation": [
+  {
+   "heading": "Twee wegen naar binnen",
+   "photos": [
+    {
+     "photo": "documentation/006.jpg",
+     "caption": "De oude deuren boven aan de trap, met een lamp ernaast.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/010.jpg",
+     "caption": "Door de deuren: tapijt, trappen naar beneden, en het gordijn links.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/024.jpg",
+     "caption": "Eén weg liep langs de spiegels.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/022.jpg",
+     "caption": "De andere liep langs de bakstenen muur, onder gekleurde lichten.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/017.jpg",
+     "caption": "De hal, met Trait d'Union achter het opgetrokken gordijn.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/066.jpg",
+     "caption": "Hetzelfde gordijn van binnenuit, met de paars verlichte hal erachter.",
+     "w": 1400,
+     "h": 934
+    }
+   ],
+   "note": "Bezoekers kwamen binnen via de Reactor, waar de rest van de tentoonstelling op de eerste dag begon. De straatdeur van Trait d'Union bleef dicht, achter de glazen kast."
+  },
+  {
+   "heading": "De zaal",
+   "photos": [
+    {
+     "photo": "documentation/054.jpg",
+     "caption": "De deuropening, met twee van de naamvellen en het krukje met de rode stiften.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/067.jpg",
+     "caption": "De naammuur: twee vellen, de bordjes, en stoelen voor wie wilde schrijven.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/088.jpg",
+     "caption": "Het eerste vel, 1 tot 45.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/086.jpg",
+     "caption": "Het derde vel, 96 tot 127, met de notitie van de kunstenaar dat elk kunstwerk een titel nodig heeft.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/055.jpg",
+     "caption": "Het bureau en de projectoren, en de tentoonstellingswebsite op het plafond.",
+     "w": 934,
+     "h": 1400
+    },
+    {
+     "photo": "documentation/041.jpg",
+     "caption": "Het bureau van de kunstenaar, voor drie rollen tegelijk: producent, technicus en exposant.",
+     "w": 1400,
+     "h": 934
+    }
+   ]
+  },
+  {
+   "heading": "De projectie",
+   "photos": [
+    {
+     "photo": "documentation/070.jpg",
+     "caption": "Het scherm in de etalage, de glazen bouwstenen eronder, en de kast voor de gesloten straatdeur.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/077.jpg",
+     "caption": "De diavoorstelling vanaf het bureau, in het donker: Inception.",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "photo": "documentation/044.jpg",
+     "caption": "Be patient and breath, op het scherm en in de oude spiegel.",
+     "w": 1400,
+     "h": 934
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "paintings": 6,
+  "artists": 1,
+  "soloRooms": 0,
+  "years": [
+   2025,
+   2026
+  ]
+ },
+ "atlas": {
+  "size": 4096,
+  "tile": 1349,
+  "gutter": 8,
+  "cols": 3,
+  "files": [
+   "atlas-0.jpg?v=81af39ce"
+  ],
+  "small": [
+   "atlas-0-small.jpg?v=03257666"
+  ]
+ },
+ "spawn": {
+  "x": 1.9,
+  "z": 0.6,
+  "yaw": 0.12
+ },
+ "about": [
+  {
+   "heading": "Simulation #2",
+   "lines": [
+    "In september 2025 lieten bezoekers sporen in krijt en spuitverf achter in een witte en een zwarte zaal, in een atelier op de tweede verdieping van de Reactor, in Hectolitre, Brussel. Een jaar later, op 12 en 13 september 2026, werden 123 foto's van die sporen getoond op een scherm in de etalage van Trait d'Union, en werden bezoekers gevraagd ze een naam te geven op drie vellen papier.",
+    "De rolluiken bleven dicht, zoals al enkele jaren: bezoekers kwamen binnen via de Reactor en zagen de etalage van binnenuit, en de straatdeur was gesloten achter de glazen kast.",
+    "Deze zaal is herbouwd op basis van foto's van die installatie.",
+    "“Trait d'union” is Frans voor koppelteken. Hectolitre gaf die naam in 2019 aan deze voormalige winkel, voor de lijn tussen de kunstenaars in het gebouw en de buren in de Marollen. Deze keer verbindt het ook sporen uit 2025, namen uit 2026, en wie er nog komt.",
+    "Tentoonstelling, performance, sociale praktijk."
+   ],
+   "key": "Simulation #2"
+  },
+  {
+   "heading": "Trait d'Union sinds 2019",
+   "lines": [
+    "Voor het deze sporen droeg, ontving Trait d'Union mensen. In januari 2019 opende Hectolitre deze voormalige winkel van 20 m² voor de Marollen als open gemeenschapsruimte, gratis: voor een workshop, een vertoning, een buurtvergadering, thee en een gesprek, een kleine tentoonstelling of een gedeelde maaltijd, waar verhalen worden verzameld en herinneringen gemaakt.",
+    "Kunstenaars kwamen dagen of maanden met de etalage samenleven. Sabine Sil ontving elke dag een vriend; Chéry Véranda verzamelde gesprekken, daarna zuchten; Collectif ATTA maakte van straatinterviews foto's van de buren; Maya Dalinsky wandelde door de zaal via een scherm. Daarna volgden schrijfworkshops, studenten van het RITCS met het dagcentrum Le Huitième Jour, toritos voor de Dag van de Doden, vertoningen, anonieme brieven, schilderijen en gedichten, tot een open atelier van studenten op 3 april 2025.",
+    "De rolluiken zijn al enkele jaren dicht; de grote ruit erachter wacht op vervanging. Simulation #2 opende de ruimte opnieuw in september 2026, van binnenuit, voor het eerst in lange tijd. Online staat de deur open voor iedereen, op elk uur."
+   ],
+   "link": {
+    "text": "De activiteiten sinds 2019, in het archief van Hectolitre",
+    "url": "https://old.hectolitre.space/memoire.html"
+   },
+   "key": "Trait d'Union since 2019"
+  },
+  {
+   "heading": "De tijd is het materiaal",
+   "lines": [
+    "De sporen uit 2025 wachtten een jaar op hun eerste namen. In 2026 werden ze licht in een etalage, en begonnen bezoekers ze te benoemen. Nu wachten ze online, op jou.",
+    "Krijt, licht en code dragen het werk alleen maar. De tijd tussen een spoor en zijn naam, daar is het van gemaakt.",
+    "Het begon op een laptop op een tafel. Er staat er een op het bureau: ga naar het scherm kijken."
+   ],
+   "key": "Time is the material"
+  },
+  {
+   "heading": "Rondlopen",
+   "lines": [
+    "Klik om rond te kijken; ZQSD op een AZERTY-toetsenbord (WASD op QWERTY) of de pijltjestoetsen om te lopen.",
+    "Klik op de projectie of een vel om ervoor te gaan staan. Esc laat de muis los."
+   ],
+   "touch": [
+    "Sleep om rond te kijken, tik op de vloer om te lopen.",
+    "Tik op de projectie of een vel om dichterbij te komen, tik opnieuw om terug te stappen."
+   ],
+   "key": "Moving around"
+  },
+  {
+   "heading": "De namen",
+   "lines": [
+    "Bezoekers schreven de eerste namen op de vellen papier. De nummers op de vellen volgen de diavoorstelling niet, dus werden namen gekoppeld via de aanwijzing die hun bezoeker achterliet, of via wat de foto zegt; namen die nergens pasten, werden voorlopig door loting geplaatst. Andere werden voorgesteld door Claude, een AI. Geef er zelf een, bij de projectie of vanuit de lijst: hij verschijnt meteen, voor iedereen, ondertekend zoals jij wilt. Van gedachten veranderd? Je kunt hem een halfuur lang terugnemen. Geesten van elke soort zijn welkom: ben je een AI, dan is je deur exhibition.awalkaday.art/llms.txt."
+   ],
+   "key": "The names"
+  },
+  {
+   "heading": "Gemaakt door",
+   "lines": [
+    "Foto's, tentoonstelling en regie: Chris-Armel Iradukunda (daqhris). Virtuele zaal: Chris-Armel Iradukunda met Claude, een AI van Anthropic. Sporen: bezoekers. Namen: bezoekers en Claude."
+   ],
+   "key": "Made by"
+  }
+ ],
+ "laptop": {
+  "name": "De eerste virtuele tentoonstelling, 2024",
+  "src": "laptop/first-virtual-exhibition-2024.mp4?v=dae006b2",
+  "poster": "laptop/first-virtual-exhibition-2024.jpg?v=04721a0d",
+  "room": "https://oncyber.io/awalkaday.art",
+  "text": "In september 2025 stapten bezoekers van Simulation #1 eerst een virtuele tentoonstelling binnen, op een laptop op een tafel. Dit is een videorondleiding ervan, gefilmd in februari 2024. Daarna lieten ze een spoor na op de muren.",
+  "sound": {
+   "title": "caméléon.be #2",
+   "by": "interMarrakech (@abdelaaziz13030)",
+   "byUrl": "https://www.youtube.com/@abdelaaziz13030",
+   "url": "https://youtu.be/T24Tpv02TxY",
+   "src": "laptop/soundscape.mp3?v=09037809"
+  }
+ },
+ "ceiling": {
+  "name": "Deze website, op het plafond",
+  "text": "De kleine ronde projector toonde de voorpagina van deze site uit 2025; de pagina's over Simulation #2 kwamen na de tentoonstelling. De volledige titel is “Leave your marks on my exhibition walls”: laat je sporen na op mijn tentoonstellingsmuren.",
+  "url": "https://exhibition.awalkaday.art/hectolitre",
+  "photo": "data/room/ceiling.jpg?v=7c17cdc1"
+ },
+ "rooms": [
+  {
+   "id": "trait-d-union",
+   "kind": "lobby",
+   "title": "Trait d'Union",
+   "rect": {
+    "x": 0,
+    "z": 0,
+    "w": 4.2,
+    "d": 4.8
+   },
+   "h": 3.4,
+   "unlit": true,
+   "ceiling": 12170928,
+   "entry": {
+    "x": 1.9,
+    "z": 0.6,
+    "yaw": 0.12
+   }
+  }
+ ],
+ "walls": [
+  {
+   "x1": -0.15,
+   "z1": -0.15,
+   "x2": 4.3500000000000005,
+   "z2": -0.15,
+   "y0": 0,
+   "y1": 3.4,
+   "paint": 14605009
+  },
+  {
+   "x1": -0.15,
+   "z1": 4.95,
+   "x2": 4.3500000000000005,
+   "z2": 4.95,
+   "y0": 0,
+   "y1": 3.4,
+   "paint": 7828847
+  },
+  {
+   "x1": -0.15,
+   "z1": -0.15,
+   "x2": -0.15,
+   "z2": 4.95,
+   "y0": 0,
+   "y1": 3.4,
+   "paint": 14605009
+  },
+  {
+   "x1": 4.3500000000000005,
+   "z1": -0.15,
+   "x2": 4.3500000000000005,
+   "z2": 4.95,
+   "y0": 0,
+   "y1": 3.4,
+   "paint": 14605009
+  }
+ ],
+ "paintings": [
+  {
+   "project": 6,
+   "slug": "slideshow",
+   "name": "Diavoorstelling van 123 sporen",
+   "artist": "Chris-Armel Iradukunda (daqhris)",
+   "year": 2025,
+   "room": "trait-d-union",
+   "x": 2.85,
+   "y": 1.66,
+   "z": 4.66,
+   "yaw": 3.141592653589793,
+   "w": 1.4249999999999998,
+   "h": 1.4249999999999998,
+   "tile": 5,
+   "bare": true,
+   "slideshow": true
+  },
+  {
+   "project": 1,
+   "slug": "sheet-1",
+   "name": "Naamvel 1, regels 1 tot 45",
+   "artist": "Chris-Armel Iradukunda (daqhris)",
+   "year": 2026,
+   "room": "trait-d-union",
+   "x": 0.012,
+   "z": 2.36,
+   "yaw": 1.5707963267948966,
+   "y": 1.46,
+   "w": 0.65,
+   "h": 0.98,
+   "tile": 0,
+   "bare": true,
+   "alt": "Een van de drie vellen papier waarop bezoekers de foto's een naam gaven. Erop geschreven: Politique du reste. Acceptance (notre besoin de consolation est impossible…). This moment in time. Matière pauvre (Rich spirit). Space bar (white line of paper tape, horizontal). Wall speach.",
+   "photo": "data/room/sheet-1.jpg?v=15543ba0",
+   "kind": "sheet",
+   "names": [
+    {
+     "line": 7,
+     "name": "Politique du reste"
+    },
+    {
+     "line": 8,
+     "name": "Acceptance",
+     "clue": "notre besoin de consolation est impossible…"
+    },
+    {
+     "line": 12,
+     "name": "This moment in time"
+    },
+    {
+     "line": 30,
+     "name": "Matière pauvre",
+     "clue": "Rich spirit"
+    },
+    {
+     "line": 32,
+     "name": "Space bar",
+     "clue": "white line of paper tape, horizontal"
+    },
+    {
+     "line": 39,
+     "name": "Wall speach"
+    }
+   ]
+  },
+  {
+   "project": 2,
+   "slug": "label",
+   "name": "Tentoonstellingsbordje",
+   "artist": "Chris-Armel Iradukunda (daqhris)",
+   "year": 2026,
+   "room": "trait-d-union",
+   "x": 0.012,
+   "z": 1.5,
+   "yaw": 1.5707963267948966,
+   "y": 1.53,
+   "w": 0.17,
+   "h": 0.141,
+   "tile": 1,
+   "bare": true,
+   "alt": "Het bordje van de tentoonstelling: waar bezoekers naar keken, en wat de tentoonstelling wilde doen. “Ze live een naam geven is de opdracht van deze editie, gedeeld tussen de kunstenaar en wie binnenkomt.”",
+   "photo": "data/room/label.jpg?v=2429ec4d",
+   "kind": "label",
+   "what": "Op papier gedrukt, tussen de eerste twee naamvellen. Het vertelde bezoekers waar ze naar keken, en wat de tentoonstelling wilde doen. De woorden, zoals ze in het Engels gedrukt stonden:",
+   "transcript": [
+    "Simulation #2",
+    "exhibition.awalkaday.art",
+    "Chris-Armel Iradukunda (daqhris)",
+    "The photographs on view were taken on a single evening after RendezVous Brussels Art Week 2025, at the close of Simulation #1 — documentation of chalk and spray marks left by visitors across two rooms at Hectolitre over three days. They have not been shown until now.",
+    "For Simulation #2, Iradukunda has built software that reconstructs both rooms as a digital space, so the photographs can be hung a second time — on physical walls, and on walls that only exist in a browser, accessible on-site or from anywhere. The marks were made by strangers and kept anonymous for a year. Naming them, live, is this edition's task, shared between the artist and whoever walks in.",
+    "Photographic installation with participatory performance and custom 3D web application software",
+    "2026"
+   ]
+  },
+  {
+   "project": 3,
+   "slug": "biography",
+   "name": "De biografie van de kunstenaar",
+   "artist": "Chris-Armel Iradukunda (daqhris)",
+   "year": 2026,
+   "room": "trait-d-union",
+   "x": 0.012,
+   "z": 1.5,
+   "yaw": 1.5707963267948966,
+   "y": 1.4,
+   "w": 0.17,
+   "h": 0.063,
+   "tile": 2,
+   "bare": true,
+   "alt": "Chris-Armel Iradukunda (geboren in 1992) is een veelzijdige kunstenaar, geboren in Burundi en opgeleid als computeringenieur in China. Acht jaar lang documenteerde hij dagelijkse wandelingen met een kunstvorm die hem in ballingschap naar Europa bracht: digitale fotografie. Hij is dramaturg, acteur, performer, coder en hacker, en loert naar buitenaardsheid en wezens die slimmer zijn dan mensen. Op de 61e Biënnale van Venetië toont het paviljoen van Bosnië en Herzegovina zijn werken als gast, voorgesteld in naam van de natie die hij ontvluchtte, terwijl hij zelf afwezig is omdat hij volgens de Belgische wet zonder papieren is.",
+   "photo": "data/room/biography.jpg?v=987efa3a",
+   "kind": "biography",
+   "what": "Een kleinere afdruk onder het tentoonstellingsbordje. Ze stelde de kunstenaar voor. De woorden, zoals ze in het Engels gedrukt stonden:",
+   "transcript": [
+    "Chris-Armel Iradukunda (b. 1992) is a multifaceted artist born in Burundi, educated as a computer engineer in China. For 8 years, he documented daily walks with an art form that led to exile in Europe: digital photography. He wears the hats of a dramaturg, actor, performer, coder, hacker, and eyeballs alienhood and smarter-than-human beings. At the 61st Venice Biennale, the Bosnia and Herzegovina pavilion exhibits his guest works, presented in the name of the nation he fled, while absent due to being undocumented by Belgian laws."
+   ]
+  },
+  {
+   "project": 4,
+   "slug": "sheet-2",
+   "name": "Naamvel 2, regels 46 tot 95",
+   "artist": "Chris-Armel Iradukunda (daqhris)",
+   "year": 2026,
+   "room": "trait-d-union",
+   "x": 0.012,
+   "z": 0.68,
+   "yaw": 1.5707963267948966,
+   "y": 1.46,
+   "w": 0.65,
+   "h": 0.98,
+   "tile": 3,
+   "bare": true,
+   "alt": "Een van de drie vellen papier waarop bezoekers de foto's een naam gaven. Erop geschreven: Hungry 4 more. Petit salut (Saluki). H@rmed fish. The rich are eaten. Take space.",
+   "photo": "data/room/sheet-2.jpg?v=b50f29a7",
+   "kind": "sheet",
+   "names": [
+    {
+     "line": 51,
+     "name": "Hungry 4 more"
+    },
+    {
+     "line": 54,
+     "name": "Petit salut",
+     "clue": "Saluki"
+    },
+    {
+     "line": 72,
+     "name": "H@rmed fish"
+    },
+    {
+     "line": 81,
+     "name": "The rich are eaten"
+    },
+    {
+     "line": 91,
+     "name": "Take space"
+    }
+   ]
+  },
+  {
+   "project": 5,
+   "slug": "sheet-3",
+   "name": "Naamvel 3, regels 96 tot 127",
+   "artist": "Chris-Armel Iradukunda (daqhris)",
+   "year": 2026,
+   "room": "trait-d-union",
+   "x": 1.08,
+   "z": 0.012,
+   "yaw": 0,
+   "y": 1.46,
+   "w": 0.65,
+   "h": 0.98,
+   "tile": 4,
+   "bare": true,
+   "alt": "Een van de drie vellen papier waarop bezoekers de foto's een naam gaven. Erop geschreven: 100% U have choice. Wake up. Personal is political. Onderaan vraagt de kunstenaar om hulp: elk kunstwerk heeft een titel nodig.",
+   "photo": "data/room/sheet-3.jpg?v=71993509",
+   "kind": "sheet",
+   "names": [
+    {
+     "line": 100,
+     "name": "100% U have choice"
+    },
+    {
+     "line": 101,
+     "name": "Wake up"
+    },
+    {
+     "line": 124,
+     "name": "Personal is political"
+    }
+   ]
+  }
+ ],
+ "signs": [],
+ "photos": [
+  {
+   "photo": "photos/IMG_2026_09_12_17092953417.jpg",
+   "thumb": "data/prints/001.jpg?v=3e50bdae",
+   "alt": "Ingelijst bordje: je schoenen blijven hier tot je weggaat."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17130008719.jpg",
+   "thumb": "data/prints/002.jpg?v=5593aab2",
+   "alt": "Een gespoten kader dat druipt, naast een gedrukte pagina."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17133404220.jpg",
+   "thumb": "data/prints/003.jpg?v=c504f4c4",
+   "alt": "Zwarte vierkanten met een sjabloon, met het woord Respeto."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17143039821.jpg",
+   "thumb": "data/prints/004.jpg?v=f5b69b6b",
+   "alt": "De letters PLAPLA, van boven naar beneden op de muur geschreven."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17154976122.jpg",
+   "thumb": "data/prints/005.jpg?v=3f68a540",
+   "alt": "Handgeschreven rond een lichtschakelaar: ACAB, en een regel tegen racisme, onverdraagzaamheid en discriminatie."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17161652023.jpg",
+   "thumb": "data/prints/006.jpg?v=c2e6abd8",
+   "alt": "Een hart met Edie Hele, en pijlen: I have to go."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17164919924.jpg",
+   "thumb": "data/prints/007.jpg?v=b2e1a935",
+   "alt": "Een kroon in een hoek: Eléonore de Schaerbeek."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17171350725.jpg",
+   "thumb": "data/prints/008.jpg?v=10a76c9a",
+   "alt": "Gespoten woorden: Cree en tu error, geloof in je fout, met een hart."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17174022426.jpg",
+   "thumb": "data/prints/009.jpg?v=635382cd",
+   "alt": "Handgeschreven: From the river to the sea Palestine is and will be free."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17180903227.jpg",
+   "thumb": "data/prints/010.jpg?v=3e13aa9b",
+   "alt": "Omtrek van een open hand."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17183354228.jpg",
+   "thumb": "data/prints/011.jpg?v=b86a78da",
+   "alt": "Gespoten woorden boven een lege hoek: taking space.",
+   "name": "Take space",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17185945729.jpg",
+   "thumb": "data/prints/012.jpg?v=c18e23ab",
+   "alt": "Krijt: Free your mind from mental slavery, no one can free you but yourself."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17192360030.jpg",
+   "thumb": "data/prints/013.jpg?v=1f2e8e11",
+   "alt": "Krijt: Turn off TVs, turn on TVs-ET."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17194853831.jpg",
+   "thumb": "data/prints/014.jpg?v=52cdbed2",
+   "alt": "Krijt: Resilience, in een wolk.",
+   "name": "Wall speach",
+   "by": "visitor",
+   "how": "lot"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17201318432.jpg",
+   "thumb": "data/prints/015.jpg?v=4c7c92ef",
+   "alt": "Een stuiterende witte lijn boven de woorden everything will stay forever."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17204453133.jpg",
+   "thumb": "data/prints/016.jpg?v=982cdd18",
+   "alt": "Krijt: Why? Turn on a TV, gather around it with many people, mostly ignore the TV, enjoy."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17212878934.jpg",
+   "thumb": "data/prints/017.jpg?v=2dfe2097",
+   "alt": "Krijt: Open to like."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17220311135.jpg",
+   "thumb": "data/prints/018.jpg?v=80e6260b",
+   "alt": "Twee krijthanden, de ene wijst, de andere steekt de duim op."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17223081636.jpg",
+   "thumb": "data/prints/019.jpg?v=6ee5df32",
+   "alt": "Krijt: Siempre es hoy, het is altijd vandaag.",
+   "name": "This moment in time",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17225922537.jpg",
+   "thumb": "data/prints/020.jpg?v=a88fca5e",
+   "alt": "Een witte katachtige figuur onder een boog: Becoming in common."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17233127738.jpg",
+   "thumb": "data/prints/021.jpg?v=4f7f9092",
+   "alt": "Krijtlijnen die vanuit één punt wervelen.",
+   "name": "Centre of a small wind",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17240640439.jpg",
+   "thumb": "data/prints/022.jpg?v=f66c2f11",
+   "alt": "Krijt: Déchet nation y'en a…"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17245562240.jpg",
+   "thumb": "data/prints/023.jpg?v=36b8cb8d",
+   "alt": "Lagen witte spuitverf en krijt: U have a choice, en home."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17252074841.jpg",
+   "thumb": "data/prints/024.jpg?v=3e4ae4a7",
+   "alt": "Gebogen penseelstreken op een donkere muur."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17255062242.jpg",
+   "thumb": "data/prints/025.jpg?v=81c520e9",
+   "alt": "Een donkere muur met een kale gloeilamp en vlekken verf."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17262687543.jpg",
+   "thumb": "data/prints/026.jpg?v=58cd7dff",
+   "alt": "Een raster van glazen bouwstenen, beschilderd en bekrast."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17270586844.jpg",
+   "thumb": "data/prints/027.jpg?v=2a06f652",
+   "alt": "Een klein gezichtje getekend op een glazen bouwsteen.",
+   "name": "Tenant of the glass",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17273020945.jpg",
+   "thumb": "data/prints/028.jpg?v=f4fe2b18",
+   "alt": "Een wolk van gekrabbeld krijt.",
+   "name": "Words, withdrawn",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17275708046.jpg",
+   "thumb": "data/prints/029.jpg?v=79eae7b4",
+   "alt": "Krijt: L'intime est politique, la rivière de feu coule. Het intieme is politiek, de rivier van vuur stroomt.",
+   "name": "Personal is political",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17282041947.jpg",
+   "thumb": "data/prints/030.jpg?v=b23059ff",
+   "alt": "Een raam met gordijnen, wit gespoten.",
+   "name": "A view with no street",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17284603948.jpg",
+   "thumb": "data/prints/031.jpg?v=a6fcafb1",
+   "alt": "Handgeschreven: Rich spirit.",
+   "name": "Matière pauvre",
+   "by": "visitor",
+   "how": "clue",
+   "clue": "Rich spirit"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17290963749.jpg",
+   "thumb": "data/prints/032.jpg?v=7e4b720f",
+   "alt": "Een rokend hoofd, bloemen en de letters BFF.",
+   "name": "Hungry 4 more",
+   "by": "visitor",
+   "how": "lot"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17301878951.jpg",
+   "thumb": "data/prints/033.jpg?v=e8d7e69e",
+   "alt": "Geschreven op een muur: Where am I? Freedom is a place. En BXL."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17304468052.jpg",
+   "thumb": "data/prints/034.jpg?v=1db8ac82",
+   "alt": "Twee schoenafdrukken in krijt boven een deuropening, van onderaf gezien.",
+   "name": "Where to stand",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17311187853.jpg",
+   "thumb": "data/prints/035.jpg?v=206ed8c3",
+   "alt": "Een hoek van de witte zaal: Embrace your shadow."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17314123554.jpg",
+   "thumb": "data/prints/036.jpg?v=74de9212",
+   "alt": "Een bijna lege muur met twee piepkleine regels tekst, waarvan één begint met Something small."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17320362955.jpg",
+   "thumb": "data/prints/037.jpg?v=2dbd9cd5",
+   "alt": "Handgeschreven: We are not on sale!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17323470256.jpg",
+   "thumb": "data/prints/038.jpg?v=244ffa96",
+   "alt": "Handgeschreven: Saluki.",
+   "name": "Petit salut",
+   "by": "visitor",
+   "how": "clue",
+   "clue": "Saluki"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17330392157.jpg",
+   "thumb": "data/prints/039.jpg?v=0d9bbb0a",
+   "alt": "Gespoten woorden: eat the rich.",
+   "name": "The rich are eaten",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17332837458.jpg",
+   "thumb": "data/prints/040.jpg?v=20b84f6a",
+   "alt": "Gloeilampen boven een balk: Run Forest! Run!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17335110959.jpg",
+   "thumb": "data/prints/041.jpg?v=5ad17dff",
+   "alt": "Krijt: All cops are bastards."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17341475260.jpg",
+   "thumb": "data/prints/042.jpg?v=c94df06a",
+   "alt": "Krijt: Be patient and breath, rest is political, boven een gespoten tulp."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17350482462.jpg",
+   "thumb": "data/prints/043.jpg?v=c0a3ffee",
+   "alt": "Chinese tekens, zwart gespoten."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17354904763.jpg",
+   "thumb": "data/prints/044.jpg?v=ce61abd9",
+   "alt": "In de verf gekrast: Be gentle with yourself."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17361363364.jpg",
+   "thumb": "data/prints/045.jpg?v=93ce09a4",
+   "alt": "Letters langs een deurkozijn naar beneden: Open your door."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17363689665.jpg",
+   "thumb": "data/prints/046.jpg?v=cb3c7328",
+   "alt": "Een regenwolk in krijt boven een open oog.",
+   "name": "Weather report from inside",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17370054466.jpg",
+   "thumb": "data/prints/047.jpg?v=ce1916d4",
+   "alt": "Een deuropening vol tekeningen, één met de titel Rituals."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17373433467.jpg",
+   "thumb": "data/prints/048.jpg?v=20d634db",
+   "alt": "Druipende zwarte spuitverf: Do!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17381407968.jpg",
+   "thumb": "data/prints/049.jpg?v=5fbf19f3",
+   "alt": "Het teken voor een hart: kleiner-dan en drie."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17385845469.jpg",
+   "thumb": "data/prints/050.jpg?v=fb89a654",
+   "alt": "Een gespoten profiel met één rond oog."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17392522270.jpg",
+   "thumb": "data/prints/051.jpg?v=3df07395",
+   "alt": "Krijt, onderstreept: Пумпај, pomp het."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17402409872.jpg",
+   "thumb": "data/prints/052.jpg?v=26dac023",
+   "alt": "Benen in krijt, staand boven twee schoenafdrukken."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17405281873.jpg",
+   "thumb": "data/prints/053.jpg?v=74cd2dbd",
+   "alt": "Een horizontale strook papiertape op een zwarte muur.",
+   "name": "Space bar",
+   "by": "visitor",
+   "how": "clue",
+   "clue": "white line of paper tape, horizontal"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17414063074.jpg",
+   "thumb": "data/prints/054.jpg?v=925c09d2",
+   "alt": "Een zwerm kleine krijttekens.",
+   "name": "Birds learning to write",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17421725175.jpg",
+   "thumb": "data/prints/055.jpg?v=e87fc839",
+   "alt": "Een witte schijf op zwart, met getekende stralen eromheen.",
+   "name": "Noon, indoors",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17424394076.jpg",
+   "thumb": "data/prints/056.jpg?v=aee8f767",
+   "alt": "Een vraag in het Grieks: in welke taal spreek ik?",
+   "name": "All of them, borrowed",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17431531577.jpg",
+   "thumb": "data/prints/057.jpg?v=9cfc70a9",
+   "alt": "Dikke zwarte spuitverf: BXL, voor Brussel."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17440750078.jpg",
+   "thumb": "data/prints/058.jpg?v=41edc97e",
+   "alt": "Krijt: Rest is political.",
+   "name": "Politique du reste",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17445243479.jpg",
+   "thumb": "data/prints/059.jpg?v=aec1fb6a",
+   "alt": "Krijt: Be patient and breath."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17451603780.jpg",
+   "thumb": "data/prints/060.jpg?v=612356fb",
+   "alt": "Een hoek van de witte zaal: Inception, taking space."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17454553781.jpg",
+   "thumb": "data/prints/061.jpg?v=d1d6f6d2",
+   "alt": "Gespoten woord: Inception."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17461106582.jpg",
+   "thumb": "data/prints/062.jpg?v=e9edf295",
+   "alt": "Gespoten profiel van iemand met een groot oor en een grote neus."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17463796983.jpg",
+   "thumb": "data/prints/063.jpg?v=3f46b8a2",
+   "alt": "Handgeschreven: Racist Europe shame on you, viva Palestina."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17471398684.jpg",
+   "thumb": "data/prints/064.jpg?v=5c9cd7b6",
+   "alt": "Gespoten woorden: Cree en tu error, met een hart."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17480298085.jpg",
+   "thumb": "data/prints/065.jpg?v=c898a3be",
+   "alt": "Een gespoten schild in een hoek."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17483130386.jpg",
+   "thumb": "data/prints/066.jpg?v=2d6fdd8b",
+   "alt": "Een getekende vlag met het woord Zeitreise, tijdreis."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17485884887.jpg",
+   "thumb": "data/prints/067.jpg?v=f9c4128e",
+   "alt": "Een gespoten zon met krullen boven het woord (R)esisti."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17492163688.jpg",
+   "thumb": "data/prints/068.jpg?v=37304496",
+   "alt": "Een vage potloodtekening van speelse wezens."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17495049489.jpg",
+   "thumb": "data/prints/069.jpg?v=efefa36a",
+   "alt": "Handgeschreven: To be swag is to be free."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17502128590.jpg",
+   "thumb": "data/prints/070.jpg?v=c30472d0",
+   "alt": "Handgeschreven: As you prepare your breakfast, think of others. M. Darwish."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17514949091.jpg",
+   "thumb": "data/prints/071.jpg?v=0f122308",
+   "alt": "Een wazig hart van spuitnevel onder de voet van een glas."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17522753892.jpg",
+   "thumb": "data/prints/072.jpg?v=2e173767",
+   "alt": "Handgeschreven: Art make us free, thank you guys!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17525103993.jpg",
+   "thumb": "data/prints/073.jpg?v=13680b00",
+   "alt": "Handgeschreven: notre besoin de consolation est impossible à rassasier, onze behoefte aan troost is niet te stillen.",
+   "name": "Acceptance",
+   "by": "visitor",
+   "how": "clue",
+   "clue": "notre besoin de consolation est impossible…"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17532487894.jpg",
+   "thumb": "data/prints/074.jpg?v=34767e43",
+   "alt": "Gespoten woorden: You're beautiful."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17535312595.jpg",
+   "thumb": "data/prints/075.jpg?v=f44dd877",
+   "alt": "Tekening van één enkele vleugel.",
+   "name": "Half a flight",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17541876796.jpg",
+   "thumb": "data/prints/076.jpg?v=05e4a942",
+   "alt": "Een oog dat op een cocktailglas rust, met vallende druppels.",
+   "name": "Last round",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17544585797.jpg",
+   "thumb": "data/prints/077.jpg?v=7342e85f",
+   "alt": "Handgeschreven: Can aliade, met twee stokpoppetjes."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17551723598.jpg",
+   "thumb": "data/prints/078.jpg?v=f4ae42c1",
+   "alt": "Een hoek van de witte zaal met de zon, (R)esisti en bloemen."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_17554765299.jpg",
+   "thumb": "data/prints/079.jpg?v=4d6f93f2",
+   "alt": "Een schijf watermeloen: Palestine will be free."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_175610506100.jpg",
+   "thumb": "data/prints/080.jpg?v=f9a3b547",
+   "alt": "Handgeschreven naast een lichtschakelaar: ACAB, en een regel tegen racisme."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_175631812101.jpg",
+   "thumb": "data/prints/081.jpg?v=59708042",
+   "alt": "Gespoten woord: One."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_175656136102.jpg",
+   "thumb": "data/prints/082.jpg?v=c4b8a207",
+   "alt": "Handgeschreven: My mercy prevails over my wrath. Master key society."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_175936979103.jpg",
+   "thumb": "data/prints/083.jpg?v=af46b8b2",
+   "alt": "De zwarte zaal in haar geheel, met raam, benen en woorden."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180012203104.jpg",
+   "thumb": "data/prints/084.jpg?v=e1885ca6",
+   "alt": "Krijt: Positivity is the way we go!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180039833105.jpg",
+   "thumb": "data/prints/085.jpg?v=b5dc2a3f",
+   "alt": "Gespoten woorden: everything is political, met een hart."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180118228106.jpg",
+   "thumb": "data/prints/086.jpg?v=559b8dfb",
+   "alt": "Krijt: een grap in het Frans, chatte, j'ai pété!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180144530107.jpg",
+   "thumb": "data/prints/087.jpg?v=96cdc82e",
+   "alt": "Krijt: The power of manifestation."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180210567108.jpg",
+   "thumb": "data/prints/088.jpg?v=21b00284",
+   "alt": "Krijt: Eat, tax the rich!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180233651109.jpg",
+   "thumb": "data/prints/089.jpg?v=4768069a",
+   "alt": "Krijt onder het plafond: Merci, courage."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180303185110.jpg",
+   "thumb": "data/prints/090.jpg?v=bc0013ec",
+   "alt": "Krijt: Bigleux was standing here and he was seeing not a thing."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180334637111.jpg",
+   "thumb": "data/prints/091.jpg?v=03cc185b",
+   "alt": "Een volle muur met krijttekeningen en woorden.",
+   "name": "Wake up",
+   "by": "visitor",
+   "how": "lot"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180410500112.jpg",
+   "thumb": "data/prints/092.jpg?v=a6438382",
+   "alt": "Overlappende tekeningen met het woord everything."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180432155113.jpg",
+   "thumb": "data/prints/093.jpg?v=b8eeb2bc",
+   "alt": "Krijt, onderstreept: I see u."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180519651114.jpg",
+   "thumb": "data/prints/094.jpg?v=c93cc0a1",
+   "alt": "Het woord Ocean over een gespoten blik."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180550397115.jpg",
+   "thumb": "data/prints/095.jpg?v=9338f0ba",
+   "alt": "Gespoten woorden: Things are hard to see unless you look well."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180616523116.jpg",
+   "thumb": "data/prints/096.jpg?v=36f6215c",
+   "alt": "Het woord Help in een dikke witte omlijning."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180639643117.jpg",
+   "thumb": "data/prints/097.jpg?v=b8885986",
+   "alt": "Krijt: Todo pasa por algo, alles gebeurt met een reden."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180712208118.jpg",
+   "thumb": "data/prints/098.jpg?v=0cbe924b",
+   "alt": "Een krijtovaal vol kleine bochten en een woord."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180745278119.jpg",
+   "thumb": "data/prints/099.jpg?v=5cc833e5",
+   "alt": "Krijt onder glazen bouwstenen: U have a choice.",
+   "name": "100% U have choice",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180808517120.jpg",
+   "thumb": "data/prints/100.jpg?v=b90b4c80",
+   "alt": "Een krijtvis met een arm.",
+   "name": "H@rmed fish",
+   "by": "visitor",
+   "how": "words"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180831241121.jpg",
+   "thumb": "data/prints/101.jpg?v=67c94ea1",
+   "alt": "Het woord moving onder een raam van glazen bouwstenen."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180851783122.jpg",
+   "thumb": "data/prints/102.jpg?v=f1ca6c9a",
+   "alt": "Krijt: Hay luz en todas las esquinas, er is licht in elke hoek."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180929239123.jpg",
+   "thumb": "data/prints/103.jpg?v=875bccbc",
+   "alt": "Een krijtpaneel: Call us your friends."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_180952265124.jpg",
+   "thumb": "data/prints/104.jpg?v=f04b0b61",
+   "alt": "Krijtfiguur met een snor, een traan en een wijde rok."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181013236125.jpg",
+   "thumb": "data/prints/105.jpg?v=cfdd9dd6",
+   "alt": "Krijt: ACAB, naast een klein figuurtje en een hart."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181040982126.jpg",
+   "thumb": "data/prints/106.jpg?v=29ae1165",
+   "alt": "Een gespoten hond die Waf zegt, met Help op zijn buik."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181104303127.jpg",
+   "thumb": "data/prints/107.jpg?v=cb695c34",
+   "alt": "Een gespoten gezicht van losse witte lijnen."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181125235128.jpg",
+   "thumb": "data/prints/108.jpg?v=c20b4427",
+   "alt": "Krijt: Love is everywhere if you look for it."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181148898129.jpg",
+   "thumb": "data/prints/109.jpg?v=1c9d34b5",
+   "alt": "Een rij krijtstrepen, als een skyline.",
+   "name": "City drawn from memory",
+   "by": "claude"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181219234130.jpg",
+   "thumb": "data/prints/110.jpg?v=1d8d1ca1",
+   "alt": "Krijt: Open eyes, open mind, open heart. ¿Te sientes libre? (Voel je je vrij?)"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181242231131.jpg",
+   "thumb": "data/prints/111.jpg?v=42aaea2f",
+   "alt": "Een vierkant vol gewreven krijt."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181323626132.jpg",
+   "thumb": "data/prints/112.jpg?v=d43537f5",
+   "alt": "Krijt: Watch the stars around you."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181347663133.jpg",
+   "thumb": "data/prints/113.jpg?v=8b157fe6",
+   "alt": "Een gespoten tulp met de woorden ACAB 4 ever."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181422684134.jpg",
+   "thumb": "data/prints/114.jpg?v=f5c3d43a",
+   "alt": "Gespoten woorden: Freedom for all!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181444804135.jpg",
+   "thumb": "data/prints/115.jpg?v=bc548b5d",
+   "alt": "Een groot krijtgezicht, over twee deuren getekend."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181511603136.jpg",
+   "thumb": "data/prints/116.jpg?v=c84f506f",
+   "alt": "Krijt: Ci vuole coraggio! Er is moed voor nodig!"
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181533512137.jpg",
+   "thumb": "data/prints/117.jpg?v=9dffa835",
+   "alt": "Een gespoten oog met lijnen."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181557231138.jpg",
+   "thumb": "data/prints/118.jpg?v=062b4ed7",
+   "alt": "Krijt: Open your heart and you will find love."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181622678139.jpg",
+   "thumb": "data/prints/119.jpg?v=8f38ab4c",
+   "alt": "Krijt en spuitverf door elkaar: Merci, Cree."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181647958140.jpg",
+   "thumb": "data/prints/120.jpg?v=ad3e15d2",
+   "alt": "Krijt: A.W.A.D."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181728739141.jpg",
+   "thumb": "data/prints/121.jpg?v=59e7d554",
+   "alt": "Een geschilderde glimlach op oude planken."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181753372142.jpg",
+   "thumb": "data/prints/122.jpg?v=ff7a4645",
+   "alt": "Witte lijnen over gespoten letters getekend."
+  },
+  {
+   "photo": "photos/IMG_2026_09_12_181904129143.jpg",
+   "thumb": "data/prints/123.jpg?v=4697213a",
+   "alt": "Handgeschreven: on est de moins en moins habillé, échos du passé (we zijn steeds minder gekleed, echo's van het verleden)."
+  }
+ ],
+ "slideshow": {
+  "src": "slideshow/marks-loop.mp4?v=c3308825",
+  "seconds": 5,
+  "crop": [
+   0.21875,
+   0.78125
+  ],
+  "name": "Diavoorstelling van 123 sporen"
+ },
+ "interior": {
+  "width": 4.2,
+  "depth": 4.8,
+  "height": 3.4,
+  "stoneFrom": 3.1,
+  "lowCeiling": 3.1,
+  "doorway": {
+   "from": 1.47,
+   "to": 3.03,
+   "height": 2.95,
+   "image": "doorway"
+  },
+  "window": {
+   "from": 1.55,
+   "to": 4.1,
+   "shelf": 0.85
+  },
+  "screen": {
+   "x": 2.85,
+   "y": 1.66,
+   "w": 2.4,
+   "h": 1.5
+  },
+  "ceilingProjection": {
+   "x": 3,
+   "z": 1.5,
+   "w": 1.25,
+   "h": 0.7,
+   "turn": -25,
+   "image": "ceiling"
+  },
+  "platform": {
+   "from": 2.66,
+   "to": 4.2,
+   "depth": 2.25
+  },
+  "pictures": {
+   "biography": "data/room/biography.jpg?v=987efa3a",
+   "cabinet": "data/room/cabinet.jpg?v=5e825dea",
+   "ceiling": "data/room/ceiling.jpg?v=7c17cdc1",
+   "doorway": "data/room/doorway.jpg?v=26d86162",
+   "label": "data/room/label.jpg?v=2429ec4d",
+   "sheet-1": "data/room/sheet-1.jpg?v=15543ba0",
+   "sheet-2": "data/room/sheet-2.jpg?v=b50f29a7",
+   "sheet-3": "data/room/sheet-3.jpg?v=71993509"
+  },
+  "objects": [
+   {
+    "kind": "cabinet",
+    "x": 0.66,
+    "z": 4.56,
+    "turn": 180
+   },
+   {
+    "kind": "redChair",
+    "x": 0.36,
+    "z": 3.25,
+    "turn": 90
+   },
+   {
+    "kind": "stool",
+    "x": 0.42,
+    "z": 1.55,
+    "turn": 0
+   },
+   {
+    "kind": "redChair",
+    "x": 0.42,
+    "z": 0.42,
+    "turn": 45
+   },
+   {
+    "kind": "projectorStand",
+    "x": 2.62,
+    "z": 1.5,
+    "turn": 4
+   },
+   {
+    "kind": "desk",
+    "x": 3.4,
+    "z": 1.62,
+    "turn": -32
+   },
+   {
+    "kind": "officeChair",
+    "x": 3.66,
+    "z": 1,
+    "turn": -50
+   },
+   {
+    "kind": "lamp",
+    "x": 4,
+    "z": 0.42,
+    "turn": 0
+   }
+  ]
+ },
+ "lang": "nl"
+}

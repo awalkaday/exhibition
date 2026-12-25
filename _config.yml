@@ -32,6 +32,8 @@ defaults:
         alt: "The virtual room Trait d'Union in the evening. Title: Born of many marks, Named by few minds."
   - scope: { path: "README.md" }
     values:
+      lang: en
+      ref: home
       title: "Simulation #1 and #2, photo art shows in Brussels and online"
       description: "Participatory photo exhibitions by Chris-Armel Iradukunda (daqhris) at Hectolitre, Brussels. Walk into the virtual room and name marks left by strangers."
       canonical_url: https://exhibition.awalkaday.art/

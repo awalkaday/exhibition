@@ -3,7 +3,9 @@
 // Puts a show in a room. Reads exhibitions/<show>.json and rooms/<room>.json and
 // writes what the app loads: public/data/gallery.json, the texture atlas of what
 // hangs on the walls, the room's own pictures, and one small picture per
-// photograph for the list version.
+// photograph for the list version. Then the same show in French and Dutch,
+// gallery.fr.json and gallery.nl.json, from exhibitions/<show>.fr.json and .nl.json:
+// only their words differ.
 //
 //   npm run build:gallery                        (exhibitions/simulation-2.json)
 //   npm run build:gallery -- exhibitions/x.json
@@ -112,7 +114,7 @@ if (laptop?.sound) {
 const T = 0.15   // half a wall's thickness (WALL_T / 2 in constants.ts)
 const paint = hex(room.plaster)
 const { id, title, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, platform, objects } = room
-await writeFile(join(DATA, 'gallery.json'), `${JSON.stringify({
+const built = {
   generatedAt: new Date(0).toISOString(),   // fixed, so rebuilding the same show changes nothing in git
   title: show.title, subtitle: show.subtitle, artist: show.artist, untitled: show.untitled, suggest: show.suggest, documentation: show.documentation,
   counts: { paintings: paintings.length, artists: 1, soloRooms: 0, years: [show.year, 2026] },
@@ -130,5 +132,46 @@ await writeFile(join(DATA, 'gallery.json'), `${JSON.stringify({
   ],
   paintings, signs: [], photos, slideshow: { ...slideshow, src: await versioned(slideshow.src) },
   interior: { width: W, depth: D, height: H, stoneFrom, lowCeiling, doorway, window: win, screen, ceilingProjection, platform, pictures, objects },
-}, null, 1)}\n`)
+}
+const save = (file, g) => writeFile(join(DATA, file), `${JSON.stringify(g, null, 1)}\n`)
+await save('gallery.json', built)
 console.log(`${title}: ${paintings.length} things to walk up to, ${photos.length} photographs, ${photos.filter((p) => p.name).length} named`)
+
+// ---- the same show in other languages ----
+// Each file holds only words; whatever it leaves out stays in English. Visitors' names
+// and notes, and the transcriptions of the papers on the wall, stay as written.
+const showFile = resolve(ROOT, process.argv[2] ?? 'exhibitions/simulation-2.json')
+for (const lang of ['fr', 'nl']) {
+  const words = await readJson(showFile.replace(/\.json$/, `.${lang}.json`)).catch(() => null)
+  if (!words) continue
+  const g = structuredClone(built)
+  g.lang = lang
+  for (const k of ['subtitle', 'untitled']) if (words[k]) g[k] = words[k]
+  // `key` keeps the English heading, so that the pages can still find a block by it.
+  g.about = built.about.map((b, i) => {
+    const w = words.about?.[i] ?? {}
+    return { ...b, ...w, key: b.heading, link: b.link && { ...b.link, ...w.link } }
+  })
+  if (g.laptop && words.laptop) Object.assign(g.laptop, words.laptop)
+  if (g.ceiling && words.ceiling) Object.assign(g.ceiling, words.ceiling)
+  if (words.slideshow?.name) g.slideshow.name = words.slideshow.name
+  g.documentation = built.documentation?.map((d, i) => {
+    const w = words.documentation?.[i] ?? {}
+    return { ...d, heading: w.heading ?? d.heading, note: w.note ?? d.note,
+      photos: d.photos.map((p, j) => ({ ...p, caption: w.captions?.[j] ?? p.caption })) }
+  })
+  for (const p of g.paintings) {
+    if (p.slideshow) { if (words.slideshow?.name) p.name = words.slideshow.name; continue }
+    const w = words.hangings?.[p.slug]
+    if (w) { if (w.name) p.name = w.name; if (w.text) p.alt = w.text; if (w.what) p.what = w.what }
+  }
+  const missing = []
+  for (const p of g.photos) {
+    const file = p.photo.replace('photos/', '')
+    if (words.descriptions?.[file]) p.alt = words.descriptions[file]
+    else missing.push(file)
+  }
+  if (missing.length) console.warn(`build-gallery: ${lang}: ${missing.length} descriptions still in English (${missing.slice(0, 3).join(', ')}…)`)
+  await save(`gallery.${lang}.json`, g)
+  console.log(`gallery.${lang}.json written`)
+}
