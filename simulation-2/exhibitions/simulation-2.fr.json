@@ -1,6 +1,6 @@
 {
  "_note": "French texts for the room. Only what is here changes; everything else stays as in simulation-2.json. Visitors' names, notes and the transcriptions of the papers on the wall stay as written. Rebuild with: npm run build:gallery",
- "subtitle": "Né de nombreuses marques, nommé par peu d'esprits",
+ "subtitle": "Né de mille traces, nommé par peu d'esprits",
  "untitled": "Marque sans titre",
  "slideshow": {
   "name": "Diaporama de 123 marques"

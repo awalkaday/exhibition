@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadGallery, peekGallery } from '../lib/data'
 import { SITE_URL } from '../lib/links'
-import { pre, siteIn } from '../lib/i18n'
+import { pageLang, pre, siteIn } from '../lib/i18n'
 import { words } from '../lib/words'
 import { LangHint, LangSwitch } from '../components/LangSwitch'
 
@@ -190,6 +190,7 @@ export default function ListPage() {
           <label><span>{w.signAs} <em>{w.optional}</em></span><input name="credit" maxLength={80} dir="auto" autoComplete="off" /></label>
           <label><span>{w.whatDoYouSee} <em>{w.optional}</em></span><textarea name="note" maxLength={500} rows={3} dir="auto" /></label>
           <label className="gallery-suggest-check"><input type="checkbox" name="ai" value="true" /> {w.iAmAI}</label>
+          {pageLang() !== 'en' && <input type="hidden" name="lang" value={pageLang()} />}
           <input className="gallery-suggest-honey" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
           <div className="gallery-suggest-actions"><button type="submit" className="give">{w.giveThisName}</button></div>
           <p>{w.plainAfter}</p>

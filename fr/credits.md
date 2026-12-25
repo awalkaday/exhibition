@@ -7,7 +7,7 @@ description: "Qui a fait Simulation #2 : Chris-Armel Iradukunda (daqhris), les v
 ---
 # Crédits
 
-## Simulation #2 : Né de nombreuses marques, nommé par peu d'esprits
+## Simulation #2 : Né de mille traces, nommé par peu d'esprits
 
 | | |
 |---|---|

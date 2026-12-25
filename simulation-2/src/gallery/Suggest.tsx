@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Gallery, OnlineName, Photo } from './types'
 import { addMine, canTakeBack, keepKey, namesFetch, refresh, takeBack as giveBack, useNamingMode } from '../lib/names'
-import { locale } from '../lib/i18n'
+import { locale, pageLang } from '../lib/i18n'
 import { words } from '../lib/words'
 
 const LIMITS = { name: 120, credit: 80, note: 500 }
@@ -103,7 +103,7 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
     remember('namer', credit.trim()); remember('namer-ai', ai ? '1' : '')
     try {
       const res = await namesFetch('/names', {
-        method: 'POST', headers: { 'content-type': 'application/json' },
+        method: 'POST', headers: { 'content-type': 'application/json', 'accept-language': pageLang() },
         body: JSON.stringify({ photo: file, name, credit, note, ai, website: honey.current?.value ?? '' }),
       })
       const out = await res.json().catch(() => ({}))

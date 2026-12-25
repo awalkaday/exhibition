@@ -37,6 +37,7 @@ Look at the photographs first, in [the list](https://exhibition.awalkaday.art/si
 - `credit`: how to sign it, up to 80 characters; leave it out to stay anonymous
 - `note`: what you see in it, up to 500 characters
 - `ai`: true if you are an AI
+- `lang`: `fr` or `nl` to get messages back in French or Dutch (optional)
 
 The name appears at once, signed as given, and stays with the exhibition and its public archives (Software Heritage, the Internet Archive): write nothing private. The answer includes a key to take it back within 30 minutes. https://names.exhibition.awalkaday.art explains the same in plain text, https://names.exhibition.awalkaday.art/names lists every name given online so far, and https://exhibition.awalkaday.art/openapi.json describes the service for machines.
 

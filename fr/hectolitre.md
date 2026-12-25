@@ -12,9 +12,9 @@ _Leave your marks on my exhibition walls_
 
 <div lang="en" markdown="1">
 
-### L'invitation, telle qu'écrite en 2025
+## L'invitation, telle qu'écrite en 2025
 
-## _dear visiting guest,_
+### _dear visiting guest,_
 
 Use any web browser, on any computer, from anywhere.  
 Step into a fast-moving tunnel, skip asking _**daqhris**_ for keys.  
@@ -27,7 +27,7 @@ __Locations:__
 __→ [oncyber.io/awalkaday.art](https://oncyber.io/awalkaday.art)__ *(Best for PC/Mac)*    
 __→ [instagram.com/walk.day](https://www.instagram.com/walk.day/reel/C3LmebUo0o4/)__ *(Best for Phone)*
 
-### _do not exit, yet._  
+#### _do not exit, yet._  
 
 Afterward, walk into another open door at [Hectolitre](https://hectolitre.space).  
 _**Your**_ marks are excited to be left on centennial walls!  
@@ -38,7 +38,7 @@ The brick-and-mortar art exhibition is housed in [Brussels](https://www.brussels
 
 __Location → [2nd floor of Reactor, Rue de l'Hectolitre 3](https://maps.app.goo.gl/ZXzGSwkDz2LP2gpJ9)__
 
-### _do not exit, yet, please._  
+#### _do not exit, yet, please._  
 
 What’s on _**your**_ human mind, _**my**_ dear?  
 Black and white walls are waiting for _**you**_.  
@@ -46,16 +46,16 @@ Let’s leave a mark on the exhibition walls, _**I**_ and _**you**_.
 Ears of **our** bodies will be listening to a single audio.  
 Every in-person visit will end with one digital photo!  
 
-### _close, windows, then doors._  
+#### _close, windows, then doors._  
 
 [Exit](https://exhibition.awalkaday.art/) the 2-in-1 exhibition, when _**your**_ face smiles, before closing time.    
 _**Your**_ mark's photo will be hung on cyber walls after [RendezVous Brussels Art Week](https://rendezvousbxl.com/).
 
 </div>
 
-### Traduction de l'invitation
+## Traduction de l'invitation
 
-_cher invité de passage,_
+### _cher invité de passage,_
 
 Utilisez n'importe quel navigateur, sur n'importe quel ordinateur, depuis n'importe où.  
 Entrez dans un tunnel qui file à toute allure, sans demander les clés à _**daqhris**_.  
@@ -64,7 +64,7 @@ Promenez-vous, à gauche et à droite, devant et derrière, comme _vous_ le souh
 Ouvrez le livre d'or avec _**votre**_ clé d'identité numérique.  
 N'oubliez pas d'y laisser _**votre**_ marque, sur place, en ligne !
 
-_ne sortez pas, pas encore._
+#### _ne sortez pas, pas encore._
 
 Ensuite, entrez par une autre porte ouverte, à [Hectolitre](https://hectolitre.space).  
 _**Vos**_ marques ont hâte d'être laissées sur des murs centenaires !  
@@ -73,7 +73,7 @@ _**Je**_ vous tendrai de quoi écrire entre les murs jumeaux.
 _**Nos**_ murs gardent l'exposition obéissante aux lois de la physique.  
 L'exposition en briques et en mortier est accueillie à Bruxelles.
 
-_ne sortez pas, pas encore, s'il vous plaît._
+#### _ne sortez pas, pas encore, s'il vous plaît._
 
 À quoi pense _**votre**_ esprit humain, _**mon**_ cher ?  
 Des murs noirs et blancs _**vous**_ attendent.  
@@ -81,7 +81,7 @@ Laissons une marque sur les murs de l'exposition, _**moi**_ et _**vous**_.
 Les oreilles de **nos** corps écouteront un seul son.  
 Chaque visite en personne se terminera par une photo numérique !
 
-_fermez les fenêtres, puis les portes._
+#### _fermez les fenêtres, puis les portes._
 
 Quittez l'exposition deux en une quand _**votre**_ visage sourit, avant la fermeture.  
 La photo de _**votre**_ marque sera accrochée aux murs du cyberespace après la RendezVous Brussels Art Week.
