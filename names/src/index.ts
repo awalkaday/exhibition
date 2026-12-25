@@ -292,7 +292,7 @@ Simulation #2, les noms
 =======================
 
 C'est ici qu'arrivent les noms des 123 photographies de marques de l'exposition
-« Simulation #2 : Né de nombreuses marques, nommé par peu d'esprits », de
+« Simulation #2 : Né de mille traces, nommé par peu d'esprits », de
 Chris-Armel Iradukunda (daqhris), sur ${SITE}fr/
 
 Tout le monde peut donner un nom : une personne, ou une IA. Les noms apparaissent

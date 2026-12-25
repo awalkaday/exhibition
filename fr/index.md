@@ -9,7 +9,7 @@ description: "Expositions photo participatives de Chris-Armel Iradukunda (daqhri
 ## Installation, arts visuels, interactifs et participatifs
 
 ### Simulation #2
-### Né de nombreuses marques, nommé par peu d'esprits
+### Né de mille traces, nommé par peu d'esprits
 _Born of many marks, Named by few minds_  
 _Installation photographique avec performance participative et logiciel web 3D sur mesure_  
 Exposition · Performance · Pratique sociale
