@@ -10,7 +10,7 @@
 | Names, 2026 and after | Visitors of Simulation #2, in the room and online, and Claude |
 | Soundscape | [caméléon.be #2](https://youtu.be/T24Tpv02TxY?feature=shared) by [interMarrakech (@abdelaaziz13030)](https://www.youtube.com/@abdelaaziz13030), who plays and recorded it, with his support |
 | Lyrical inspiration | [On Ecrit Sur Les Murs](https://www.youtube.com/watch?v=ir31nLRLXLI) by [Kids United](https://en.wikipedia.org/wiki/Kids_United) |
-| Venue, and partner for the online opening | [Hectolitre](https://hectolitre.space), artist-run space in the Marolles, Brussels, where the artist is in residence; shown there during RendezVous Brussels Art Week |
+| Venue, and partner for the online opening | [Hectolitre](https://hectolitre.space), artist-run space in the Marolles, Brussels, where the artist is in residence; shown there during RendezVous Brussels Art Week, in Trait d'Union, its [open community space since 2019](https://old.hectolitre.space/memoire.html) |
 
 ## A work by a human and an AI
 

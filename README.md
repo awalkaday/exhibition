@@ -3,18 +3,19 @@
 
 ### Simulation #2
 ### Born of many marks, Named by few minds
-_Photographic installation with participatory performance and custom 3D web application software_
+_Photographic installation with participatory performance and custom 3D web application software_  
+Exhibition · Performance · Social practice
 
 __[Enter the virtual room →](https://exhibition.awalkaday.art/simulation-2/)__  
 _Online from 24 December 2026. Free, at any hour, without an account or a wallet._
 
-In September 2025, visitors of Simulation #1 left chalk and spray marks on the walls of a white room and a black room of a studio on the second floor of the Reactor, at Hectolitre in Brussels. Trait d'Union, the former shop on the street, was closed then. On a single evening after the closing, Chris-Armel Iradukunda (daqhris) photographed them. The marks were made by strangers and kept anonymous for a year.
+In September 2025, visitors of Simulation #1 left chalk and spray marks on the walls of a white room and a black room of a studio on the second floor of the Reactor, at Hectolitre in Brussels. Trait d'Union, the former shop on the street, was not in use then. On a single evening after the closing, Chris-Armel Iradukunda (daqhris) photographed them. The marks were made by strangers and kept anonymous for a year.
 
-In September 2026, 123 of these photographs were shown for the first time, in the window of the re-opened "Trait d'Union" room. Eyes moved side-to-side from wall slideshow to wall papers, where whoever walked in could give a photograph its name. 
+In September 2026, 123 of these photographs were shown for the first time, on a screen in the window of "Trait d'Union", opened again for the show after some years. Its shutters stayed down: visitors came in through the Reactor and looked at the window from inside. Eyes moved side-to-side from wall slideshow to wall papers, where whoever walked in could give a photograph its name.
 
 Now the room stands a second time, on walls that only exist in a browser. It was rebuilt from photographs of the real one, and the naming goes on.
 
-"Trait d'union" is French for a hyphen, the small line that joins two words. Here it joins marks left in 2025, names given in 2026, and whoever comes next.
+"Trait d'union" is French for a hyphen, the small line that joins two words. Hectolitre gave the name to this former shop in 2019, for the line between the artists in the building and the neighbours of the Marolles. This time it also joins marks left in 2025, names given in 2026, and whoever comes next.
 
 #### Time is the material
 
@@ -44,6 +45,14 @@ _Any work of art needs a title… Toute œuvre d'art a besoin d'un nom…_
 - [Rights and licences](https://exhibition.awalkaday.art/rights), also for AI
 - [What changed, and when](https://exhibition.awalkaday.art/changes), and how the work is kept for the future
 
+#### Trait d'Union since 2019
+
+Before it held these marks, Trait d'Union held people. In January 2019, Hectolitre opened this former shop of 20 m² to the Marolles as [an open community space](https://old.hectolitre.space/post-2.html), free of charge: for a workshop, a screening, a neighbourhood meeting, tea and talk, a small show or a shared meal, where stories are collected and memories made.
+
+Artists came to live with its window for days or months. [Sabine Sil](https://old.hectolitre.space/echange_190504.html) received a friend a day; [Chéry Véranda](https://old.hectolitre.space/echange_190924-1217.html) gathered talk, then [sighs](https://old.hectolitre.space/echange_200107.html); [Collectif ATTA](https://old.hectolitre.space/echange_191219-2.html) turned street interviews into photographs of the neighbours; [Maya Dalinsky](https://old.hectolitre.space/echange_200604.html) walked the room through a screen. Writing workshops, students of RITCS with the day centre Le Huitième Jour in the [Transversal Atelier](https://old.hectolitre.space/echange_200113.html), [toritos](https://old.hectolitre.space/echange_201013.html) for the Day of the Dead, [screenings](https://old.hectolitre.space/echange_210703.html), [anonymous letters](https://old.hectolitre.space/echange_220411.html), [paintings](https://old.hectolitre.space/echange_231207.html) and [poems](https://old.hectolitre.space/echange_241022.html) followed, up to [an open studio by students](https://old.hectolitre.space/echange_250403.html) on 3 April 2025.
+
+Its shutters have been down for some years, the large pane behind them waiting to be replaced. Simulation #2 opened it again in September 2026, from the inside, for the first time in a while. Online, its door stands open to anyone, at any hour. More in [Hectolitre's archive](https://old.hectolitre.space/memoire.html).
+
 #### On brick-and-mortar walls
 
 Trait d'Union, Rue de l'Hectolitre 3, 1000 Brussels.  
@@ -51,7 +60,7 @@ Trait d'Union, Rue de l'Hectolitre 3, 1000 Brussels.
 
 <a href="https://hectolitre.space"><img src="https://exhibition.awalkaday.art/assets/hectolitre/logo-blue.svg" alt="Hectolitre" width="140" height="140"></a>
 
-[Hectolitre](https://hectolitre.space) is an artist-run space in the Marolles. Its Trait d'Union is a former shop of 20 m² with a window on the street, the hyphen between the artists in the building and the people who walk past. Chris-Armel Iradukunda has been an artist in residence there since August 2025. On the way into the virtual room, the walker of [awalkaday.art](https://awalkaday.art) comes to Hectolitre's door, and a hyphen joins the two.
+[Hectolitre](https://hectolitre.space) is an artist-run space in the Marolles. Its Trait d'Union is a former shop of 20 m² with a window on the street, opened in 2019 as an open community space: the hyphen between the artists in the building and the people of the neighbourhood. Chris-Armel Iradukunda has been an artist in residence there since August 2025. On the way into the virtual room, the walker of [awalkaday.art](https://awalkaday.art) comes to Hectolitre's door, and a hyphen joins the two.
 
 #### Listed elsewhere
 

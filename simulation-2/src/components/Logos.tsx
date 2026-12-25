@@ -47,7 +47,7 @@ export function Hosts() {
     </p>
     <p className="venue">
       <a href={HECTOLITRE_URL} target="_blank" rel="noreferrer noopener"><Hectolitre /></a>
-      <span>The real Trait d’Union is a former shop at <a href={HECTOLITRE_URL} target="_blank" rel="noreferrer noopener">Hectolitre</a>, an artist-run space in the Marolles, Brussels, where Chris-Armel Iradukunda is an artist in residence.</span>
+      <span>The real Trait d’Union is a former shop at <a href={HECTOLITRE_URL} target="_blank" rel="noreferrer noopener">Hectolitre</a>, an artist-run space in the Marolles, Brussels, where Chris-Armel Iradukunda is an artist in residence. Since 2019 it has been a meeting place between the artists and the neighbourhood.</span>
     </p>
     </>
   )
