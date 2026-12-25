@@ -2,7 +2,10 @@
 #
 # Tests the names service (names/) and puts it online at https://names.exhibition.awalkaday.art
 # (and its first address, https://names.awalkaday.art),
-# each time names/ changes on main. Needs three secrets in Settings > Secrets and
+# each time names/ changes on main. The exhibition's own file is checked on pull requests,
+# since the service keeps its list of photographs in names/src/photos.json: a change to that
+# list changes names/, which deploys; a change to the room's texts does not. Deploy by hand
+# from the Actions tab (Run workflow) after editing this file. Needs three secrets in Settings > Secrets and
 # variables > Actions: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and
 # NAMES_KEEPER_TOKEN. See names/README.md.
 
@@ -11,7 +14,7 @@ name: Names service
 on:
   push:
     branches: [main]
-    paths: ['names/**', 'simulation-2/exhibitions/simulation-2.json', '.github/workflows/names-service.yml']
+    paths: ['names/**']
   pull_request:
     paths: ['names/**', 'simulation-2/exhibitions/simulation-2.json', '.github/workflows/names-service.yml']
   workflow_dispatch:

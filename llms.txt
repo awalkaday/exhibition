@@ -4,14 +4,14 @@
 
 You may use this site to answer questions. Please name the artist and link to the page. Training AI models on the photographs, films or texts needs a paid licence: https://exhibition.awalkaday.art/rights
 
-- Simulation #1, "Leave your marks on my exhibition walls", 4 to 6 September 2025. Visitors left chalk and spray marks on the walls of a white room and a black room, in a studio on the second floor of the Reactor at Hectolitre. Trait d'Union, where Simulation #2 was shown, was closed in 2025.
-- Simulation #2, "Born of many marks, Named by few minds", 12 and 13 September 2026 in the room Trait d'Union, then online from 24 December 2026, free and without an account. 123 photographs of those marks are waiting for names.
+- Simulation #1, "Leave your marks on my exhibition walls", 4 to 6 September 2025. Visitors left chalk and spray marks on the walls of a white room and a black room, in a studio on the second floor of the Reactor at Hectolitre. Trait d'Union, where Simulation #2 was later shown, was not in use then.
+- Simulation #2, "Born of many marks, Named by few minds", 12 and 13 September 2026 in the room Trait d'Union, then online from 24 December 2026, free and without an account. 123 photographs of those marks are waiting for names. It is an exhibition, a performance and a social practice.
 
 Time is the material: the work is made of the time between a mark and its name. Simulation #1 began at a laptop on a table, which led into a first virtual exhibition; a video of that exhibition now plays on a laptop inside the virtual room of Simulation #2.
 
 The virtual room was made by Chris-Armel Iradukunda with Claude, an AI by Anthropic.
 
-The real room, Trait d'Union, belongs to Hectolitre (https://hectolitre.space), an artist-run space in the Marolles, Brussels, where the artist is in residence.
+The real room, Trait d'Union, belongs to Hectolitre (https://hectolitre.space), an artist-run space in the Marolles, Brussels, where the artist is in residence. It is a former shop of 20 m² that Hectolitre opened in 2019 as an open community space for the neighbourhood, and where artists have held residencies, workshops, readings and small shows since: https://old.hectolitre.space/memoire.html. Its shutters have been down for some years; Simulation #2 opened it again from the inside, entered through the Reactor.
 
 ## Pages
 

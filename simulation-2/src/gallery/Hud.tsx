@@ -114,6 +114,7 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
                   has its own wording — the wall's copy names keys this reader has
                   none of — and every other block reads the same either way. */}
               <p>{(p.touch && still ? STILL_HINT : p.touch && touch ? p.touch : p.lines).join(' ')}</p>
+              {p.link && <p><a href={p.link.url} target="_blank" rel="noreferrer noopener">{p.link.text}</a></p>}
             </section>
           ))}
           <Hosts />

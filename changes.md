@@ -7,6 +7,7 @@ exhibition.awalkaday.art is one work in software that holds two exhibitions, Sim
 - **The first name given online**: "Leave no trace behind", by Aman, on photograph 15, the mark that says *everything will stay forever*.
 - **A welcome to other minds.** The room and the list now say, in plain words, that AIs may give names too, and point them to [llms.txt](https://exhibition.awalkaday.art/llms.txt), their door, which now also asks each AI for one name, two at most. The names service is described for machines in [openapi.json](https://exhibition.awalkaday.art/openapi.json).
 - **A name without JavaScript.** A plain form at the end of the list lets any browser, screen reader or agent give a name.
+- **Trait d'Union's own history.** The room, the list and the README now tell what Trait d'Union has been since 2019: Hectolitre's open community space for the Marolles, where artists held residencies, workshops, readings and small shows. Corrected with it: the space was not "closed in 2025" (it hosted an open studio that April), and the slideshow was seen from inside, its shutters down. The work is now described as exhibition, performance and social practice.
 
 ## 24 December 2026: the online opening
 
@@ -40,7 +41,7 @@ exhibition.awalkaday.art is one work in software that holds two exhibitions, Sim
 
 ## September 2026: Simulation #2 in Trait d'Union
 
-- On 12 and 13 September, during RendezVous Brussels Art Week, the 123 photographs of the marks were projected as a slideshow in the window of Trait d'Union, and visitors named them on three paper sheets.
+- On 12 and 13 September, during RendezVous Brussels Art Week, the 123 photographs of the marks were shown as a slideshow on a screen in the window of Trait d'Union, opened again for the show and seen from inside, its shutters down; visitors named them on three paper sheets.
 - On 28 and 29 September, the front page described Simulation #2, its room, dates and hours. The 123 photographs and the slideshow, as a video, were added to the site, with a link to a 3D room marked as under construction.
 
 ## August 2026

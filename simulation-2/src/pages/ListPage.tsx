@@ -91,6 +91,7 @@ export default function ListPage() {
   }
   const papers = gallery.paintings.filter((p) => p.transcript)
   const time = gallery.about?.find((a) => a.heading === 'Time is the material')
+  const since = gallery.about?.find((a) => a.heading.startsWith("Trait d'Union since"))
   const sheets = gallery.paintings.filter((p) => p.kind === 'sheet')
   /** Where a name from the sheets is now. */
   const place = (name: string) => {
@@ -103,6 +104,8 @@ export default function ListPage() {
       <p>{gallery.subtitle}</p>
       {gallery.about?.[0] && <p>{gallery.about[0].lines.join(' ')}</p>}
       {time && <><h2>{time.heading}</h2>{time.lines.slice(0, 2).map((line) => <p key={line}>{line}</p>)}</>}
+      {since && <><h2>{since.heading}</h2>{since.lines.map((line) => <p key={line}>{line}</p>)}
+        {since.link && <p><a href={since.link.url}>{since.link.text}</a></p>}</>}
       <p><Link to="/">Enter the room</Link></p>
 
       <h2>On the walls</h2>

@@ -35,7 +35,7 @@ const picture = (file, year, rest) => ({
 })
 const work = {
   '@type': ['VisualArtwork', 'WebApplication'], '@id': `${APP}#work`, name: pages[0].title, url: APP, image: pages[0].image,
-  description: pages[0].description, artform: 'Participatory photographic installation and net art',
+  description: pages[0].description, artform: 'Participatory photographic installation and net art', genre: ['Exhibition', 'Performance', 'Social practice'],
   applicationCategory: 'Art', operatingSystem: 'Any, in a web browser', datePublished: '2026-12-24', inLanguage: 'en',
   isAccessibleForFree: true, license: `${HOME}rights`, creator: { '@id': artist['@id'] },
   creditText: 'Photographs and exhibition: Chris-Armel Iradukunda (daqhris). Virtual room: Chris-Armel Iradukunda with Claude, an AI by Anthropic. Marks: visitors. Names: visitors and Claude.',

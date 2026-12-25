@@ -111,6 +111,8 @@ export interface AboutPanel {
   lines: string[]
   /** The same block for a touch screen, where the desktop copy ("WASD", "Esc") doesn't apply. */
   touch?: string[]
+  /** Where to read on, outside the room. */
+  link?: { text: string; url: string }
 }
 
 /** The projection: a muted video holding one photograph every `seconds`. `crop` is the horizontal part of the frame to show, 0-1. */
