@@ -24,7 +24,7 @@ en:
     - { label: "The 2024 virtual room", url: "https://oncyber.io/awalkaday.art", out: true }
     - { label: "Gallery", url: "https://awalkaday.art", out: true }
     - { label: "Artist's book", url: "https://printlab.awalkaday.art", out: true }
-    - { label: "Collect", url: "https://collect.awalkaday.art", out: true }
+    - { label: "Photo store", url: "https://collect.awalkaday.art", out: true }
     - { label: "Source code", url: "https://github.com/awalkaday/exhibition", out: true }
     - { label: "Ethereum contract", url: "https://etherscan.io/address/0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1", out: true }
     - { label: "Credits", url: /credits }
@@ -48,7 +48,7 @@ fr:
     - { label: "La salle virtuelle de 2024", url: "https://oncyber.io/awalkaday.art", out: true }
     - { label: "Galerie", url: "https://awalkaday.art", out: true }
     - { label: "Livre d'artiste", url: "https://printlab.awalkaday.art", out: true }
-    - { label: "Collectionner", url: "https://collect.awalkaday.art", out: true }
+    - { label: "Boutique photo", url: "https://collect.awalkaday.art", out: true }
     - { label: "Code source", url: "https://github.com/awalkaday/exhibition", out: true }
     - { label: "Contrat Ethereum", url: "https://etherscan.io/address/0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1", out: true }
     - { label: "Crédits", url: /fr/credits }
@@ -72,7 +72,7 @@ nl:
     - { label: "De virtuele zaal van 2024", url: "https://oncyber.io/awalkaday.art", out: true }
     - { label: "Galerij", url: "https://awalkaday.art", out: true }
     - { label: "Kunstenaarsboek", url: "https://printlab.awalkaday.art", out: true }
-    - { label: "Verzamelen", url: "https://collect.awalkaday.art", out: true }
+    - { label: "Fotowinkel", url: "https://collect.awalkaday.art", out: true }
     - { label: "Broncode", url: "https://github.com/awalkaday/exhibition", out: true }
     - { label: "Ethereum-contract", url: "https://etherscan.io/address/0xE31801C2E58b151C3deD2cB29dA56147b7f27eB1", out: true }
     - { label: "Colofon", url: /nl/credits }
