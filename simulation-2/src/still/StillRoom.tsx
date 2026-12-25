@@ -22,6 +22,8 @@ import type { Gallery, Light, Painting } from '../gallery/types'
 import SwitchOn from './SwitchOn'
 
 type Place = (typeof still.places)[number]
+/** A place's name in the page's language. */
+const placeName = (p: Place) => words().places[p.id] ?? p.name
 interface Look { turn: number; pitch: number }
 
 const HALF = 512          // half a side of the cube, px
@@ -231,7 +233,7 @@ export default function StillRoom({ reason }: { reason?: string }) {
   return (
     <div className="gallery">
       <div
-        ref={frame} className={shown.light === 'day' ? 'still still-day' : 'still'} role="group" aria-label={`${gallery.rooms[0].title}, ${shown.place.name.toLowerCase()}`}
+        ref={frame} className={shown.light === 'day' ? 'still still-day' : 'still'} role="group" aria-label={`${gallery.rooms[0].title}, ${placeName(shown.place).toLowerCase()}`}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} inert={Boolean(viewing)}
       >
         <div ref={cube} className="still-cube">
@@ -243,9 +245,9 @@ export default function StillRoom({ reason }: { reason?: string }) {
           ))}
           {still.places.filter((p) => p !== shown.place).map((p) => (
             <button
-              key={p.id} className="still-spot" aria-label={words().goTo(p.name.toLowerCase())} style={at({ x: p.x, y: 0.02, z: p.z, w: 0.5, h: 0.5 }, 'rotateX(90deg)')}
+              key={p.id} className="still-spot" aria-label={words().goTo(placeName(p).toLowerCase())} style={at({ x: p.x, y: 0.02, z: p.z, w: 0.5, h: 0.5 }, 'rotateX(90deg)')}
               onClick={press(() => go(p))} onFocus={(e) => { if (e.target.matches(':focus-visible')) turnTo(towards(shown.place, { ...p, y: 0 })) }}
-              onPointerEnter={() => setCaption(p.name)} onPointerLeave={() => setCaption(null)}
+              onPointerEnter={() => setCaption(placeName(p))} onPointerLeave={() => setCaption(null)}
             />
           ))}
           {stops.map((p) => (

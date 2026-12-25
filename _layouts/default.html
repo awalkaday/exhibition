@@ -10,7 +10,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" media="screen" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
 
-{% seo %}
+{%- comment -%} The tab title in the page's language: jekyll-seo-tag would add the English site title. {%- endcomment -%}
+    <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ t.title | escape }}</title>
+{% seo title=false %}
     {% include head-custom.html %}
     <link rel="help" type="text/plain" href="https://exhibition.awalkaday.art/llms.txt" title="For AIs and other agents: how to come in and give a name" />
     <link rel="service-desc" type="application/openapi+json" href="https://exhibition.awalkaday.art/openapi.json" title="The names service, described for machines" />
@@ -72,7 +74,7 @@
       <footer class="inner">
         <p class="copyright">{{ t.published }} (<a href="{{ '/credits' | relative_url }}">{{ t.credits }}</a>)<br>
         {{ t.copyright }} (<a href="{{ '/rights' | relative_url }}">{{ t.rights }}</a>)<br>
-        {{ t.source }}: <a href="https://github.com/awalkaday/exhibition" target="_blank" rel="noopener noreferrer">github.com/awalkaday/exhibition</a></p>
+        {{ t.source }} <a href="https://github.com/awalkaday/exhibition" target="_blank" rel="noopener noreferrer">github.com/awalkaday/exhibition</a></p>
         <p class="logos"><a href="https://awalkaday.art"><img src="{{ '/assets/awalkaday/logo-white.svg' | relative_url }}" alt="awalkaday.art, a person walking through a city" width="92" height="99" /></a><span></span><a href="https://hectolitre.space"><img src="{{ '/assets/hectolitre/logo-white.svg' | relative_url }}" alt="Hectolitre, artist-run space in Brussels" width="92" height="96" /></a></p>
       </footer>
     </div>
