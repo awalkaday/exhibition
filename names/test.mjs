@@ -151,10 +151,30 @@ await test('a plain HTML form works without JavaScript and comes back to the pho
   assert.match(bad.headers.get('location'), /list\/\?naming=name#photo-41$/)
 })
 
+await test('a sender hears back in French or Dutch, and a form on a French or Dutch page comes back there', async () => {
+  const fr = await post({ photo: 42, name: '', lang: 'fr' })
+  assert.equal(fr.status, 400)
+  assert.equal((await fr.json()).message, 'Écrivez d’abord un nom.')
+  const nl = await fetch(`${BASE}/names`, {
+    method: 'POST', headers: { 'cf-connecting-ip': visitor(), origin: SITE, 'content-type': 'application/json', 'accept-language': 'nl-BE,nl;q=0.9' },
+    body: JSON.stringify({ photo: 999, name: 'Nergens' }),
+  })
+  assert.match((await nl.json()).message, /^Zeg welke foto/)
+  const en = await post({ photo: 42, name: '' })
+  assert.equal((await en.json()).message, 'Write a name first.')
+  const form = await post({ photo: '43', name: `Par formulaire ${stamp}`, lang: 'fr' }, { type: 'form', origin: null })
+  assert.equal(form.status, 303)
+  assert.match(form.headers.get('location'), /\/simulation-2\/fr\/list\/\?named=\d+#photo-43$/)
+  const bad = await post({ photo: '43', name: '', lang: 'nl' }, { type: 'form', origin: null })
+  assert.match(bad.headers.get('location'), /\/simulation-2\/nl\/list\/\?naming=name#photo-43$/)
+})
+
 await test('the front door explains itself in words, for people and AIs', async () => {
   const text = await (await fetch(`${BASE}/`)).text()
   assert.match(text, /POST request/)
   assert.match(text, /photo +which photograph/)
+  assert.match(text, /Simulation #2, les noms/)
+  assert.match(text, /Simulation #2, de namen/)
   const keeperPage = await fetch(`${BASE}/keeper`)
   assert.match(keeperPage.headers.get('x-robots-tag'), /noindex/)
 })

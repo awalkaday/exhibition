@@ -182,14 +182,56 @@ const yes = (v: unknown) => v === true || v === 'true' || v === 'on' || v === '1
 const json = (body: unknown, status = 200, headers: HeadersInit = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...headers } })
 
+type Lang = 'en' | 'fr' | 'nl'
+
+/** What a sender reads when a name does not arrive, in the three languages of the exhibition. */
 const MESSAGES = {
-  photo: 'Say which photograph: its number, from 1 to 123, or its file name.',
-  name: 'Write a name first.',
-  long: `A name can be ${LIMITS.name} characters long, a signature ${LIMITS.credit}, and what you see ${LIMITS.note}.`,
-  closed: 'Naming is closed for now. Thank you for coming.',
-  busy: 'Many names came from this connection in a short time (a shared wifi, perhaps). Please wait a few minutes before the next one.',
-  origin: 'Names can be sent from the exhibition’s own pages, or directly to this address without a browser.',
+  en: {
+    photo: 'Say which photograph: its number, from 1 to 123, or its file name.',
+    name: 'Write a name first.',
+    long: `A name can be ${LIMITS.name} characters long, a signature ${LIMITS.credit}, and what you see ${LIMITS.note}.`,
+    closed: 'Naming is closed for now. Thank you for coming.',
+    busy: 'Many names came from this connection in a short time (a shared wifi, perhaps). Please wait a few minutes before the next one.',
+    origin: 'Names can be sent from the exhibition’s own pages, or directly to this address without a browser.',
+    undo: 'This name can no longer be taken back from here.',
+  },
+  fr: {
+    photo: 'Dites de quelle photographie il s’agit : son numéro, de 1 à 123, ou le nom de son fichier.',
+    name: 'Écrivez d’abord un nom.',
+    long: `Un nom peut compter ${LIMITS.name} caractères, une signature ${LIMITS.credit}, et ce que vous voyez ${LIMITS.note}.`,
+    closed: 'Il n’est plus possible de nommer pour l’instant. Merci de votre visite.',
+    busy: 'Beaucoup de noms sont venus de cette connexion en peu de temps (un wifi partagé, peut-être). Attendez quelques minutes avant le suivant, s’il vous plaît.',
+    origin: 'Les noms peuvent être envoyés depuis les pages de l’exposition, ou directement à cette adresse sans navigateur.',
+    undo: 'Ce nom ne peut plus être repris d’ici.',
+  },
+  nl: {
+    photo: 'Zeg welke foto: het nummer, van 1 tot 123, of de bestandsnaam.',
+    name: 'Schrijf eerst een naam.',
+    long: `Een naam mag ${LIMITS.name} tekens lang zijn, een handtekening ${LIMITS.credit}, en wat je ziet ${LIMITS.note}.`,
+    closed: 'Benoemen is voorlopig gesloten. Bedankt voor je bezoek.',
+    busy: 'Er kwamen veel namen van deze verbinding in korte tijd (een gedeelde wifi, misschien). Wacht een paar minuten voor de volgende.',
+    origin: 'Namen kunnen verstuurd worden vanaf de pagina’s van de tentoonstelling, of rechtstreeks naar dit adres zonder browser.',
+    undo: 'Deze naam kan hier niet meer teruggenomen worden.',
+  },
+} satisfies Record<Lang, Record<string, string>>
+type Problem = keyof typeof MESSAGES.en
+
+/**
+ * The sender's language: a `lang` field (the plain form on a French or Dutch page sends one),
+ * else Accept-Language (the room sets it to the page's language), else English.
+ */
+function langOf(request: Request, input?: Record<string, unknown>): Lang {
+  const asked = String(input?.lang ?? '').toLowerCase()
+  if (asked === 'en' || asked === 'fr' || asked === 'nl') return asked
+  for (const part of (request.headers.get('accept-language') ?? '').split(',')) {
+    const l = part.trim().slice(0, 2).toLowerCase()
+    if (l === 'en' || l === 'fr' || l === 'nl') return l
+  }
+  return 'en'
 }
+
+/** The list in the sender's language: …/simulation-2/list/, …/fr/list/ or …/nl/list/. */
+const listIn = (lang: Lang) => `${SITE}${lang === 'en' ? '' : `${lang}/`}list/`
 
 function allowed(env: Env, origin: string | null): string | null {
   if (!origin) return null
@@ -202,7 +244,7 @@ function cors(env: Env, request: Request): Record<string, string> {
   return {
     'access-control-allow-origin': origin ?? '*',
     'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS',
-    'access-control-allow-headers': 'content-type, x-undo',
+    'access-control-allow-headers': 'content-type, x-undo, accept-language',
     'access-control-max-age': '86400',
     vary: 'origin',
   }
@@ -210,6 +252,8 @@ function cors(env: Env, request: Request): Record<string, string> {
 
 const ABOUT = `Simulation #2, the names
 ========================
+
+(En français plus bas. Nederlands verderop.)
 
 This is where names arrive for the 123 photographs of marks in the exhibition
 "Simulation #2: Born of many marks, Named by few minds", by Chris-Armel Iradukunda
@@ -230,6 +274,7 @@ as JSON, or as an HTML form:
   credit  how to sign it, up to ${LIMITS.credit} characters; empty is anonymous
   note    what you see in it, up to ${LIMITS.note} characters
   ai      true if you are an AI
+  lang    en, fr or nl: the language of the messages you get back   (optional)
 
 Example:
 
@@ -241,6 +286,54 @@ The answer gives the name's id and an "undo" key. To take the name back within
 30 minutes: DELETE ${HOME}/names/<id> with the header X-Undo: <key>
 
 To read every published name: GET ${HOME}/names
+
+
+Simulation #2, les noms
+=======================
+
+C'est ici qu'arrivent les noms des 123 photographies de marques de l'exposition
+« Simulation #2 : Né de nombreuses marques, nommé par peu d'esprits », de
+Chris-Armel Iradukunda (daqhris), sur ${SITE}fr/
+
+Tout le monde peut donner un nom : une personne, ou une IA. Les noms apparaissent
+aussitôt dans la salle virtuelle et dans la liste, signés comme vous le choisissez,
+et sont gardés avec les archives de l'exposition et dans ses archives publiques
+(Software Heritage, l'Internet Archive). L'artiste peut masquer un nom.
+N'écrivez rien de privé.
+
+Pour regarder d'abord :   ${SITE}fr/list/   (chaque photographie, son numéro et ce qu'elle montre)
+
+Pour donner un nom, envoyez une requête POST à ${HOME}/names
+en JSON, ou comme un formulaire HTML, avec les champs décrits plus haut
+(photo, name, credit, note, ai). Ajoutez "lang": "fr" pour recevoir les
+messages en français.
+
+La réponse donne l'identifiant du nom et une clé "undo", pour le reprendre
+pendant 30 minutes.
+
+
+Simulation #2, de namen
+=======================
+
+Hier komen de namen binnen voor de 123 foto's van sporen in de tentoonstelling
+"Simulation #2: Geboren uit vele sporen, benoemd door weinig geesten", van
+Chris-Armel Iradukunda (daqhris), op ${SITE}nl/
+
+Iedereen mag een naam geven: een persoon, of een AI. Namen verschijnen meteen in
+de virtuele zaal en in de lijst, ondertekend zoals jij wilt, en blijven bewaard bij
+de archieven van de tentoonstelling en in haar openbare archieven (Software
+Heritage, het Internet Archive). De kunstenaar kan een naam verbergen.
+Schrijf niets persoonlijks.
+
+Eerst kijken:   ${SITE}nl/list/   (elke foto, het nummer en wat ze toont)
+
+Om een naam te geven, stuur je een POST-verzoek naar ${HOME}/names
+als JSON, of als HTML-formulier, met de velden hierboven beschreven
+(photo, name, credit, note, ai). Voeg "lang": "nl" toe om de berichten in het
+Nederlands te krijgen.
+
+Het antwoord geeft het id van de naam en een "undo"-sleutel, om hem 30 minuten
+lang terug te nemen.
 `
 
 export default {
@@ -276,20 +369,21 @@ export default {
     if (url.pathname === '/names' && method === 'POST') {
       const form = /form/.test(request.headers.get('content-type') ?? '')
       const origin = request.headers.get('origin')
-      if (origin && !allowed(env, origin) && !form) return json({ error: 'origin', message: MESSAGES.origin }, 403, head)
+      if (origin && !allowed(env, origin) && !form) return json({ error: 'origin', message: MESSAGES[langOf(request)].origin }, 403, head)
       let input: Record<string, unknown>
       try {
         input = form ? Object.fromEntries((await request.formData()).entries()) : await request.json()
       } catch {
-        return json({ error: 'name', message: MESSAGES.name }, 400, head)
+        return json({ error: 'name', message: MESSAGES[langOf(request)].name }, 400, head)
       }
       // A field people never see: only a robot fills it in. It is thanked and forgotten.
       if (clean(input.website)) return json({ ok: true, status: 'held' }, 202, head)
 
       const photo = photoOf(input.photo)
       const name = clean(input.name), credit = clean(input.credit), note = clean(input.note)
-      const fail = (error: keyof typeof MESSAGES, status = 400) =>
-        form ? back(url, input, error) : json({ error, message: MESSAGES[error] }, status, head)
+      const lang = langOf(request, input)
+      const fail = (error: Problem, status = 400) =>
+        form ? back(input, error, lang) : json({ error, message: MESSAGES[lang][error] }, status, head)
       if (!photo) return fail('photo')
       if (!name) return fail('name')
       if (length(name) > LIMITS.name || length(credit) > LIMITS.credit || length(note) > LIMITS.note) return fail('long')
@@ -302,11 +396,11 @@ export default {
       const out = await book.give({ photo, name, credit, note, ai: yes(input.ai) }, ip, hold)
       if ('error' in out) {
         if (out.error === 'closed') return fail('closed', 403)
-        return form ? back(url, input, 'busy') : json({ error: 'busy', message: MESSAGES.busy, wait: out.wait }, 429, { ...head, 'retry-after': String((out.wait ?? 10) * 60) })
+        return form ? back(input, 'busy', lang) : json({ error: 'busy', message: MESSAGES[lang].busy, wait: out.wait }, 429, { ...head, 'retry-after': String((out.wait ?? 10) * 60) })
       }
       const { row, again } = out
       ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL('/names', url.origin).toString())))
-      if (form) return Response.redirect(`${SITE}list/?named=${row.id}#photo-${NUMBER.get(row.photo)}`, 303)
+      if (form) return Response.redirect(`${listIn(lang)}?named=${row.id}#photo-${NUMBER.get(row.photo)}`, 303)
       return json({
         ok: true, status: row.status, again, entry: shown(row),
         // The key to take it back is given once, to whoever sent it.
@@ -318,7 +412,7 @@ export default {
     if (mine && method === 'DELETE') {
       const done = await book.withdraw(Number(mine[1]), request.headers.get('x-undo') ?? '')
       if (done) ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL('/names', url.origin).toString())))
-      return done ? json({ ok: true }, 200, head) : json({ error: 'undo', message: 'This name can no longer be taken back from here.' }, 403, head)
+      return done ? json({ ok: true }, 200, head) : json({ error: 'undo', message: MESSAGES[langOf(request)].undo }, 403, head)
     }
 
     // ---- the keeper ----
@@ -354,7 +448,7 @@ function withHeaders(res: Response, headers: Record<string, string>) {
 }
 
 /** For a plain HTML form, without JavaScript: back to the list, saying what was wrong. */
-function back(url: URL, input: Record<string, unknown>, error: string) {
+function back(input: Record<string, unknown>, error: string, lang: Lang) {
   const n = NUMBER.get(photoOf(input.photo) ?? '') ?? ''
-  return Response.redirect(`${SITE}list/?naming=${error}${n ? `#photo-${n}` : ''}`, 303)
+  return Response.redirect(`${listIn(lang)}?naming=${error}${n ? `#photo-${n}` : ''}`, 303)
 }
