@@ -55,9 +55,9 @@ _Elk kunstwerk heeft een titel nodig… Any work of art needs a title…_
 - [Wat er aan de muren hing](https://exhibition.awalkaday.art/simulation-2/nl/list/): het tentoonstellingsbordje, de biografie van de kunstenaar, en de vellen met de namen van bezoekers
 - [Kleurenfoto's van de installatie](https://exhibition.awalkaday.art/simulation-2/nl/documentation/)
 - [De diavoorstelling, als video](https://exhibition.awalkaday.art/simulation-2/slideshow/marks-loop.mp4)
-- [Colofon: wie wat maakte](https://exhibition.awalkaday.art/credits) _(in het Engels)_
-- [Rechten en licenties](https://exhibition.awalkaday.art/rights), ook voor AI _(in het Engels)_
-- [Wat er veranderde, en wanneer](https://exhibition.awalkaday.art/changes), en hoe het werk bewaard wordt voor later _(in het Engels)_
+- [Colofon: wie wat maakte](https://exhibition.awalkaday.art/nl/credits)
+- [Rechten en licenties](https://exhibition.awalkaday.art/nl/rights), ook voor AI
+- [Wat er veranderde, en wanneer](https://exhibition.awalkaday.art/nl/changes), en hoe het werk bewaard wordt voor later
 
 #### Trait d'Union sinds 2019
 
@@ -92,4 +92,4 @@ Een binnententoonstelling van zwart-witfoto's van __Chris-Armel Iradukunda (daqh
 
 Het waren twee driedimensionale tentoonstellingen die hun eerste stappen zetten in de hoofden van bezoekers, van de virtuele wereld naar de fysieke muren, drie dagen lang in __Hectolitre__, op de tweede verdieping van de Reactor. Ernaast en op andere verdiepingen toonden vijf artists in residence hun werk.
 
-__Het archief → [exhibition.awalkaday.art/hectolitre](https://exhibition.awalkaday.art/hectolitre)__ _(in het Engels)_
+__Het archief → [exhibition.awalkaday.art/nl/hectolitre](https://exhibition.awalkaday.art/nl/hectolitre)__

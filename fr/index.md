@@ -55,9 +55,9 @@ _Toute œuvre d'art a besoin d'un nom… Any work of art needs a title…_
 - [Ce qui était accroché aux murs](https://exhibition.awalkaday.art/simulation-2/fr/list/) : le cartel de l'exposition, la biographie de l'artiste, et les feuilles avec les noms des visiteurs
 - [Photographies en couleur de l'installation](https://exhibition.awalkaday.art/simulation-2/fr/documentation/)
 - [Le diaporama, en vidéo](https://exhibition.awalkaday.art/simulation-2/slideshow/marks-loop.mp4)
-- [Crédits : qui a fait quoi](https://exhibition.awalkaday.art/credits) _(en anglais)_
-- [Droits et licences](https://exhibition.awalkaday.art/rights), y compris pour l'IA _(en anglais)_
-- [Ce qui a changé, et quand](https://exhibition.awalkaday.art/changes), et comment l'œuvre est conservée pour l'avenir _(en anglais)_
+- [Crédits : qui a fait quoi](https://exhibition.awalkaday.art/fr/credits)
+- [Droits et licences](https://exhibition.awalkaday.art/fr/rights), y compris pour l'IA
+- [Ce qui a changé, et quand](https://exhibition.awalkaday.art/fr/changes), et comment l'œuvre est conservée pour l'avenir
 
 #### Trait d'Union depuis 2019
 
@@ -92,4 +92,4 @@ Une exposition en intérieur de photographies en noir et blanc prises par __Chri
 
 C'étaient deux expositions en trois dimensions qui faisaient leurs premiers pas dans l'esprit des visiteurs, du monde virtuel aux murs physiques, à __Hectolitre__ pendant 3 jours, au 2e étage de l'espace Reactor. À côté et aux autres étages, cinq artistes en résidence présentaient leurs œuvres.
 
-__Ses archives → [exhibition.awalkaday.art/hectolitre](https://exhibition.awalkaday.art/hectolitre)__ _(en anglais)_
+__Ses archives → [exhibition.awalkaday.art/fr/hectolitre](https://exhibition.awalkaday.art/fr/hectolitre)__

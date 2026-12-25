@@ -39,6 +39,8 @@ defaults:
       canonical_url: https://exhibition.awalkaday.art/
   - scope: { path: "hectolitre.md" }
     values:
+      lang: en
+      ref: simulation1
       title: "Simulation #1: Leave your marks on my exhibition walls"
       description: "Archive of the interactive exhibition by Chris-Armel Iradukunda (daqhris) at Hectolitre, Brussels, 4 to 6 September 2025, where visitors wrote on the walls."
       canonical_url: https://exhibition.awalkaday.art/hectolitre
@@ -49,16 +51,22 @@ defaults:
         alt: "The words Simulation #1 drawn in white over a photograph of a wall covered in marks"
   - scope: { path: "credits.md" }
     values:
+      lang: en
+      ref: credits
       title: "Credits: who made what"
       description: "Who made Simulation #2: Chris-Armel Iradukunda (daqhris), the visitors who left and named the marks, and Claude, an AI. With sources and licences."
       canonical_url: https://exhibition.awalkaday.art/credits
   - scope: { path: "changes.md" }
     values:
+      lang: en
+      ref: changes
       title: "What changed, and when"
       description: "Every change visitors could notice in exhibition.awalkaday.art, from its first page in August 2025 and Simulation #1 to the online room of Simulation #2."
       canonical_url: https://exhibition.awalkaday.art/changes
   - scope: { path: "rights.md" }
     values:
+      lang: en
+      ref: rights
       title: "Rights and licences"
       description: "The photographs are © Chris-Armel Iradukunda (daqhris), all rights reserved. How to credit, share, license or support the work, also for AI companies and agents."
       canonical_url: https://exhibition.awalkaday.art/rights

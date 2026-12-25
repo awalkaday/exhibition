@@ -6,8 +6,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadGallery, peekGallery } from '../lib/data'
-import { CREDITS_URL, RIGHTS_URL, SITE_URL } from '../lib/links'
-import { pre } from '../lib/i18n'
+import { SITE_URL } from '../lib/links'
+import { pre, siteIn } from '../lib/i18n'
 import { words } from '../lib/words'
 import { LangHint, LangSwitch } from '../components/LangSwitch'
 
@@ -197,8 +197,8 @@ export default function ListPage() {
       </section>
 
       <p><Link to={`${pre()}/documentation/`}>{w.installationPhotos}</Link></p>
-      <p><a href={CREDITS_URL}>{w.credits}</a></p>
-      <p>{w.rightsLine}<a href={RIGHTS_URL}>{w.rights}</a></p>
+      <p><a href={siteIn('credits')}>{w.credits}</a></p>
+      <p>{w.rightsLine}<a href={siteIn('rights')}>{w.rights}</a></p>
       <p><a href={pre() ? `${SITE_URL}${pre().slice(1)}/` : SITE_URL}>{w.aboutExhibition}</a></p>
       <Hosts />
     </main>

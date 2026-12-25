@@ -5,9 +5,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadGallery, peekGallery } from '../lib/data'
-import { RIGHTS_URL } from '../lib/links'
 import { BASE } from '../lib/base'
-import { pre } from '../lib/i18n'
+import { pre, siteIn } from '../lib/i18n'
 import { words } from '../lib/words'
 import { LangHint, LangSwitch } from '../components/LangSwitch'
 import type { Gallery } from '../gallery/types'
@@ -42,7 +41,7 @@ export default function DocumentationPage() {
           </ul>
         </section>
       ))}
-      <p>{w.rightsLine}<a href={RIGHTS_URL}>{w.rights}</a></p>
+      <p>{w.rightsLine}<a href={siteIn('rights')}>{w.rights}</a></p>
       <p><Link to={`${pre()}/list/`}>{w.all123}</Link></p>
     </main>
   )
