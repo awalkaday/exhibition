@@ -183,6 +183,78 @@
           }
         }
       }
+    },
+    "/visits": {
+      "get": {
+        "operationId": "readVisits",
+        "summary": "Page loads of the exhibition, per day (Brussels time) and page",
+        "description": "Counted without cookies and without keeping anything about the visitor.",
+        "responses": {
+          "200": {
+            "description": "The totals, newest day first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "timeZone": {
+                      "type": "string"
+                    },
+                    "about": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "days": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "day": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "total": {
+                            "type": "integer"
+                          },
+                          "pages": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "countVisit",
+        "summary": "Count one page load, sent by the exhibition's own pages",
+        "description": "The body is the page's path, as plain text. Requests without the exhibition's Origin are ignored.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string",
+                "example": "/simulation-2/"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Counted, or ignored"
+          }
+        }
+      }
     }
   },
   "components": {
