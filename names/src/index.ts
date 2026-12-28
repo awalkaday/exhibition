@@ -78,6 +78,8 @@ export class Guestbook extends DurableObject<Env> {
       ai INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL, status TEXT NOT NULL, who TEXT NOT NULL, undo TEXT NOT NULL, why TEXT)`)
     this.sql.exec('CREATE INDEX IF NOT EXISTS names_who ON names (who, at)')
     this.sql.exec('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+    // Visits: a total per day and page, and nothing else. No address, no cookie, nothing about the visitor.
+    this.sql.exec('CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, path TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, path))')
   }
 
   private setting(key: string): string | undefined {
@@ -138,6 +140,25 @@ export class Guestbook extends DurableObject<Env> {
     return true
   }
 
+  /** One more page load of this page today. A day keeps at most VISIT_PAGES different pages. */
+  visit(path: string) {
+    const day = today()
+    const known = this.sql.exec('SELECT 1 FROM visits WHERE day = ? AND path = ?', day, path).toArray().length > 0
+    if (!known && this.sql.exec<{ n: number }>('SELECT count(*) AS n FROM visits WHERE day = ?', day).one().n >= VISIT_PAGES) return
+    this.sql.exec('INSERT INTO visits (day, path, n) VALUES (?, ?, 1) ON CONFLICT (day, path) DO UPDATE SET n = n + 1', day, path)
+  }
+
+  visits() {
+    const rows = this.sql.exec<{ day: string; path: string; n: number }>('SELECT day, path, n FROM visits ORDER BY day DESC, n DESC, path').toArray()
+    const days: { day: string; total: number; pages: Record<string, number> }[] = []
+    for (const r of rows) {
+      let d = days[days.length - 1]
+      if (!d || d.day !== r.day) days.push(d = { day: r.day, total: 0, pages: {} })
+      d.total += r.n; d.pages[r.path] = r.n
+    }
+    return { total: days.reduce((t, d) => t + d.total, 0), days }
+  }
+
   all() {
     return {
       mode: this.mode(),
@@ -148,6 +169,22 @@ export class Guestbook extends DurableObject<Env> {
   setStatus(id: number, status: 'shown' | 'hidden'): boolean {
     return this.sql.exec('UPDATE names SET status = ?, why = NULL WHERE id = ?', status, id).rowsWritten > 0
   }
+}
+
+// ---- counting visits ----
+
+/** How many different pages one day can count: the site has about 30, so junk cannot fill the table. */
+const VISIT_PAGES = 100
+
+/** Today, in Brussels, as 2026-12-28. */
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date())
+
+/** A page of the site, as its path: /simulation-2/fr/list/. Anything else is not counted. */
+function pageOf(text: string): string | null {
+  let path = text.trim()
+  try { path = new URL(path, 'https://exhibition.awalkaday.art').pathname } catch { return null }
+  path = path.replace(/index\.html$/, '')
+  return /^\/[A-Za-z0-9/_.~-]{0,120}$/.test(path) && !path.includes('..') ? path : null
 }
 
 // ---- checking what arrives ----
@@ -287,6 +324,9 @@ The answer gives the name's id and an "undo" key. To take the name back within
 
 To read every published name: GET ${HOME}/names
 
+How many times each page of the exhibition was opened, day by day, counted
+without cookies and without keeping anything about the visitor: GET ${HOME}/visits
+
 
 Simulation #2, les noms
 =======================
@@ -413,6 +453,19 @@ export default {
       const done = await book.withdraw(Number(mine[1]), request.headers.get('x-undo') ?? '')
       if (done) ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL('/names', url.origin).toString())))
       return done ? json({ ok: true }, 200, head) : json({ error: 'undo', message: MESSAGES[langOf(request)].undo }, 403, head)
+    }
+
+    // ---- visits: each page of the exhibition sends its path once as it loads ----
+    if (url.pathname === '/visits' && method === 'POST') {
+      // Only the exhibition's own pages are counted, from a browser.
+      if (!allowed(env, request.headers.get('origin'))) return new Response(null, { status: 204, headers: head })
+      const path = pageOf((await request.text()).slice(0, 300))
+      if (path) await book.visit(path)
+      return new Response(null, { status: 204, headers: head })
+    }
+    if (url.pathname === '/visits' && method === 'GET') {
+      const body = { timeZone: 'Europe/Brussels', about: 'Page loads per day and page, counted without cookies and without keeping anything about the visitor.', ...(await book.visits()) }
+      return json(body, 200, { ...head, 'cache-control': 'public, max-age=60' })
     }
 
     // ---- the keeper ----

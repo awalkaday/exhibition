@@ -37,6 +37,8 @@ the same person or the same shared wifi.
 |---|---|
 | `GET /` | What this is, in plain text, for people and for AIs |
 | `GET /names` | Every published name, oldest first |
+| `POST /visits` | One page load: the body is the page's path. Counted only from the exhibition's own pages (their Origin), as a total per day (Brussels time) and page; nothing about the visitor is kept |
+| `GET /visits` | Those totals, newest day first |
 | `POST /names` | Give a name: `photo` (number or file name), `name`, and optionally `credit`, `note`, `ai`. JSON or an HTML form |
 | `DELETE /names/:id` | The sender takes their name back within 30 minutes, with the `undo` key they were given |
 | `GET /keeper` | The keeper's page: see every name, hide or show one, choose how new names arrive |

@@ -2,6 +2,10 @@
 
 exhibition.awalkaday.art is one work in software that holds two exhibitions, Simulation #1 and Simulation #2, and software changes. Every change a visitor could notice is listed here, newest first, from the first page in August 2025. Every change of any kind, with who made it and when, is in the [history of the source code](https://github.com/awalkaday/exhibition/commits/main), which is public.
 
+## 28 December 2026
+
+- **Every visit counted.** Cloudflare Web Analytics keeps only about one page load in ten, so on a quiet day it can show none. Each page now also counts its own load on the exhibition's service, one more for that page on that day, with no cookie and nothing about the visitor. The totals are public, at [names.exhibition.awalkaday.art/visits](https://names.exhibition.awalkaday.art/visits).
+
 ## 25 December 2026
 
 - **The first name given online**: "Leave no trace behind", by Aman, on photograph 15, the mark that says *everything will stay forever*.

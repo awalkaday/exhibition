@@ -9,6 +9,10 @@ description: "Elke wijziging die bezoekers konden merken op exhibition.awalkaday
 
 exhibition.awalkaday.art is één werk in software dat twee tentoonstellingen draagt, Simulation #1 en Simulation #2, en software verandert. Elke wijziging die een bezoeker kon merken, staat hier, de nieuwste eerst, sinds de eerste pagina in augustus 2025. Elke wijziging van welke aard ook, met wie ze maakte en wanneer, staat in de [geschiedenis van de broncode](https://github.com/awalkaday/exhibition/commits/main), die openbaar is.
 
+## 28 december 2026
+
+- **Elk bezoek geteld.** Cloudflare Web Analytics bewaart maar ongeveer één op de tien paginaweergaven, dus op een rustige dag kan het er geen tonen. Elke pagina telt nu ook zelf haar weergave op de dienst van de tentoonstelling, één meer voor die pagina op die dag, zonder cookie en zonder iets over de bezoeker. De totalen zijn openbaar, op [names.exhibition.awalkaday.art/visits](https://names.exhibition.awalkaday.art/visits).
+
 ## 25 december 2026
 
 - **De eerste online gegeven naam**: "Leave no trace behind", door Aman, bij foto 15, het spoor dat zegt *everything will stay forever*.

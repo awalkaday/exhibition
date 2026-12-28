@@ -169,6 +169,23 @@ await test('a sender hears back in French or Dutch, and a form on a French or Du
   assert.match(bad.headers.get('location'), /\/simulation-2\/nl\/list\/\?naming=name#photo-43$/)
 })
 
+await test('each page load is counted once, by day and page, only from the exhibition\'s pages', async () => {
+  const page = `/simulation-2/test-${stamp}/`
+  const before = async () => (await (await fetch(`${BASE}/visits?${Math.random()}`)).json())
+  const send = (body, origin = SITE) => fetch(`${BASE}/visits`, { method: 'POST', headers: { ...(origin ? { origin } : {}), 'content-type': 'text/plain' }, body })
+  const start = await before()
+  assert.equal((await send(page)).status, 204)
+  await send(`https://exhibition.awalkaday.art${page}index.html`)
+  await send(page, 'https://elsewhere.example')
+  await send(page, null)
+  await send('not a page <script>')
+  const after = await before()
+  assert.equal(after.timeZone, 'Europe/Brussels')
+  assert.equal(after.days[0].pages[page], 2, 'two loads from the site; other origins and no origin are not counted')
+  assert.equal(after.total, start.total + 2)
+  assert.ok(!JSON.stringify(after).includes('203.0.113'), 'nothing about the visitor is kept')
+})
+
 await test('the front door explains itself in words, for people and AIs', async () => {
   const text = await (await fetch(`${BASE}/`)).text()
   assert.match(text, /POST request/)
