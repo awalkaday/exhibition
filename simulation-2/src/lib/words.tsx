@@ -26,6 +26,9 @@ const en = {
 
   // The list
   listFailed: 'The list could not be loaded. Please reload the page.',
+  lead: 'Choose a photo. Give it a name.',
+  leadText: 'Strangers left these marks on the walls of an exhibition in Brussels. Any name will do, serious or silly, in any language, signed or not.',
+  aboutWork: 'About the work',
   enterRoom: 'Enter the room',
   onTheWalls: 'On the walls',
   fivePapers: 'Five papers hung in the room: a label for the exhibition, a biography of the artist, and three sheets for visitors to write on.',
@@ -182,6 +185,9 @@ const fr: Words = {
   hostHectolitre: ['Le vrai Trait d’Union est un ancien magasin d’', ', un lieu géré par des artistes dans les Marolles, à Bruxelles, où Chris-Armel Iradukunda est artiste en résidence. Depuis 2019, c’est un lieu de rencontre entre les artistes et le quartier.'],
 
   listFailed: 'La liste n’a pas pu être chargée. Rechargez la page, s’il vous plaît.',
+  lead: 'Choisissez une photo. Donnez-lui un nom.',
+  leadText: 'Des inconnus ont laissé ces marques sur les murs d’une exposition à Bruxelles. Tous les noms conviennent, sérieux ou drôles, dans n’importe quelle langue, signés ou non.',
+  aboutWork: 'À propos de l’œuvre',
   enterRoom: 'Entrer dans la salle',
   onTheWalls: 'Aux murs',
   fivePapers: 'Cinq papiers étaient accrochés dans la salle : un cartel pour l’exposition, une biographie de l’artiste, et trois feuilles où les visiteurs pouvaient écrire.',
@@ -330,6 +336,9 @@ const nl: Words = {
   hostHectolitre: ['Het echte Trait d’Union is een voormalige winkel van ', ', een door kunstenaars gerunde ruimte in de Marollen, Brussel, waar Chris-Armel Iradukunda artist in residence is. Sinds 2019 is het een ontmoetingsplek tussen de kunstenaars en de buurt.'],
 
   listFailed: 'De lijst kon niet geladen worden. Laad de pagina opnieuw.',
+  lead: 'Kies een foto. Geef er een naam aan.',
+  leadText: 'Onbekenden lieten deze sporen na op de muren van een tentoonstelling in Brussel. Elke naam is goed, ernstig of grappig, in welke taal ook, ondertekend of niet.',
+  aboutWork: 'Over het werk',
   enterRoom: 'De zaal binnengaan',
   onTheWalls: 'Aan de muren',
   fivePapers: 'Vijf papieren hingen in de zaal: een bordje voor de tentoonstelling, een biografie van de kunstenaar, en drie vellen waarop bezoekers konden schrijven.',

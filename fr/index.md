@@ -10,6 +10,12 @@ description: "Expositions photo participatives de Chris-Armel Iradukunda (daqhri
 
 ### Simulation #2
 ### Né de mille traces, nommé par peu d'esprits
+
+__Choisissez une photo. Donnez-lui un nom.__  
+Des inconnus ont laissé ces marques sur les murs d’une exposition à Bruxelles. Tous les noms conviennent, sérieux ou drôles, dans n’importe quelle langue, signés ou non.
+
+__[Choisir une photo →](https://exhibition.awalkaday.art/simulation-2/fr/list/)__
+
 _Born of many marks, Named by few minds_  
 _Installation photographique avec performance participative et logiciel web 3D sur mesure_  
 Exposition · Performance · Pratique sociale
