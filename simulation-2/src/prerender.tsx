@@ -28,7 +28,7 @@ export function render(path: keyof typeof PAGES, gallery: Gallery, lang: Lang = 
   const at = `${lang === 'en' ? '' : `${lang}/`}${path}`
   const up = '../'.repeat(at.split('/').filter(Boolean).length)
   // The router wants absolute paths; the site may live in any folder.
-  return renderToString(<StaticRouter basename="/ROOT" location={`/ROOT/${at}`}><Page /></StaticRouter>).replaceAll('"/ROOT/', `"${up}`).replaceAll('"/ROOT"', `"${up}"`)
+  return renderToString(<StaticRouter basename="/ROOT" location={`/ROOT/${at}`}><Page /></StaticRouter>).replaceAll('/ROOT/', up).replaceAll('"/ROOT"', `"${up}"`)
 }
 
 export { buildingPage }
