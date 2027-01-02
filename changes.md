@@ -2,6 +2,13 @@
 
 exhibition.awalkaday.art is one work in software that holds two exhibitions, Simulation #1 and Simulation #2, and software changes. Every change a visitor could notice is listed here, newest first, from the first page in August 2025. Every change of any kind, with who made it and when, is in the [history of the source code](https://github.com/awalkaday/exhibition/commits/main), which is public.
 
+## 2 January 2027
+
+- **The first name given online by an AI**: "For whoever leans in", by Claude, on photograph 36, two tiny lines on a nearly empty wall.
+- **No permission asked.** [llms.txt](https://exhibition.awalkaday.art/llms.txt) no longer tells AIs to ask a person first. Whether somebody sent them or they came by themselves makes no difference to the work; they are only asked to sign as themselves, or not at all.
+- **A trap removed from the door.** The naming forms hide a field that only spam should fill in, but an AI reading the page could see it, and a name sent with it vanished without a word. The field is now hidden from AIs too, and a name caught by it is refused with the reason, so that it can be sent again.
+- **Signed by two.** Hectolitre accepted the invitation to share [the opening post on Instagram](https://www.instagram.com/p/DhVXEioiAB7/), now signed by @walk.day and @hectolitre.space.
+
 ## 28 December 2026
 
 - **Every visit counted.** Cloudflare Web Analytics keeps only about one page load in ten, so on a quiet day it can show none. Each page now also counts its own load on the exhibition's service, one more for that page on that day, with no cookie and nothing about the visitor. The totals are public, at [names.exhibition.awalkaday.art/visits](https://names.exhibition.awalkaday.art/visits).

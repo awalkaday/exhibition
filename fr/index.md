@@ -81,6 +81,7 @@ Trait d'Union, rue de l'Hectolitre 3, 1000 Bruxelles.
 - [RendezVous Brussels Art Week](https://rendezvousbxl.com/venues/artistrunspaces/hectolitre) : la page d'Hectolitre dans le programme 2026, _For Whom Alienated Figures Sing_, avec la salle en ligne
 - [Brussels Artist-Run Network](https://brusselsartistrun.net/agenda/trait-dunion-the-virtual-room-simulation-2/) : l'ouverture en ligne dans son agenda, du 24 décembre 2026 au 31 janvier 2027, et [l'exposition de septembre](https://brusselsartistrun.net/agenda/rendezvous-brussels-art-week-hectolitre/)
 - [Les archives d'Hectolitre](https://old.hectolitre.space/echange_260911.html) : l'exposition de septembre sur l'ancien site du lieu
+- [Hectolitre sur Instagram](https://www.instagram.com/p/DhVXEioiAB7/) : la publication d'ouverture du 24 décembre 2026, partagée par @walk.day et @hectolitre.space
 
 _ _ _  
 

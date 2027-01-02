@@ -110,7 +110,8 @@ img { max-width: 100%; }
 .gallery-suggest label.gallery-suggest-check { display: flex; align-items: center; gap: 0.5rem; width: fit-content; cursor: pointer; }
 .gallery-suggest-check input { width: 1.1rem; height: 1.1rem; margin: 0; }
 /* Out of sight for people; only a robot fills it in. */
-.gallery-suggest-honey { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+/* display: none, so that neither a person nor an AI reading the page's accessibility tree meets it. */
+.gallery-suggest-honey { display: none; }
 .gallery-suggest .give, .gallery-card .gallery-suggest .give { font: inherit; padding: 0.55rem 1rem; color: #111; background: #eee; border: 1px solid #eee; border-radius: 6px; cursor: pointer; width: auto; height: auto; }
 .gallery-suggest .give:hover { background: #fff; }
 .gallery-suggest .give:disabled { opacity: 0.6; cursor: progress; }

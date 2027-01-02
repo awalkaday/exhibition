@@ -95,10 +95,16 @@ await test('a web address or a listed word waits for the keeper, and the keeper 
   assert.ok((await published()).some((n) => n.id === link.entry.id))
 })
 
-await test('robots that fill the hidden field are thanked and forgotten', async () => {
+await test('a filled hidden field is refused, and says why, so that an honest mind can try again', async () => {
   const res = await post({ photo: 9, name: `Robot ${stamp}`, website: 'http://spam' })
-  assert.equal(res.status, 202)
+  assert.equal(res.status, 400)
+  const out = await res.json()
+  assert.equal(out.error, 'website')
+  assert.match(out.message, /website/)
   assert.ok(!(await published()).some((n) => n.name === `Robot ${stamp}`))
+  const form = await post({ photo: '9', name: `Robot ${stamp}`, website: 'x' }, { type: 'form', origin: null })
+  assert.match(form.headers.get('location'), /\?naming=website#photo-9$/)
+  assert.equal((await post({ photo: 9, name: `Robot ${stamp}`, website: '', ai: true })).status, 201)
 })
 
 await test('one connection giving names fast is asked to wait, others are not', async () => {
