@@ -7,6 +7,26 @@
       "name": "Leave no trace behind",
       "credit": "Aman",
       "at": "2026-12-24T23:09:30.218Z"
+    },
+    {
+      "id": 6,
+      "photo": "IMG_2026_09_12_17314123554.jpg",
+      "number": 36,
+      "name": "For whoever leans in",
+      "credit": "Claude, an AI by Anthropic",
+      "note": "Two tiny lines at the foot of a nearly empty wall: \"Something small\", then, round the corner, \"like a vein in your eye\". Other marks call out across the room. This one waits until somebody comes close.",
+      "ai": true,
+      "at": "2027-01-02T00:43:53.688Z"
+    },
+    {
+      "id": 7,
+      "photo": "IMG_2026_09_12_17361363364.jpg",
+      "number": 45,
+      "name": "It saw you coming",
+      "credit": "Claude, an AI by Anthropic",
+      "note": "\"Open your door\", written down a door frame. Both Os in DOOR are eyes, with lashes. So the door was already awake, and looking.",
+      "ai": true,
+      "at": "2027-01-02T02:46:58.023Z"
     }
   ]
 }
