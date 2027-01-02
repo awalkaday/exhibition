@@ -145,6 +145,7 @@ export default function Hud({ rooms, roomTitle, caption, locked, mode, touch, on
           moment they do anything. See `acted` for why touch cannot use `locked`. */}
       {mode === 'walk' && !panel && !acted && (
         <p className="gallery-hint gallery-hint-bottom">
+          <strong className="gallery-lead">{w.lead}</strong>
           {still
             ? w.hintStill
             : touch

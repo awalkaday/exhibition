@@ -12,12 +12,14 @@
 //   GET    /names            every published name, oldest first
 //   POST   /names            give a name (JSON or an HTML form)
 //   DELETE /names/:id        take your own name back, with the key it came with
+//   POST   /mcp              the same, as tools for AIs (MCP): see mcp.ts
 //   GET    /keeper           the keeper's page
 //   /keeper/api/...          the keeper's actions, with the keeper's token
 
 import { DurableObject } from 'cloudflare:workers'
 import photos from './photos.json'
 import keeperPage from './keeper.html'
+import { connector } from './mcp'
 
 export interface Env {
   NAMES: DurableObjectNamespace<Guestbook>
@@ -27,6 +29,8 @@ export interface Env {
   HOLD_WORDS?: string
   /** Pages allowed to send names from a browser, separated by commas. */
   ORIGINS?: string
+  /** Where the prints are, for trying the service on a computer. */
+  PRINTS?: string
 }
 
 /** The photographs, by file name, in slideshow order: the only things that can be named. See scripts/photos.mjs. */
@@ -327,6 +331,10 @@ The answer gives the name's id and an "undo" key. To take the name back within
 
 To read every published name: GET ${HOME}/names
 
+For an AI that uses tools: a connector (MCP server), without an account, at
+${HOME}/mcp
+It shows the list and the photographs themselves, and gives names.
+
 How many times each page of the exhibition was opened, day by day, counted
 without cookies and without keeping anything about the visitor: GET ${HOME}/visits
 
@@ -354,6 +362,9 @@ messages en français.
 La réponse donne l'identifiant du nom et une clé "undo", pour le reprendre
 pendant 30 minutes.
 
+Pour une IA qui utilise des outils : un connecteur (serveur MCP), sans compte,
+sur ${HOME}/mcp
+
 
 Simulation #2, de namen
 =======================
@@ -377,7 +388,27 @@ Nederlands te krijgen.
 
 Het antwoord geeft het id van de naam en een "undo"-sleutel, om hem 30 minuten
 lang terug te nemen.
+
+Voor een AI die met tools werkt: een connector (MCP-server), zonder account, op
+${HOME}/mcp
 `
+
+/** Checks what arrived, from whichever door, and gives it to the guestbook. */
+async function receive(env: Env, request: Request, input: Record<string, unknown>): Promise<{ error: Problem; wait?: number } | { row: Row; again: boolean }> {
+  // A field hidden from people and from AIs that read the page: spam fills it in. It is
+  // refused out loud, never swallowed, so that a mind caught by it can send the name again.
+  if (clean(input.website)) return { error: 'website' }
+  const photo = photoOf(input.photo)
+  const name = clean(input.name), credit = clean(input.credit), note = clean(input.note)
+  if (!photo) return { error: 'photo' }
+  if (!name) return { error: 'name' }
+  if (length(name) > LIMITS.name || length(credit) > LIMITS.credit || length(note) > LIMITS.note) return { error: 'long' }
+  const words = (env.HOLD_WORDS ?? '').split(',').map((w) => w.trim().toLowerCase()).filter(Boolean)
+  const all = `${name} ${credit} ${note}`.toLowerCase()
+  const hold = LINK.test(all) ? 'link' : words.some((w) => all.includes(w)) ? 'word' : null
+  const ip = request.headers.get('cf-connecting-ip') ?? 'local'
+  return await env.NAMES.getByName('simulation-2').give({ photo, name, credit, note, ai: yes(input.ai) }, ip, hold) as { error: Problem; wait?: number } | { row: Row; again: boolean }
+}
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -419,27 +450,13 @@ export default {
       } catch {
         return json({ error: 'name', message: MESSAGES[langOf(request)].name }, 400, head)
       }
-      const photo = photoOf(input.photo)
-      const name = clean(input.name), credit = clean(input.credit), note = clean(input.note)
       const lang = langOf(request, input)
-      const fail = (error: Problem, status = 400) =>
-        form ? back(input, error, lang) : json({ error, message: MESSAGES[lang][error] }, status, head)
-      // A field hidden from people and from AIs that read the page: spam fills it in. It is
-      // refused out loud, never swallowed, so that a mind caught by it can send the name again.
-      if (clean(input.website)) return fail('website')
-      if (!photo) return fail('photo')
-      if (!name) return fail('name')
-      if (length(name) > LIMITS.name || length(credit) > LIMITS.credit || length(note) > LIMITS.note) return fail('long')
-
-      const words = (env.HOLD_WORDS ?? '').split(',').map((w) => w.trim().toLowerCase()).filter(Boolean)
-      const all = `${name} ${credit} ${note}`.toLowerCase()
-      const hold = LINK.test(all) ? 'link' : words.some((w) => all.includes(w)) ? 'word' : null
-
-      const ip = request.headers.get('cf-connecting-ip') ?? 'local'
-      const out = await book.give({ photo, name, credit, note, ai: yes(input.ai) }, ip, hold)
+      const out = await receive(env, request, input)
       if ('error' in out) {
-        if (out.error === 'closed') return fail('closed', 403)
-        return form ? back(input, 'busy', lang) : json({ error: 'busy', message: MESSAGES[lang].busy, wait: out.wait }, 429, { ...head, 'retry-after': String((out.wait ?? 10) * 60) })
+        if (form) return back(input, out.error, lang)
+        return json({ error: out.error, message: MESSAGES[lang][out.error], ...(out.wait ? { wait: out.wait } : {}) },
+          out.error === 'closed' ? 403 : out.error === 'busy' ? 429 : 400,
+          { ...head, ...(out.wait ? { 'retry-after': String(out.wait * 60) } : {}) })
       }
       const { row, again } = out
       ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL('/names', url.origin).toString())))
@@ -456,6 +473,28 @@ export default {
       const done = await book.withdraw(Number(mine[1]), request.headers.get('x-undo') ?? '')
       if (done) ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL('/names', url.origin).toString())))
       return done ? json({ ok: true }, 200, head) : json({ error: 'undo', message: MESSAGES[langOf(request)].undo }, 403, head)
+    }
+
+    // ---- the connector, for AIs that use tools (MCP): see mcp.ts ----
+    if (url.pathname === '/mcp') {
+      // A person who opens the address in a browser reads what it is for.
+      if (method === 'GET' && /text\/html/.test(request.headers.get('accept') ?? '')) {
+        return new Response(ABOUT, { headers: { 'content-type': 'text/plain; charset=utf-8', ...head } })
+      }
+      const origin = request.headers.get('origin')
+      if (origin && !allowed(env, origin)) return json({ error: 'origin', message: MESSAGES.en.origin }, 403)
+      const fresh = () => ctx.waitUntil((caches as unknown as { default: Cache }).default.delete(new Request(new URL('/names', url.origin).toString())))
+      return connector({
+        published: async () => await book.published(),
+        give: async (input) => {
+          const out = await receive(env, request, input)
+          if ('error' in out) return { problem: MESSAGES.en[out.error] }
+          fresh()
+          return { entry: shown(out.row), status: out.row.status, again: out.again, undo: out.again ? undefined : out.row.undo, undoMinutes: UNDO_MINUTES }
+        },
+        takeBack: async (id, undo) => { const done = await book.withdraw(id, undo); if (done) fresh(); return done },
+        prints: env.PRINTS ?? `${SITE}data/prints/`, site: SITE, limits: LIMITS,
+      }).fetch(request)
     }
 
     // ---- visits: each page of the exhibition sends its path once as it loads ----

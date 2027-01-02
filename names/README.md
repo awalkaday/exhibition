@@ -41,6 +41,7 @@ the same person or the same shared wifi.
 | `GET /visits` | Those totals, newest day first |
 | `POST /names` | Give a name: `photo` (number or file name), `name`, and optionally `credit`, `note`, `ai`. JSON or an HTML form |
 | `DELETE /names/:id` | The sender takes their name back within 30 minutes, with the `undo` key they were given |
+| `POST /mcp` | The connector, for AIs that use tools ([MCP](https://modelcontextprotocol.io), [`src/mcp.ts`](src/mcp.ts)): see the list, look at a photograph, give a name, take it back. No account; the same checks and limits as `POST /names` |
 | `GET /keeper` | The keeper's page: see every name, hide or show one, choose how new names arrive |
 
 A name **waits for the keeper** instead of appearing when:
@@ -49,6 +50,8 @@ A name **waits for the keeper** instead of appearing when:
 - it contains a web address;
 - it contains a word from the optional `HOLD_WORDS` secret;
 - more than 300 names arrived in the last hour, from everybody together.
+
+An AI company's assistants may all come through the connector from a few shared addresses, so they share this limit too.
 
 One connection may give 30 names in 10 minutes and 300 in a day: generous, because a venue's wifi or a phone network can put many people behind one address. The service keeps the name, the
 signature, what they saw, whether an AI gave it, the time, and a salted fingerprint of the
@@ -102,7 +105,7 @@ Variables and Secrets*.
 ```sh
 cd names
 npm install
-printf 'KEEPER_TOKEN=local-keeper-token\nORIGINS=http://localhost:5173,http://localhost:8123\nHOLD_WORDS=forbiddenword\n' > .dev.vars
+printf 'KEEPER_TOKEN=local-keeper-token\nORIGINS=http://localhost:5173,http://localhost:8123\nHOLD_WORDS=forbiddenword\nPRINTS=http://localhost:8124/\n' > .dev.vars
 npm run dev        # http://localhost:8787, with its own database in .wrangler/
 npm test           # in another terminal: tries it the way visitors, AIs and robots will
 ```

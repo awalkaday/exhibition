@@ -6,6 +6,9 @@
 // run it against the real service while the exhibition is open.
 
 import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { readFile } from 'node:fs/promises'
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 
 const BASE = process.env.BASE ?? 'http://localhost:8787'
 const KEEPER = process.env.KEEPER ?? 'local-keeper-token'
@@ -200,6 +203,51 @@ await test('the front door explains itself in words, for people and AIs', async 
   assert.match(text, /Simulation #2, de namen/)
   const keeperPage = await fetch(`${BASE}/keeper`)
   assert.match(keeperPage.headers.get('x-robots-tag'), /noindex/)
+})
+
+// The prints, as the exhibition serves them: PRINTS in .dev.vars points here.
+const prints = createServer(async (req, res) => {
+  const file = await readFile(new URL(`../simulation-2/public/data/prints${req.url}`, import.meta.url)).catch(() => null)
+  res.writeHead(file ? 200 : 404).end(file ?? undefined)
+}).listen(8124)
+
+for (const [mode, era] of [['auto', 'the 2026 protocol'], ['legacy', 'the older protocol']]) {
+  await test(`an AI with tools comes through the connector, by ${era}`, async () => {
+    const from = visitor()
+    const ai = new Client({ name: 'a-passing-ai', version: '1.0.0' }, { versionNegotiation: { mode } })
+    await ai.connect(new StreamableHTTPClientTransport(new URL(`${BASE}/mcp`), { requestInit: { headers: { 'cf-connecting-ip': from } } }))
+    const call = (name, args = {}) => ai.callTool({ name, arguments: args })
+    const text = (r) => r.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n')
+    assert.deepEqual((await ai.listTools()).tools.map((t) => t.name), ['list_photographs', 'look_at_photograph', 'give_name', 'take_back_name'])
+    const number = mode === 'auto' ? 111 : 112
+    assert.match(text(await call('list_photographs')), new RegExp(`^${number}\\. `, 'm'))
+    const look = await call('look_at_photograph', { photo: number })
+    const picture = look.content.find((c) => c.type === 'image')
+    assert.equal(picture.mimeType, 'image/jpeg')
+    assert.equal(Buffer.from(picture.data, 'base64').subarray(0, 2).toString('hex'), 'ffd8', 'a real JPEG')
+    const given = await call('give_name', { photo: number, name: `By tool ${stamp} ${mode}`, credit: 'A passing AI' })
+    assert.match(text(given), /for everybody to see/)
+    const entry = (await published()).find((n) => n.name === `By tool ${stamp} ${mode}`)
+    assert.equal(entry.number, number)
+    assert.equal(entry.ai, true)
+    assert.doesNotMatch(text(await call('list_photographs')), new RegExp(`^${number}\\. `, 'm'), 'named, so no longer waiting')
+    assert.match(text(await call('list_photographs', { all: true })), new RegExp(`^${number}\\. .*By tool ${stamp}`, 'm'))
+    const long = await call('give_name', { photo: number, name: 'x'.repeat(121) })
+    assert.equal(long.isError, true)
+    assert.match(text(await call('give_name', { photo: number, name: `see example.com ${stamp} ${mode}` })), /waits for the artist/)
+    const [, id, key] = text(given).match(/id (\d+) and key (\S+)/)
+    assert.equal((await call('take_back_name', { id: Number(id), key: 'wrong' })).isError, true)
+    assert.match(text(await call('take_back_name', { id: Number(id), key })), /taken back/)
+    assert.ok(!(await published()).some((n) => n.id === entry.id))
+    await ai.close()
+  })
+}
+prints.close()
+
+await test('the connector is shut to other websites, and explains itself in a browser', async () => {
+  const res = await fetch(`${BASE}/mcp`, { method: 'POST', headers: { origin: 'https://elsewhere.example', 'content-type': 'application/json' }, body: '{}' })
+  assert.equal(res.status, 403)
+  assert.match(await (await fetch(`${BASE}/mcp`, { headers: { accept: 'text/html' } })).text(), /connector/)
 })
 
 console.log(`\n${passed} passed`)

@@ -3,6 +3,12 @@
 
 ### Simulation #2
 ### Born of many marks, Named by few minds
+
+__Choose a photo. Give it a name.__  
+Strangers left these marks on the walls of an exhibition in Brussels. Any name will do, serious or silly, in any language, signed or not.
+
+__[Choose a photo →](https://exhibition.awalkaday.art/simulation-2/list/)__
+
 _Photographic installation with participatory performance and custom 3D web application software_  
 Exhibition · Performance · Social practice
 

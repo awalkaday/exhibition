@@ -10,6 +10,12 @@ description: "Participatieve fototentoonstellingen van Chris-Armel Iradukunda (d
 
 ### Simulation #2
 ### Geboren uit vele sporen, benoemd door weinig geesten
+
+__Kies een foto. Geef er een naam aan.__  
+Onbekenden lieten deze sporen na op de muren van een tentoonstelling in Brussel. Elke naam is goed, ernstig of grappig, in welke taal ook, ondertekend of niet.
+
+__[Een foto kiezen →](https://exhibition.awalkaday.art/simulation-2/nl/list/)__
+
 _Born of many marks, Named by few minds_  
 _Fotografische installatie met participatieve performance en eigen 3D-webapplicatie_  
 Tentoonstelling · Performance · Sociale praktijk

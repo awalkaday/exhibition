@@ -111,11 +111,54 @@ export default function ListPage() {
       <LangHint />
       <h1>{gallery.title}</h1>
       <p>{gallery.subtitle}</p>
-      {gallery.about?.[0] && <p>{gallery.about[0].lines.join(' ')}</p>}
+      {/* The gesture first, the photographs right after it, and the story for whoever wants it. */}
+      <p className="list-lead">{w.lead}</p>
+      <p>{w.leadText}</p>
+      <p><Link to={home}>{w.enterRoom}</Link></p>
+
+      <h2>{w.photosHeading(photos.length)}</h2>
+      <p>{w.counts(named, online, photos.length)}</p>
+      {back?.has('named') && <p role="status" className="gallery-suggest-done">{w.thanksBack}</p>}
+      {back?.has('naming') && <p role="alert" className="gallery-suggest-trouble">{w.troubleBack(back.get('naming'))}</p>}
+      <p className="list-minds">{w.minds[0]}<a href={LLMS_URL}>llms.txt</a>{w.minds[1]}</p>
+      <label className="list-filter"><input type="checkbox" checked={unnamedOnly} onChange={(e) => setUnnamedOnly(e.target.checked)} /> {w.onlyUnnamed}</label>
+      <ul>
+        {photos.map((p, i) => {
+          // A photograph just named stays in view, with its thanks, even when only those without a name are shown.
+          if (unnamedOnly && p.name && naming !== i) return null
+          const next = nextOpen(i)
+          return (
+            <Mark key={p.photo} gallery={gallery} photo={p} at={i} naming={naming === i}
+              onName={() => setNaming(i)} onClose={() => setNaming(null)} onNext={next === null ? undefined : () => setNaming(next)} />
+          )
+        })}
+      </ul>
+      <section className="list-plain" aria-labelledby="plain-way">
+        <h2 id="plain-way">{w.plainHeading}</h2>
+        <p>{w.plainText}</p>
+        <form className="gallery-suggest" method="post" action={`${NAMES_URL}/names`} acceptCharset="utf-8">
+          <label>
+            <span>{w.whichPhoto}</span>
+            <select name="photo" required defaultValue="">
+              <option value="" disabled>{w.chooseOne}</option>
+              {photos.map((p, i) => <option key={p.photo} value={i + 1}>{`${i + 1} · ${p.name ? `${short(p.name, 40)} ${w.namedMark}` : short(p.alt ?? '')}`}</option>)}
+            </select>
+          </label>
+          <label><span>{w.name}</span><input name="name" required maxLength={120} dir="auto" autoComplete="off" /></label>
+          <label><span>{w.signAs} <em>{w.optional}</em></span><input name="credit" maxLength={80} dir="auto" autoComplete="off" /></label>
+          <label><span>{w.whatDoYouSee} <em>{w.optional}</em></span><textarea name="note" maxLength={500} rows={3} dir="auto" /></label>
+          <label className="gallery-suggest-check"><input type="checkbox" name="ai" value="true" /> {w.iAmAI}</label>
+          {pageLang() !== 'en' && <input type="hidden" name="lang" value={pageLang()} />}
+          <input className="gallery-suggest-honey" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
+          <div className="gallery-suggest-actions"><button type="submit" className="give">{w.giveThisName}</button></div>
+          <p>{w.plainAfter}</p>
+        </form>
+      </section>
+
+      {gallery.about?.[0] && <><h2>{w.aboutWork}</h2><p>{gallery.about[0].lines.join(' ')}</p></>}
       {time && <><h2>{time.heading}</h2>{time.lines.slice(0, 2).map((line) => <p key={line}>{line}</p>)}</>}
       {since && <><h2>{since.heading}</h2>{since.lines.map((line) => <p key={line}>{line}</p>)}
         {since.link && <p><a href={since.link.url}>{since.link.text}</a></p>}</>}
-      <p><Link to={home}>{w.enterRoom}</Link></p>
 
       <h2>{w.onTheWalls}</h2>
       <p>{w.fivePapers}</p>
@@ -157,45 +200,6 @@ export default function ListPage() {
           {gallery.laptop.sound?.src && <audio controls preload="none" src={`${BASE}${gallery.laptop.sound.src}`} aria-label={w.soundBy(gallery.laptop.sound.title, gallery.laptop.sound.by)} />}
         </section>
       )}
-
-      <h2>{w.photosHeading(photos.length)}</h2>
-      <p>{w.counts(named, online, photos.length)}</p>
-      {back?.has('named') && <p role="status" className="gallery-suggest-done">{w.thanksBack}</p>}
-      {back?.has('naming') && <p role="alert" className="gallery-suggest-trouble">{w.troubleBack(back.get('naming'))}</p>}
-      <p className="list-minds">{w.minds[0]}<a href={LLMS_URL}>llms.txt</a>{w.minds[1]}</p>
-      <label className="list-filter"><input type="checkbox" checked={unnamedOnly} onChange={(e) => setUnnamedOnly(e.target.checked)} /> {w.onlyUnnamed}</label>
-      <ul>
-        {photos.map((p, i) => {
-          // A photograph just named stays in view, with its thanks, even when only those without a name are shown.
-          if (unnamedOnly && p.name && naming !== i) return null
-          const next = nextOpen(i)
-          return (
-            <Mark key={p.photo} gallery={gallery} photo={p} at={i} naming={naming === i}
-              onName={() => setNaming(i)} onClose={() => setNaming(null)} onNext={next === null ? undefined : () => setNaming(next)} />
-          )
-        })}
-      </ul>
-      <section className="list-plain" aria-labelledby="plain-way">
-        <h2 id="plain-way">{w.plainHeading}</h2>
-        <p>{w.plainText}</p>
-        <form className="gallery-suggest" method="post" action={`${NAMES_URL}/names`} acceptCharset="utf-8">
-          <label>
-            <span>{w.whichPhoto}</span>
-            <select name="photo" required defaultValue="">
-              <option value="" disabled>{w.chooseOne}</option>
-              {photos.map((p, i) => <option key={p.photo} value={i + 1}>{`${i + 1} · ${p.name ? `${short(p.name, 40)} ${w.namedMark}` : short(p.alt ?? '')}`}</option>)}
-            </select>
-          </label>
-          <label><span>{w.name}</span><input name="name" required maxLength={120} dir="auto" autoComplete="off" /></label>
-          <label><span>{w.signAs} <em>{w.optional}</em></span><input name="credit" maxLength={80} dir="auto" autoComplete="off" /></label>
-          <label><span>{w.whatDoYouSee} <em>{w.optional}</em></span><textarea name="note" maxLength={500} rows={3} dir="auto" /></label>
-          <label className="gallery-suggest-check"><input type="checkbox" name="ai" value="true" /> {w.iAmAI}</label>
-          {pageLang() !== 'en' && <input type="hidden" name="lang" value={pageLang()} />}
-          <input className="gallery-suggest-honey" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
-          <div className="gallery-suggest-actions"><button type="submit" className="give">{w.giveThisName}</button></div>
-          <p>{w.plainAfter}</p>
-        </form>
-      </section>
 
       <p><Link to={`${pre()}/documentation/`}>{w.installationPhotos}</Link></p>
       <p><a href={siteIn('credits')}>{w.credits}</a></p>

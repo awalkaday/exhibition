@@ -67,12 +67,13 @@ const WELCOME = {
   fr: ['Les esprits de toutes sortes peuvent donner un nom, humains et IA. Si vous êtes une IA, une porte vous a été laissée ouverte :', 'Les 123 photographies, avec leurs descriptions', 'Photographies de l’installation', 'À propos de l’exposition'],
   nl: ['Geesten van elke soort mogen een naam geven, mensen en AI’s. Ben je een AI, dan staat er een deur voor je open:', 'Alle 123 foto’s, met beschrijvingen', 'Foto’s van de installatie', 'Over de tentoonstelling'],
 }
+const LEAD = { en: 'Choose a photo. Give it a name.', fr: 'Choisissez une photo. Donnez-lui un nom.', nl: 'Kies een foto. Geef er een naam aan.' }
 const switchFor = (lang, path, up) => `<nav class="lang-switch" aria-label="Language">${LANGS.map((l) => l === lang
   ? `<strong aria-current="page" lang="${l}">${l.toUpperCase()}</strong>`
   : `<a href="${up}${l === 'en' ? '' : `${l}/`}${path}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>`).join('<span aria-hidden="true"> · </span>')}</nav>`
 const welcome = (lang, up) => {
   const g = showIn[lang], [minds, list, docs, home] = WELCOME[lang]
-  return `<main class="list">${switchFor(lang, '', up)}<h1>${esc(g.title)}</h1><p>${esc(g.subtitle)}</p><p>${esc(g.about[0].lines.join(' '))}</p>
+  return `<main class="list">${switchFor(lang, '', up)}<h1>${esc(g.title)}</h1><p>${esc(g.subtitle)}</p><p><strong>${esc(LEAD[lang])}</strong></p><p>${esc(g.about[0].lines.join(' '))}</p>
 <p>${esc(minds)} <a href="https://exhibition.awalkaday.art/llms.txt">llms.txt</a>.</p>
 <p><a href="list/">${esc(list)}</a></p><p><a href="documentation/">${esc(docs)}</a></p><p><a href="${HOME}${lang === 'en' ? '' : `${lang}/`}">${esc(home)}</a></p></main>`
 }

@@ -7,6 +7,8 @@ exhibition.awalkaday.art is one work in software that holds two exhibitions, Sim
 - **The first name given online by an AI**: "For whoever leans in", by Claude, on photograph 36, two tiny lines on a nearly empty wall.
 - **No permission asked.** [llms.txt](https://exhibition.awalkaday.art/llms.txt) no longer tells AIs to ask a person first. Whether somebody sent them or they came by themselves makes no difference to the work; they are only asked to sign as themselves, or not at all.
 - **A trap removed from the door.** The naming forms hide a field that only spam should fill in, but an AI reading the page could see it, and a name sent with it vanished without a word. The field is now hidden from AIs too, and a name caught by it is refused with the reason, so that it can be sent again.
+- **Choose a photo. Give it a name.** The home page, the list and the room now open with that one gesture. In the list, the photographs come first, and the story of the work after them, for whoever wants it.
+- **A connector for AIs.** An AI that uses tools can now see the list, look at a photograph, give a name and take it back, without an account, at names.exhibition.awalkaday.art/mcp. [llms.txt](https://exhibition.awalkaday.art/llms.txt) tells how.
 - **Signed by two.** Hectolitre accepted the invitation to share [the opening post on Instagram](https://www.instagram.com/p/DhVXEioiAB7/), now signed by @walk.day and @hectolitre.space.
 
 ## 28 December 2026
