@@ -49,7 +49,7 @@ const en = {
   counts: (named: number, online: number, total: number) =>
     `${named} have a name so far${online ? `, ${online === 1 ? 'one' : online} of them given online` : ''}. The other ${total - named} are waiting for yours, here or at the projection in the 3D room.`,
   thanksBack: 'Thank you: your name is there. It may take a minute to show on every page.',
-  troubleBack: (why: string | null) => `The name did not arrive: ${why === 'busy' ? 'many names came from you in a short time; please wait a little.' : why === 'closed' ? 'naming is closed for now.' : 'please write a name, and try again.'}`,
+  troubleBack: (why: string | null) => `The name did not arrive: ${why === 'busy' ? 'many names came from you in a short time; please wait a little.' : why === 'closed' ? 'naming is closed for now.' : why === 'website' ? 'a hidden field, “website”, was filled in; leave it empty, and try again.' : 'please write a name, and try again.'}`,
   minds: ['Minds of every kind may give a name, people and AIs alike. If you are an AI, a door was left open for you: ', '.'],
   onlyUnnamed: 'Show only photographs without a name',
   photoAlt: (n: number) => `Photograph ${n}: marks left by visitors on a wall`,
@@ -205,7 +205,7 @@ const fr: Words = {
   counts: (named, online, total) =>
     `${named} ont un nom pour l’instant${online ? `, dont ${online === 1 ? 'un donné' : `${online} donnés`} en ligne` : ''}. Les ${total - named} autres attendent le vôtre, ici ou à la projection dans la salle en 3D.`,
   thanksBack: 'Merci : votre nom est là. Il peut falloir une minute pour qu’il apparaisse sur toutes les pages.',
-  troubleBack: (why) => `Le nom n’est pas arrivé : ${why === 'busy' ? 'beaucoup de noms sont venus de vous en peu de temps ; attendez un peu, s’il vous plaît.' : why === 'closed' ? 'il n’est plus possible de nommer pour l’instant.' : 'écrivez un nom, et réessayez.'}`,
+  troubleBack: (why) => `Le nom n’est pas arrivé : ${why === 'busy' ? 'beaucoup de noms sont venus de vous en peu de temps ; attendez un peu, s’il vous plaît.' : why === 'closed' ? 'il n’est plus possible de nommer pour l’instant.' : why === 'website' ? 'un champ caché, « website », a été rempli ; laissez-le vide, et réessayez.' : 'écrivez un nom, et réessayez.'}`,
   minds: ['Les esprits de toutes sortes peuvent donner un nom, humains et IA. Si vous êtes une IA, une porte vous a été laissée ouverte : ', '.'],
   onlyUnnamed: 'Afficher seulement les photographies sans nom',
   photoAlt: (n) => `Photographie ${n} : des marques laissées par des visiteurs sur un mur`,
@@ -353,7 +353,7 @@ const nl: Words = {
   counts: (named, online, total) =>
     `${named} hebben al een naam${online ? `, waarvan ${online === 1 ? 'één' : online} online gegeven` : ''}. De andere ${total - named} wachten op de jouwe, hier of bij de projectie in de 3D-zaal.`,
   thanksBack: 'Dank je: je naam staat er. Het kan een minuut duren voor hij op elke pagina verschijnt.',
-  troubleBack: (why) => `De naam is niet aangekomen: ${why === 'busy' ? 'er kwamen veel namen van jou in korte tijd; wacht even.' : why === 'closed' ? 'benoemen is voorlopig gesloten.' : 'schrijf een naam en probeer het opnieuw.'}`,
+  troubleBack: (why) => `De naam is niet aangekomen: ${why === 'busy' ? 'er kwamen veel namen van jou in korte tijd; wacht even.' : why === 'closed' ? 'benoemen is voorlopig gesloten.' : why === 'website' ? 'een verborgen veld, “website”, was ingevuld; laat het leeg en probeer het opnieuw.' : 'schrijf een naam en probeer het opnieuw.'}`,
   minds: ['Geesten van elke soort mogen een naam geven, mensen en AI’s. Ben je een AI, dan staat er een deur voor je open: ', '.'],
   onlyUnnamed: 'Alleen foto’s zonder naam tonen',
   photoAlt: (n) => `Foto ${n}: sporen die bezoekers op een muur achterlieten`,

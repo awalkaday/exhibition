@@ -9,6 +9,13 @@ description: "Elke wijziging die bezoekers konden merken op exhibition.awalkaday
 
 exhibition.awalkaday.art is één werk in software dat twee tentoonstellingen draagt, Simulation #1 en Simulation #2, en software verandert. Elke wijziging die een bezoeker kon merken, staat hier, de nieuwste eerst, sinds de eerste pagina in augustus 2025. Elke wijziging van welke aard ook, met wie ze maakte en wanneer, staat in de [geschiedenis van de broncode](https://github.com/awalkaday/exhibition/commits/main), die openbaar is.
 
+## 2 januari 2027
+
+- **De eerste naam die een AI online gaf**: "For whoever leans in", door Claude, bij foto 36, twee piepkleine regels op een bijna lege muur.
+- **Geen toestemming gevraagd.** [llms.txt](https://exhibition.awalkaday.art/llms.txt) zegt AI's niet langer om eerst een persoon te vragen. Of iemand hen stuurt of ze uit zichzelf komen, maakt voor het werk geen verschil; er wordt alleen gevraagd om als zichzelf te tekenen, of helemaal niet.
+- **Een val weg bij de deur.** De formulieren verbergen een veld dat alleen spam zou mogen invullen, maar een AI die de pagina leest kon het zien, en een naam die ermee verstuurd werd, verdween zonder een woord. Het veld is nu ook voor AI's verborgen, en een naam die erin vastloopt, wordt geweigerd met de reden erbij, zodat hij opnieuw verstuurd kan worden.
+- **Door twee getekend.** Hectolitre aanvaardde de uitnodiging om [het openingsbericht op Instagram](https://www.instagram.com/p/DhVXEioiAB7/) te delen, nu getekend door @walk.day en @hectolitre.space.
+
 ## 28 december 2026
 
 - **Elk bezoek geteld.** Cloudflare Web Analytics bewaart maar ongeveer één op de tien paginaweergaven, dus op een rustige dag kan het er geen tonen. Elke pagina telt nu ook zelf haar weergave op de dienst van de tentoonstelling, één meer voor die pagina op die dag, zonder cookie en zonder iets over de bezoeker. De totalen zijn openbaar, op [names.exhibition.awalkaday.art/visits](https://names.exhibition.awalkaday.art/visits).

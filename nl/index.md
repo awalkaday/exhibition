@@ -81,6 +81,7 @@ Trait d'Union, Hectolitrestraat 3, 1000 Brussel.
 - [RendezVous Brussels Art Week](https://rendezvousbxl.com/venues/artistrunspaces/hectolitre): de pagina van Hectolitre in het programma van 2026, _For Whom Alienated Figures Sing_, met de online zaal
 - [Brussels Artist-Run Network](https://brusselsartistrun.net/agenda/trait-dunion-the-virtual-room-simulation-2/): de online opening in zijn agenda, van 24 december 2026 tot 31 januari 2027, en [de tentoonstelling van september](https://brusselsartistrun.net/agenda/rendezvous-brussels-art-week-hectolitre/)
 - [Het archief van Hectolitre](https://old.hectolitre.space/echange_260911.html): de tentoonstelling van september op de vroegere website van de ruimte
+- [Hectolitre op Instagram](https://www.instagram.com/p/DhVXEioiAB7/): het openingsbericht van 24 december 2026, gedeeld door @walk.day en @hectolitre.space
 
 _ _ _  
 

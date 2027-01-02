@@ -204,7 +204,7 @@ export function Suggest({ gallery, photo, slide, onClose, onNext }: Props) {
         <textarea ref={fields.note} value={note} onChange={(e) => setNote(e.target.value)} maxLength={LIMITS.note} rows={2} dir="auto" {...err('note')} />
       </label>
       <label className="gallery-suggest-check"><input type="checkbox" checked={ai} onChange={(e) => setAi(e.target.checked)} /> {w.iAmAI}</label>
-      {/* Only a robot fills this in. */}
+      {/* A trap for spam, hidden from people and from AIs alike. */}
       <input ref={honey} className="gallery-suggest-honey" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
       <p>
         {mode === 'review' ? w.reviewFirst : w.atOnce}

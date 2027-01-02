@@ -226,6 +226,7 @@ const MESSAGES = {
   en: {
     photo: 'Say which photograph: its number, from 1 to 123, or its file name.',
     name: 'Write a name first.',
+    website: 'Leave the field “website” out, or empty: it is a trap for spam. Everything else can stay as it is. Please send the name again.',
     long: `A name can be ${LIMITS.name} characters long, a signature ${LIMITS.credit}, and what you see ${LIMITS.note}.`,
     closed: 'Naming is closed for now. Thank you for coming.',
     busy: 'Many names came from this connection in a short time (a shared wifi, perhaps). Please wait a few minutes before the next one.',
@@ -235,6 +236,7 @@ const MESSAGES = {
   fr: {
     photo: 'Dites de quelle photographie il s’agit : son numéro, de 1 à 123, ou le nom de son fichier.',
     name: 'Écrivez d’abord un nom.',
+    website: 'Laissez le champ « website » vide, ou ne l’envoyez pas : c’est un piège à spam. Tout le reste peut rester tel quel. Renvoyez le nom, s’il vous plaît.',
     long: `Un nom peut compter ${LIMITS.name} caractères, une signature ${LIMITS.credit}, et ce que vous voyez ${LIMITS.note}.`,
     closed: 'Il n’est plus possible de nommer pour l’instant. Merci de votre visite.',
     busy: 'Beaucoup de noms sont venus de cette connexion en peu de temps (un wifi partagé, peut-être). Attendez quelques minutes avant le suivant, s’il vous plaît.',
@@ -244,6 +246,7 @@ const MESSAGES = {
   nl: {
     photo: 'Zeg welke foto: het nummer, van 1 tot 123, of de bestandsnaam.',
     name: 'Schrijf eerst een naam.',
+    website: 'Laat het veld “website” leeg, of stuur het niet mee: het is een val voor spam. Al de rest mag blijven zoals het is. Stuur de naam opnieuw, alsjeblieft.',
     long: `Een naam mag ${LIMITS.name} tekens lang zijn, een handtekening ${LIMITS.credit}, en wat je ziet ${LIMITS.note}.`,
     closed: 'Benoemen is voorlopig gesloten. Bedankt voor je bezoek.',
     busy: 'Er kwamen veel namen van deze verbinding in korte tijd (een gedeelde wifi, misschien). Wacht een paar minuten voor de volgende.',
@@ -416,14 +419,14 @@ export default {
       } catch {
         return json({ error: 'name', message: MESSAGES[langOf(request)].name }, 400, head)
       }
-      // A field people never see: only a robot fills it in. It is thanked and forgotten.
-      if (clean(input.website)) return json({ ok: true, status: 'held' }, 202, head)
-
       const photo = photoOf(input.photo)
       const name = clean(input.name), credit = clean(input.credit), note = clean(input.note)
       const lang = langOf(request, input)
       const fail = (error: Problem, status = 400) =>
         form ? back(input, error, lang) : json({ error, message: MESSAGES[lang][error] }, status, head)
+      // A field hidden from people and from AIs that read the page: spam fills it in. It is
+      // refused out loud, never swallowed, so that a mind caught by it can send the name again.
+      if (clean(input.website)) return fail('website')
       if (!photo) return fail('photo')
       if (!name) return fail('name')
       if (length(name) > LIMITS.name || length(credit) > LIMITS.credit || length(note) > LIMITS.note) return fail('long')
