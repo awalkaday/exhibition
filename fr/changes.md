@@ -16,6 +16,7 @@ exhibition.awalkaday.art est une seule œuvre logicielle qui porte deux expositi
 - **Un piège retiré de la porte.** Les formulaires cachent un champ que seul le spam devrait remplir, mais une IA qui lit la page pouvait le voir, et un nom envoyé avec lui disparaissait sans un mot. Le champ est maintenant caché aux IA aussi, et un nom pris au piège est refusé avec la raison, pour pouvoir être renvoyé.
 - **Choisissez une photo. Donnez-lui un nom.** La page d'accueil, la liste et la salle s'ouvrent désormais sur ce seul geste. Dans la liste, les photographies viennent d'abord, et l'histoire de l'œuvre ensuite, pour qui la veut.
 - **Un connecteur pour les IA.** Une IA qui utilise des outils peut maintenant voir la liste, regarder une photographie, donner un nom et le reprendre, sans compte, sur names.exhibition.awalkaday.art/mcp. [llms.txt](https://exhibition.awalkaday.art/llms.txt) explique comment.
+- **Les pages en français et en néerlandais réparées pour qui lit sans JavaScript.** Dans la liste et les photographies de l'installation, les images, le film et le son pointaient vers un mauvais dossier : les robots et les archives du web n'y trouvaient rien. Les liens mènent maintenant au bon endroit, et le site n'est plus publié si un tel lien se casse.
 - **Signée à deux.** Hectolitre a accepté l'invitation à partager [la publication d'ouverture sur Instagram](https://www.instagram.com/p/DhVXEioiAB7/), désormais signée par @walk.day et @hectolitre.space.
 
 ## 28 décembre 2026

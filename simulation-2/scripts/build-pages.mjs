@@ -7,7 +7,7 @@
 // The list and the documentation also get their full text, so that they can be read
 // and found without running the app. All get the drawing for whoever opens the source.
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -116,4 +116,20 @@ for (const { path, title, description, image, alt } of pagesIn[lang]) {
   written++
 }
 }
-console.log(`${written} pages written`)
+
+// Every link from these pages to a file of the app has to lead somewhere, also for
+// crawlers and archives, which read the pages without running the app.
+const missing = []
+for (const lang of LANGS) for (const { path } of pagesIn[lang]) {
+  const at = `${lang === 'en' ? '' : `${lang}/`}${path}`
+  const html = await readFile(join(OUT, at, 'index.html'), 'utf8')
+  if (html.includes('/ROOT')) missing.push(`${at}: /ROOT left in the page`)
+  for (const [, link] of html.matchAll(/\s(?:src|href|poster)="([^"]+)"/g)) {
+    const url = new URL(link.replace(/&amp;/g, '&'), APP + at)
+    if (!url.href.startsWith(APP)) continue
+    const file = decodeURIComponent(url.pathname.slice(new URL(APP).pathname.length))
+    await access(join(OUT, file, file === '' || file.endsWith('/') ? 'index.html' : '')).catch(() => missing.push(`${at || 'index'}: ${link}`))
+  }
+}
+if (missing.length) throw new Error(`build-pages: ${missing.length} links lead nowhere, such as\n  ${missing.slice(0, 5).join('\n  ')}`)
+console.log(`${written} pages written, all their links lead somewhere`)

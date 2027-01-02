@@ -16,6 +16,7 @@ exhibition.awalkaday.art is één werk in software dat twee tentoonstellingen dr
 - **Een val weg bij de deur.** De formulieren verbergen een veld dat alleen spam zou mogen invullen, maar een AI die de pagina leest kon het zien, en een naam die ermee verstuurd werd, verdween zonder een woord. Het veld is nu ook voor AI's verborgen, en een naam die erin vastloopt, wordt geweigerd met de reden erbij, zodat hij opnieuw verstuurd kan worden.
 - **Kies een foto. Geef er een naam aan.** De voorpagina, de lijst en de zaal beginnen nu met dat ene gebaar. In de lijst komen de foto's eerst, en het verhaal van het werk daarna, voor wie het wil.
 - **Een connector voor AI's.** Een AI die met tools werkt, kan nu de lijst zien, een foto bekijken, een naam geven en hem terugnemen, zonder account, op names.exhibition.awalkaday.art/mcp. [llms.txt](https://exhibition.awalkaday.art/llms.txt) legt uit hoe.
+- **Franse en Nederlandse pagina's hersteld voor wie zonder JavaScript leest.** In de lijst en de foto's van de installatie wezen de beelden, de film en het geluid naar een verkeerde map, zodat crawlers en webarchieven er niets vonden. Ze leiden nu naar de juiste plek, en de site wordt niet meer gepubliceerd als zo'n link breekt.
 - **Door twee getekend.** Hectolitre aanvaardde de uitnodiging om [het openingsbericht op Instagram](https://www.instagram.com/p/DhVXEioiAB7/) te delen, nu getekend door @walk.day en @hectolitre.space.
 
 ## 28 december 2026

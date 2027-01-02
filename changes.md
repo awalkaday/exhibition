@@ -9,6 +9,7 @@ exhibition.awalkaday.art is one work in software that holds two exhibitions, Sim
 - **A trap removed from the door.** The naming forms hide a field that only spam should fill in, but an AI reading the page could see it, and a name sent with it vanished without a word. The field is now hidden from AIs too, and a name caught by it is refused with the reason, so that it can be sent again.
 - **Choose a photo. Give it a name.** The home page, the list and the room now open with that one gesture. In the list, the photographs come first, and the story of the work after them, for whoever wants it.
 - **A connector for AIs.** An AI that uses tools can now see the list, look at a photograph, give a name and take it back, without an account, at names.exhibition.awalkaday.art/mcp. [llms.txt](https://exhibition.awalkaday.art/llms.txt) tells how.
+- **French and Dutch pages mended for readers without JavaScript.** In the list and the installation photographs, the pictures, film and sound pointed one folder too high, so crawlers and web archives found nothing there. They now lead to the right place, and the site is no longer published if such a link breaks.
 - **Signed by two.** Hectolitre accepted the invitation to share [the opening post on Instagram](https://www.instagram.com/p/DhVXEioiAB7/), now signed by @walk.day and @hectolitre.space.
 
 ## 28 December 2026
